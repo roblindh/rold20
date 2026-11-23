@@ -26,12 +26,12 @@
         <span class="hover:underline">{{ $label ?: $slot }}</span>
         @if($isSorted)
             @if($currentDir === 'asc')
-                <span class="inline-flex items-center gap-1 text-[11px] font-bold text-amber-300 bg-slate-900/80 border border-amber-400/70 px-1.5 py-0.5 rounded shadow-xs">
+                <span class="inline-flex items-center gap-1 text-[11px] font-bold text-amber-300 bg-slate-900/80 border border-amber-400/70 px-1.5 py-0.5 rounded shadow-sm">
                     <span class="text-amber-300 text-xs leading-none">▲</span>
                     <span class="font-mono text-[10px] tracking-tight text-amber-200">A-Z</span>
                 </span>
             @else
-                <span class="inline-flex items-center gap-1 text-[11px] font-bold text-amber-300 bg-slate-900/80 border border-amber-400/70 px-1.5 py-0.5 rounded shadow-xs">
+                <span class="inline-flex items-center gap-1 text-[11px] font-bold text-amber-300 bg-slate-900/80 border border-amber-400/70 px-1.5 py-0.5 rounded shadow-sm">
                     <span class="text-amber-300 text-xs leading-none">▼</span>
                     <span class="font-mono text-[10px] tracking-tight text-amber-200">Z-A</span>
                 </span>

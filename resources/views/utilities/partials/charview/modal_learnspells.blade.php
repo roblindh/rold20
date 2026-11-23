@@ -1,5 +1,5 @@
 <!-- Learn Spells Modal -->
-<div x-show="showLearnSpellsModal" style="display: none; z-index: 9999;" class="fixed inset-0 z-[9999] overflow-y-auto bg-slate-900/75 backdrop-blur-sm min-h-full flex items-start sm:items-center justify-center p-2 sm:p-4 pt-4 sm:pt-8" @keydown.escape.window="showLearnSpellsModal = false">
+<div x-show="showLearnSpellsModal" role="dialog" aria-modal="true" aria-label="Learn Spells &amp; Powers" style="display: none; z-index: 9999;" class="fixed inset-0 z-[9999] overflow-y-auto bg-slate-900/75 backdrop-blur-sm min-h-full flex items-start sm:items-center justify-center p-2 sm:p-4 pt-4 sm:pt-8" @keydown.escape.window="showLearnSpellsModal = false">
     <div class="bg-white rounded-xl shadow-2xl max-w-4xl w-full border border-slate-200 overflow-hidden relative z-[10000] max-h-[95vh] h-[90vh] flex flex-col my-auto" @click.outside="showLearnSpellsModal = false">
         <!-- Header -->
         <div class="px-6 py-4 flex items-center justify-between border-b border-slate-700 rounded-t-xl shrink-0" style="background-color: #3a4f63; color: #ffffff;">
@@ -14,7 +14,7 @@
         <div class="bg-slate-100/90 border-b border-slate-300 px-4 py-2 shrink-0">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
                 <!-- Arcane Spells -->
-                <div class="bg-white rounded-lg border border-indigo-300/80 px-2.5 py-1.5 shadow-2xs flex items-center justify-between gap-2"
+                <div class="bg-white rounded-lg border border-indigo-300/80 px-2.5 py-1.5 shadow-sm flex items-center justify-between gap-2"
                      :class="spellSummary.arcane.ranks > 0 ? 'ring-1 ring-indigo-400 bg-indigo-50/20' : 'opacity-85'">
                     <div class="flex items-center gap-1.5 min-w-0">
                         <span class="text-base">🔮</span>
@@ -33,7 +33,7 @@
                 </div>
 
                 <!-- Divine Spells -->
-                <div class="bg-white rounded-lg border border-amber-300/80 px-2.5 py-1.5 shadow-2xs flex items-center justify-between gap-2"
+                <div class="bg-white rounded-lg border border-amber-300/80 px-2.5 py-1.5 shadow-sm flex items-center justify-between gap-2"
                      :class="spellSummary.divine.ranks > 0 ? 'ring-1 ring-amber-400 bg-amber-50/20' : 'opacity-85'">
                     <div class="flex items-center gap-1.5 min-w-0">
                         <span class="text-base">✝️</span>
@@ -52,7 +52,7 @@
                 </div>
 
                 <!-- Psionic Powers -->
-                <div class="bg-white rounded-lg border border-teal-300/80 px-2.5 py-1.5 shadow-2xs flex items-center justify-between gap-2"
+                <div class="bg-white rounded-lg border border-teal-300/80 px-2.5 py-1.5 shadow-sm flex items-center justify-between gap-2"
                      :class="spellSummary.psionic.ranks > 0 ? 'ring-1 ring-teal-400 bg-teal-50/20' : 'opacity-85'">
                     <div class="flex items-center gap-1.5 min-w-0">
                         <span class="text-base">🧠</span>
@@ -94,7 +94,7 @@
             <!-- Spells List with Variations Expansion -->
             <div class="space-y-3 flex-1 overflow-y-auto pr-1 sm:pr-2 min-h-0">
                 <template x-for="sp in filteredSpellCatalog" :key="sp.ID">
-                    <div class="bg-white border p-3 rounded-xl shadow-2xs space-y-2 transition"
+                    <div class="bg-white border p-3 rounded-xl shadow-sm space-y-2 transition"
                          :class="spellsToLearn[sp.ID] ? 'border-indigo-500 bg-indigo-50/40 ring-1 ring-indigo-400' : (sp.isKnown ? 'border-slate-300 bg-slate-50/80' : 'border-slate-200 hover:border-slate-300')">
                         <div class="flex items-start justify-between gap-2">
                             <div class="flex items-start gap-2 flex-1">
@@ -110,9 +110,9 @@
                                     <div class="flex items-center gap-2 flex-wrap">
                                         <span class="font-bold text-slate-900 text-sm font-serif" x-text="sp.Name"></span>
                                         <template x-if="sp.isKnown">
-                                            <span class="text-[9px] bg-emerald-100 text-emerald-900 border border-emerald-300 px-1.5 py-0.2 rounded font-bold">✓ Already Known</span>
+                                            <span class="text-[9px] bg-emerald-100 text-emerald-900 border border-emerald-300 px-1.5 py-0.5 rounded font-bold">✓ Already Known</span>
                                         </template>
-                                        <span class="text-[10px] bg-indigo-100 text-indigo-900 px-1.5 py-0.2 rounded font-mono font-bold" x-text="'Cost: ' + (sp.Cost || 0) + ' PP'"></span>
+                                        <span class="text-[10px] bg-indigo-100 text-indigo-900 px-1.5 py-0.5 rounded font-mono font-bold" x-text="'Cost: ' + (sp.Cost || 0) + ' PP'"></span>
                                     </div>
                                     <div class="text-[10px] text-slate-500 font-mono mt-0.5">
                                         <span x-text="sp.Skills ? sp.Skills.replace(/\r?\n/g, ' • ') : (sp.School || 'Spell')"></span>

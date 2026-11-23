@@ -192,13 +192,13 @@
         <div class="combat-tracker-main space-y-3.5">
             <!-- Encounter Intel & Scene Briefing Drawer (Collapsible) -->
             <div x-show="currentEncounter" x-cloak
-                 class="parchment-card border border-amber-900/30 rounded-xl shadow-xs overflow-hidden transition-all duration-200">
+                 class="parchment-card border border-amber-900/30 rounded-xl shadow-sm overflow-hidden transition-all duration-200">
                 <!-- Header Banner / Toggle Strip -->
                 <div class="px-3.5 py-2 bg-gradient-to-r from-amber-100/90 via-amber-50 to-stone-100 border-b border-amber-900/15 flex flex-wrap items-center justify-between gap-2 cursor-pointer select-none"
                      @click="intelExpanded = !intelExpanded">
                     <div class="flex items-center gap-2 flex-wrap min-w-0">
                         <!-- Type Badge with distinct colors & icons -->
-                        <span class="text-[10px] uppercase font-black px-2 py-0.5 rounded shadow-2xs border flex items-center gap-1 shrink-0"
+                        <span class="text-[10px] uppercase font-black px-2 py-0.5 rounded shadow-sm border flex items-center gap-1 shrink-0"
                               :class="{
                                   'bg-rose-100 text-rose-900 border-rose-300': currentEncounter?.type === 'combat',
                                   'bg-amber-100 text-amber-950 border-amber-400': currentEncounter?.type === 'trap_hazard',
@@ -228,7 +228,7 @@
 
                             <!-- Traps Count Chip -->
                             <template x-if="currentEncounter?.traps_and_hazards && currentEncounter.traps_and_hazards.length > 0">
-                                <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-rose-100 text-rose-900 text-[10px] font-bold border border-rose-300 shadow-2xs">
+                                <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-rose-100 text-rose-900 text-[10px] font-bold border border-rose-300 shadow-sm">
                                     <span>⚠️</span> <span x-text="currentEncounter.traps_and_hazards.length + ' Trap' + (currentEncounter.traps_and_hazards.length > 1 ? 's' : '')"></span>
                                 </span>
                             </template>
@@ -257,7 +257,7 @@
                         <!-- Scene & Narrative Tab Button -->
                         <button type="button" @click="activeIntelTab = 'scene'"
                                 class="px-2.5 py-1 rounded-md font-serif font-bold text-xs flex items-center gap-1.5 transition whitespace-nowrap cursor-pointer"
-                                :class="activeIntelTab === 'scene' ? 'bg-amber-200 text-amber-950 border border-amber-400/80 shadow-2xs' : 'text-stone-600 hover:text-amber-900 hover:bg-amber-100/60'">
+                                :class="activeIntelTab === 'scene' ? 'bg-amber-200 text-amber-950 border border-amber-400/80 shadow-sm' : 'text-stone-600 hover:text-amber-900 hover:bg-amber-100/60'">
                             <span>📜</span> Scene Setup
                             <span x-show="currentEncounter?.description" class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>
                         </button>
@@ -265,7 +265,7 @@
                         <!-- Environment Tab Button -->
                         <button type="button" @click="activeIntelTab = 'environment'"
                                 class="px-2.5 py-1 rounded-md font-serif font-bold text-xs flex items-center gap-1.5 transition whitespace-nowrap cursor-pointer"
-                                :class="activeIntelTab === 'environment' ? 'bg-amber-200 text-amber-950 border border-amber-400/80 shadow-2xs' : 'text-stone-600 hover:text-amber-900 hover:bg-amber-100/60'">
+                                :class="activeIntelTab === 'environment' ? 'bg-amber-200 text-amber-950 border border-amber-400/80 shadow-sm' : 'text-stone-600 hover:text-amber-900 hover:bg-amber-100/60'">
                             <span>🌲</span> Environment / Terrain
                             <span x-show="currentEncounter?.environment" class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
                         </button>
@@ -273,7 +273,7 @@
                         <!-- Tactical Features Tab Button -->
                         <button type="button" @click="activeIntelTab = 'tactics'"
                                 class="px-2.5 py-1 rounded-md font-serif font-bold text-xs flex items-center gap-1.5 transition whitespace-nowrap cursor-pointer"
-                                :class="activeIntelTab === 'tactics' ? 'bg-amber-200 text-amber-950 border border-amber-400/80 shadow-2xs' : 'text-stone-600 hover:text-amber-900 hover:bg-amber-100/60'">
+                                :class="activeIntelTab === 'tactics' ? 'bg-amber-200 text-amber-950 border border-amber-400/80 shadow-sm' : 'text-stone-600 hover:text-amber-900 hover:bg-amber-100/60'">
                             <span>🛡️</span> Tactics &amp; Features
                             <span x-show="currentEncounter?.tactics_and_features" class="w-1.5 h-1.5 rounded-full bg-indigo-600"></span>
                         </button>
@@ -281,10 +281,10 @@
                         <!-- Traps & Hazards Tab Button -->
                         <button type="button" @click="activeIntelTab = 'traps'"
                                 class="px-2.5 py-1 rounded-md font-serif font-bold text-xs flex items-center gap-1.5 transition whitespace-nowrap cursor-pointer"
-                                :class="activeIntelTab === 'traps' ? 'bg-amber-200 text-amber-950 border border-amber-400/80 shadow-2xs' : 'text-stone-600 hover:text-amber-900 hover:bg-amber-100/60'">
+                                :class="activeIntelTab === 'traps' ? 'bg-amber-200 text-amber-950 border border-amber-400/80 shadow-sm' : 'text-stone-600 hover:text-amber-900 hover:bg-amber-100/60'">
                             <span>⚠️</span> Traps &amp; Hazards
                             <span x-show="currentEncounter?.traps_and_hazards && currentEncounter.traps_and_hazards.length > 0"
-                                  class="px-1.5 py-0.2 rounded-full text-[9px] font-black"
+                                  class="px-1.5 py-0.5 rounded-full text-[9px] font-black"
                                   :class="activeIntelTab === 'traps' ? 'bg-rose-700 text-white' : 'bg-rose-200 text-rose-900'"
                                   x-text="currentEncounter?.traps_and_hazards?.length || 0"></span>
                         </button>
@@ -292,7 +292,7 @@
                         <!-- GM Notes Tab Button -->
                         <button type="button" @click="activeIntelTab = 'gm'"
                                 class="px-2.5 py-1 rounded-md font-serif font-bold text-xs flex items-center gap-1.5 transition whitespace-nowrap cursor-pointer"
-                                :class="activeIntelTab === 'gm' ? 'bg-amber-200 text-amber-950 border border-amber-400/80 shadow-2xs' : 'text-stone-600 hover:text-amber-900 hover:bg-amber-100/60'">
+                                :class="activeIntelTab === 'gm' ? 'bg-amber-200 text-amber-950 border border-amber-400/80 shadow-sm' : 'text-stone-600 hover:text-amber-900 hover:bg-amber-100/60'">
                             <span>🔒</span> GM Secrets
                             <span x-show="currentEncounter?.gm_notes" class="w-1.5 h-1.5 rounded-full bg-purple-600"></span>
                         </button>
@@ -303,7 +303,7 @@
                         <!-- Tab 1: Scene Setup & Narrative Read-Aloud -->
                         <div x-show="activeIntelTab === 'scene'" class="space-y-2">
                             <template x-if="currentEncounter?.description">
-                                <div class="bg-amber-100/60 border-l-4 border-amber-600 p-3 rounded-r-lg shadow-2xs">
+                                <div class="bg-amber-100/60 border-l-4 border-amber-600 p-3 rounded-r-lg shadow-sm">
                                     <div class="text-[10px] uppercase font-bold text-amber-900/80 tracking-wider font-sans mb-1 flex items-center gap-1">
                                         <span>📜</span> Read-Aloud / Scene Description
                                     </div>
@@ -321,7 +321,7 @@
                         <!-- Tab 2: Environment / Terrain -->
                         <div x-show="activeIntelTab === 'environment'" class="space-y-2">
                             <template x-if="currentEncounter?.environment">
-                                <div class="bg-white/80 border border-stone-300 p-3 rounded-lg shadow-2xs space-y-1.5">
+                                <div class="bg-white/80 border border-stone-300 p-3 rounded-lg shadow-sm space-y-1.5">
                                     <div class="text-[10px] uppercase font-bold text-stone-700 tracking-wider font-sans flex items-center gap-1">
                                         <span>🌲</span> Environment, Terrain &amp; Atmosphere
                                     </div>
@@ -339,7 +339,7 @@
                         <!-- Tab 3: Tactical Complications & Features -->
                         <div x-show="activeIntelTab === 'tactics'" class="space-y-2">
                             <template x-if="currentEncounter?.tactics_and_features">
-                                <div class="bg-white/80 border border-stone-300 p-3 rounded-lg shadow-2xs space-y-1.5">
+                                <div class="bg-white/80 border border-stone-300 p-3 rounded-lg shadow-sm space-y-1.5">
                                     <div class="text-[10px] uppercase font-bold text-indigo-900 tracking-wider font-sans flex items-center gap-1">
                                         <span>🛡️</span> Tactical Complications, Hazards &amp; Battle Features
                                     </div>
@@ -359,17 +359,17 @@
                             <template x-if="currentEncounter?.traps_and_hazards && currentEncounter.traps_and_hazards.length > 0">
                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
                                     <template x-for="(trap, tIdx) in currentEncounter.traps_and_hazards" :key="tIdx">
-                                        <div class="p-2.5 rounded-xl border shadow-xs transition duration-150 space-y-2"
+                                        <div class="p-2.5 rounded-xl border shadow-sm transition duration-150 space-y-2"
                                              :class="trap.is_disabled ? 'bg-stone-100 border-stone-300 opacity-75' : (trap.is_triggered ? 'bg-rose-50/70 border-rose-300 ring-1 ring-rose-400' : 'bg-white border-amber-900/25')">
                                             <!-- Trap Header -->
                                             <div class="flex items-center justify-between gap-1.5 border-b border-stone-200 pb-1">
                                                 <div class="flex items-center gap-1.5 min-w-0">
                                                     <span class="text-sm">⚠️</span>
                                                     <strong class="text-xs text-slate-900 truncate" x-text="trap.name || ('Trap #' + (tIdx + 1))"></strong>
-                                                    <span class="text-[9px] px-1.5 py-0.2 rounded font-bold uppercase bg-stone-100 text-stone-700 border border-stone-300"
+                                                    <span class="text-[9px] px-1.5 py-0.5 rounded font-bold uppercase bg-stone-100 text-stone-700 border border-stone-300"
                                                           x-text="trap.type || 'Mechanical'"></span>
                                                 </div>
-                                                <span class="text-[9px] font-black px-1.5 py-0.2 rounded shrink-0"
+                                                <span class="text-[9px] font-black px-1.5 py-0.5 rounded shrink-0"
                                                       :class="trap.is_disabled ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : (trap.is_triggered ? 'bg-rose-600 text-white' : 'bg-amber-100 text-amber-900 border border-amber-300')"
                                                       x-text="trap.is_disabled ? '✓ Disabled' : (trap.is_triggered ? '💥 Triggered' : '⚡ Armed')"></span>
                                             </div>
@@ -405,7 +405,7 @@
                                             <!-- Action Buttons -->
                                             <div class="flex items-center gap-1.5 pt-1 border-t border-stone-200">
                                                 <button type="button" @click="triggerTrap(trap, tIdx)" :disabled="trap.is_disabled"
-                                                        class="btn-rol-danger text-xs py-1 px-2.5 font-bold cursor-pointer disabled:opacity-40 flex items-center gap-1 shadow-2xs">
+                                                        class="btn-rol-danger text-xs py-1 px-2.5 font-bold cursor-pointer disabled:opacity-40 flex items-center gap-1 shadow-sm">
                                                     <span>⚡</span> Trigger Trap
                                                 </button>
                                                 <button type="button" @click="rollTrapDamage(trap)" :disabled="!trap.damage_effect"
@@ -432,7 +432,7 @@
                         <!-- Tab 5: GM Secrets & Hidden Details -->
                         <div x-show="activeIntelTab === 'gm'" class="space-y-2">
                             <template x-if="currentEncounter?.gm_notes">
-                                <div class="bg-purple-50/70 border-l-4 border-purple-600 p-3 rounded-r-lg shadow-2xs space-y-1">
+                                <div class="bg-purple-50/70 border-l-4 border-purple-600 p-3 rounded-r-lg shadow-sm space-y-1">
                                     <div class="text-[10px] uppercase font-bold text-purple-900 tracking-wider font-sans flex items-center gap-1">
                                         <span>🔒</span> GM Confidential Notes (Secrets, Morale &amp; Clues)
                                     </div>
@@ -490,7 +490,7 @@
                                  return this.showDef && this.showSpecAtt && this.showSpecAbil && this.showSkills && this.showSpells && this.showPossessions;
                              }
                          }"
-                         class="bg-white border rounded-xl shadow-xs transition duration-150 relative overflow-hidden"
+                         class="bg-white border rounded-xl shadow-sm transition duration-150 relative overflow-hidden"
                          :class="{
                              'ring-2 ring-red-600 border-red-500 bg-red-50/50 shadow-lg': (c.hp_curr <= -10 || (c.conditions && (c.conditions.includes('Dead') || c.conditions.includes('DEAD')))),
                              'ring-2 ring-rose-500 border-rose-400 bg-rose-50/30 shadow-md animate-pulse': (c.hp_curr <= 0 && c.hp_curr > -10 && !(c.conditions && (c.conditions.includes('Dead') || c.conditions.includes('DEAD')))),
@@ -522,7 +522,7 @@
 
                                 <!-- Active Turn Status Indicator -->
                                 <template x-if="activeIndex === idx">
-                                    <span class="font-black text-[10px] uppercase px-2 py-0.5 rounded tracking-wider shadow-xs animate-pulse flex items-center gap-1 font-sans"
+                                    <span class="font-black text-[10px] uppercase px-2 py-0.5 rounded tracking-wider shadow-sm animate-pulse flex items-center gap-1 font-sans"
                                           style="background: linear-gradient(135deg, #f59e0b, #d97706) !important; color: #ffffff !important; text-shadow: 0 1px 1px rgba(0,0,0,0.5);">
                                         <span>⚡</span> Active Turn
                                     </span>
@@ -550,7 +550,7 @@
                                 <div class="inline-flex items-center gap-1 bg-slate-900 border border-slate-800 rounded px-2 py-0.5 text-[11px] font-mono">
                                     <span class="text-slate-400 font-bold uppercase text-[10px]">Init:</span>
                                     <input type="number" x-model.number="c.init_total" 
-                                           class="w-10 text-center font-mono font-bold text-xs bg-slate-950 border border-slate-800 rounded text-amber-400 focus:outline-hidden focus:border-amber-500 py-0.5"
+                                           class="w-10 text-center font-mono font-bold text-xs bg-slate-950 border border-slate-800 rounded text-amber-400 focus:outline-none focus:border-amber-500 py-0.5"
                                            placeholder="0" />
                                     <button type="button" @click="rollInitiative(c)" title="Reroll Initiative (1d20 + Mod)"
                                             class="text-xs text-amber-400 hover:text-amber-200 font-bold px-1 rounded hover:bg-slate-800 transition cursor-pointer">
@@ -584,7 +584,7 @@
                             <div class="flex items-center justify-between gap-2 flex-wrap">
                                 <div class="flex items-center gap-2 flex-wrap min-w-0">
                                     <!-- Type Badge (PC / NPC / Monster) -->
-                                    <span class="text-[10px] font-black px-2 py-0.5 rounded uppercase tracking-wider shadow-2xs font-sans"
+                                    <span class="text-[10px] font-black px-2 py-0.5 rounded uppercase tracking-wider shadow-sm font-sans"
                                           :class="{
                                               'bg-indigo-100 text-indigo-900 border border-indigo-300': c.type === 'pc',
                                               'bg-amber-100 text-amber-950 border border-amber-300': c.type === 'npc',
@@ -608,7 +608,7 @@
 
                                 <!-- Level / CL & XP Badge -->
                                 <div class="flex items-center gap-1.5 font-mono text-xs shrink-0">
-                                    <span class="bg-slate-900 text-white font-bold px-2 py-0.5 rounded shadow-2xs text-[11px]"
+                                    <span class="bg-slate-900 text-white font-bold px-2 py-0.5 rounded shadow-sm text-[11px]"
                                           x-text="c.type === 'pc' ? 'Lvl ' + c.level : 'CL ' + (c.statblock?.cl ?? c.level)"></span>
                                     <template x-if="c.statblock?.xp || c.xp">
                                         <span class="text-slate-600 font-semibold text-[11px]" x-text="'(' + (c.statblock?.xp || c.xp) + ' XP)'"></span>
@@ -649,7 +649,7 @@
                             <div>
                                 <strong class="text-slate-950 font-sans font-semibold">Perc</strong> 
                                 <button type="button" @click="rollPerception(c)" 
-                                        class="hover:bg-indigo-50 text-indigo-900 font-bold px-1 py-0.2 rounded hover:underline inline-flex items-center gap-0.5 cursor-pointer"
+                                        class="hover:bg-indigo-50 text-indigo-900 font-bold px-1 py-0.5 rounded hover:underline inline-flex items-center gap-0.5 cursor-pointer"
                                         title="Roll Perception check (1d20! + bonus)">
                                     <span x-text="c.statblock?.perc ?? 10"></span>
                                     <span class="text-[10px] text-indigo-600">🎲</span>
@@ -720,19 +720,19 @@
                             <div class="flex items-center gap-1.5">
                                 <strong class="text-slate-950 font-sans font-semibold">Fort/Ref/Will</strong>
                                 <button type="button" @click="rollSave(c, 'Fort', c.fort)" 
-                                        class="hover:bg-emerald-100 hover:text-emerald-950 px-1 py-0.2 rounded font-bold text-emerald-900 transition cursor-pointer"
+                                        class="hover:bg-emerald-100 hover:text-emerald-950 px-1 py-0.5 rounded font-bold text-emerald-900 transition cursor-pointer"
                                         title="Roll Fortitude Save (1d20! + bonus)">
                                     Fort <span x-text="c.fort"></span> 🎲
                                 </button>
                                 <span class="text-slate-300">/</span>
                                 <button type="button" @click="rollSave(c, 'Ref', c.ref)" 
-                                        class="hover:bg-blue-100 hover:text-blue-950 px-1 py-0.2 rounded font-bold text-blue-900 transition cursor-pointer"
+                                        class="hover:bg-blue-100 hover:text-blue-950 px-1 py-0.5 rounded font-bold text-blue-900 transition cursor-pointer"
                                         title="Roll Reflex Save (1d20! + bonus)">
                                     Ref <span x-text="c.ref"></span> 🎲
                                 </button>
                                 <span class="text-slate-300">/</span>
                                 <button type="button" @click="rollSave(c, 'Will', c.will)" 
-                                        class="hover:bg-indigo-100 hover:text-indigo-950 px-1 py-0.2 rounded font-bold text-indigo-900 transition cursor-pointer"
+                                        class="hover:bg-indigo-100 hover:text-indigo-950 px-1 py-0.5 rounded font-bold text-indigo-900 transition cursor-pointer"
                                         title="Roll Will Save (1d20! + bonus)">
                                     Will <span x-text="c.will"></span> 🎲
                                 </button>
@@ -752,7 +752,7 @@
                                     <div class="flex items-center justify-between gap-1">
                                         <div class="flex items-center gap-0.5 font-mono">
                                             <input type="number" x-model.number="c.ap_curr" min="0" :max="c.ap_max"
-                                                   class="w-8 sm:w-9 text-center font-mono font-bold text-xs bg-white border border-amber-900/30 rounded py-0.5 px-0.5 text-slate-900 focus:outline-hidden" />
+                                                   class="w-8 sm:w-9 text-center font-mono font-bold text-xs bg-white border border-amber-900/30 rounded py-0.5 px-0.5 text-slate-900 focus:outline-none" />
                                             <span class="text-[9px] text-slate-400 font-bold">/</span>
                                             <span class="text-[11px] text-slate-600 font-bold px-0.5" x-text="c.ap_max"></span>
                                         </div>
@@ -785,10 +785,10 @@
                                     <div class="flex items-center justify-between gap-1">
                                         <div class="flex items-center gap-0.5 font-mono">
                                             <input type="number" x-model.number="c.hp_curr"
-                                                   class="w-8 sm:w-9 text-center font-mono font-bold text-xs bg-white border border-rose-900/30 rounded py-0.5 px-0.5 text-slate-900 focus:outline-hidden" />
+                                                   class="w-8 sm:w-9 text-center font-mono font-bold text-xs bg-white border border-rose-900/30 rounded py-0.5 px-0.5 text-slate-900 focus:outline-none" />
                                             <span class="text-[9px] text-slate-400 font-bold">/</span>
                                             <input type="number" x-model.number="c.hp_max"
-                                                   class="w-8 sm:w-9 text-center font-mono text-[11px] bg-slate-100 border border-slate-300 rounded py-0.5 px-0.5 text-slate-600 focus:outline-hidden" />
+                                                   class="w-8 sm:w-9 text-center font-mono text-[11px] bg-slate-100 border border-slate-300 rounded py-0.5 px-0.5 text-slate-600 focus:outline-none" />
                                         </div>
                                         <div class="flex items-center gap-0.5 shrink-0">
                                             <button type="button" @click="applyHpDelta(c, -5)" title="-5 HP" class="px-0.5 sm:px-1 py-0.5 bg-rose-100 hover:bg-rose-200 text-rose-900 text-[9px] font-bold rounded border border-rose-300 cursor-pointer">-5</button>
@@ -817,10 +817,10 @@
                                     <div class="flex items-center justify-between gap-1">
                                         <div class="flex items-center gap-0.5 font-mono">
                                             <input type="number" x-model.number="c.sp_curr" min="0"
-                                                   class="w-8 sm:w-9 text-center font-mono font-bold text-xs bg-white border border-blue-900/30 rounded py-0.5 px-0.5 text-slate-900 focus:outline-hidden" />
+                                                   class="w-8 sm:w-9 text-center font-mono font-bold text-xs bg-white border border-blue-900/30 rounded py-0.5 px-0.5 text-slate-900 focus:outline-none" />
                                             <span class="text-[9px] text-slate-400 font-bold">/</span>
                                             <input type="number" x-model.number="c.sp_max"
-                                                   class="w-8 sm:w-9 text-center font-mono text-[11px] bg-slate-100 border border-slate-300 rounded py-0.5 px-0.5 text-slate-600 focus:outline-hidden" />
+                                                   class="w-8 sm:w-9 text-center font-mono text-[11px] bg-slate-100 border border-slate-300 rounded py-0.5 px-0.5 text-slate-600 focus:outline-none" />
                                         </div>
                                         <div class="flex items-center gap-0.5 shrink-0">
                                             <button type="button" @click="c.sp_curr = Math.max(0, c.sp_curr - 5)" title="-5 SP" class="px-0.5 sm:px-1 py-0.5 bg-blue-100 hover:bg-blue-200 text-blue-900 text-[9px] font-bold rounded border border-blue-300 cursor-pointer">-5</button>
@@ -844,10 +844,10 @@
                                     <div class="flex items-center justify-between gap-1">
                                         <div class="flex items-center gap-0.5 font-mono">
                                             <input type="number" x-model.number="c.pp_curr" min="0"
-                                                   class="w-8 sm:w-9 text-center font-mono font-bold text-xs bg-white border border-purple-900/30 rounded py-0.5 px-0.5 text-slate-900 focus:outline-hidden" />
+                                                   class="w-8 sm:w-9 text-center font-mono font-bold text-xs bg-white border border-purple-900/30 rounded py-0.5 px-0.5 text-slate-900 focus:outline-none" />
                                             <span class="text-[9px] text-slate-400 font-bold">/</span>
                                             <input type="number" x-model.number="c.pp_max"
-                                                   class="w-8 sm:w-9 text-center font-mono text-[11px] bg-slate-100 border border-slate-300 rounded py-0.5 px-0.5 text-slate-600 focus:outline-hidden" />
+                                                   class="w-8 sm:w-9 text-center font-mono text-[11px] bg-slate-100 border border-slate-300 rounded py-0.5 px-0.5 text-slate-600 focus:outline-none" />
                                         </div>
                                         <div class="flex items-center gap-0.5 shrink-0">
                                             <button type="button" @click="c.pp_curr = Math.max(0, c.pp_curr - 5)" title="-5 PP" class="px-0.5 sm:px-1 py-0.5 bg-purple-100 hover:bg-purple-200 text-purple-900 text-[9px] font-bold rounded border border-purple-300 cursor-pointer">-5</button>
@@ -868,7 +868,7 @@
                                 <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider mr-0.5 font-sans">Conditions:</span>
                                 
                                 <template x-for="(cond, cIdx) in c.conditions" :key="cIdx">
-                                    <span class="inline-flex items-center gap-1 text-xs font-bold px-2 py-0.5 rounded border shadow-2xs font-mono"
+                                    <span class="inline-flex items-center gap-1 text-xs font-bold px-2 py-0.5 rounded border shadow-sm font-mono"
                                           :class="{
                                               'bg-red-700 text-white border-red-800 font-extrabold': cond === 'Dead' || cond === 'DEAD',
                                               'bg-rose-600 text-white border-rose-700 font-extrabold animate-pulse': cond === 'Dying' || cond === 'DYING',
@@ -891,7 +891,7 @@
                                         <!-- Search filter -->
                                         <div class="px-2 py-1 border-b border-slate-200" @click.stop>
                                             <input type="text" x-model="condSearch" placeholder="Filter conditions..."
-                                                   class="w-full px-2 py-1 text-xs border border-slate-300 rounded-lg focus:outline-hidden focus:ring-1 focus:ring-amber-500 bg-slate-50 text-slate-900" />
+                                                   class="w-full px-2 py-1 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-amber-500 bg-slate-50 text-slate-900" />
                                         </div>
                                         <div class="max-h-56 overflow-y-auto pr-0.5 divide-y divide-slate-100">
                                             <template x-for="condObj in filteredConditions(condSearch)" :key="condObj.name">
@@ -948,7 +948,7 @@
                                 <!-- Render from c.attacks array -->
                                 <template x-for="att in c.attacks" :key="att.id">
                                     <div class="flex items-center justify-between gap-2 p-1.5 rounded-lg border transition"
-                                         :class="(c.main_attack && c.main_attack.id === att.id) ? 'bg-amber-50/70 border-amber-300 shadow-2xs' : 'bg-slate-50/40 border-slate-200 hover:bg-slate-50'">
+                                         :class="(c.main_attack && c.main_attack.id === att.id) ? 'bg-amber-50/70 border-amber-300 shadow-sm' : 'bg-slate-50/40 border-slate-200 hover:bg-slate-50'">
                                         <div class="flex items-center gap-2 flex-wrap min-w-0">
                                             <!-- Radio to set active attack -->
                                             <label class="flex items-center gap-1 cursor-pointer" :title="'Set as Active Attack: ' + att.name">
@@ -967,7 +967,7 @@
                                             <strong class="font-serif font-bold text-slate-950 text-xs sm:text-[13px]" x-text="att.name"></strong>
 
                                             <!-- Attack Type Badge -->
-                                            <span class="text-[9px] px-1.5 py-0.2 rounded font-bold font-mono uppercase"
+                                            <span class="text-[9px] px-1.5 py-0.5 rounded font-bold font-mono uppercase"
                                                   :class="{
                                                       'bg-indigo-100 text-indigo-800 border border-indigo-200': att.type === 'melee',
                                                       'bg-emerald-100 text-emerald-800 border border-emerald-200': att.type === 'ranged',
@@ -996,7 +996,7 @@
                                         <!-- Dedicated Roll Attack Button for THIS Attack -->
                                         <button type="button" 
                                                 @click="rollAttack(c, att)"
-                                                class="btn-rol-primary text-xs py-1 px-2.5 font-bold flex items-center gap-1 shrink-0 shadow-2xs cursor-pointer"
+                                                class="btn-rol-primary text-xs py-1 px-2.5 font-bold flex items-center gap-1 shrink-0 shadow-sm cursor-pointer"
                                                 title="Roll Attack and calculate damage">
                                             <span>🎲</span> Roll Attack
                                         </button>
@@ -1011,7 +1011,7 @@
                                                 <span class="text-xs font-mono text-slate-800" x-text="line"></span>
                                                 <button type="button" 
                                                         @click="rollAttack(c, { id: 'line_' + lIdx, name: 'Attack', bonus: 0, damage: '1d6', ap: 5, crit: '20/x2' })"
-                                                        class="btn-rol-primary text-xs py-1 px-2.5 font-bold flex items-center gap-1 shrink-0 shadow-2xs cursor-pointer"
+                                                        class="btn-rol-primary text-xs py-1 px-2.5 font-bold flex items-center gap-1 shrink-0 shadow-sm cursor-pointer"
                                                         title="Roll Attack">
                                                     <span>🎲</span> Roll Attack
                                                 </button>
@@ -1063,7 +1063,7 @@
                                         <template x-for="sk in c.statblock.skills" :key="sk.id">
                                             <button type="button" 
                                                     @click="rollSkillCheck(c, sk.name, sk.level)"
-                                                    class="hover:bg-slate-200 hover:text-slate-950 px-1.5 py-0.2 rounded transition cursor-pointer inline-flex items-center gap-0.5 text-slate-800 border border-slate-200 bg-white shadow-2xs"
+                                                    class="hover:bg-slate-200 hover:text-slate-950 px-1.5 py-0.5 rounded transition cursor-pointer inline-flex items-center gap-0.5 text-slate-800 border border-slate-200 bg-white shadow-sm"
                                                     :title="'Roll ' + sk.name + ' Check (1d20! + ' + sk.level + ')'">
                                                 <span x-text="sk.str"></span>
                                                 <span class="text-[9px] text-indigo-600">🎲</span>
@@ -1130,7 +1130,7 @@
                                 <strong class="text-amber-950 font-sans font-semibold flex items-center gap-1.5">
                                     <span>🎭</span> Lore, Personality &amp; Connections
                                     <span x-show="(c.appearance && c.appearance.trim()) || (c.personality && c.personality.trim()) || (c.history && c.history.trim()) || (c.connections && c.connections.trim())"
-                                          class="text-[10px] bg-amber-200/80 text-amber-950 px-1.5 py-0.2 rounded font-bold">Saved Details</span>
+                                          class="text-[10px] bg-amber-200/80 text-amber-950 px-1.5 py-0.5 rounded font-bold">Saved Details</span>
                                 </strong>
                                 <button type="button" class="text-[10px] text-slate-500 font-mono" x-text="showLore ? '[−]' : '[+]'"></button>
                             </div>
@@ -1138,22 +1138,22 @@
                                 <div class="bg-white/90 border border-amber-900/20 rounded p-2">
                                     <label class="block text-[10px] font-bold uppercase tracking-wider text-amber-900 mb-1">👁️ Appearance</label>
                                     <textarea x-model="c.appearance" rows="2" placeholder="Physical appearance, bearing, distinguishing marks..."
-                                              class="w-full text-xs font-sans p-1.5 border border-slate-200 rounded focus:outline-hidden focus:border-amber-500 bg-slate-50/60 text-slate-800 leading-relaxed"></textarea>
+                                              class="w-full text-xs font-sans p-1.5 border border-slate-200 rounded focus:outline-none focus:border-amber-500 bg-slate-50/60 text-slate-800 leading-relaxed"></textarea>
                                 </div>
                                 <div class="bg-white/90 border border-amber-900/20 rounded p-2">
                                     <label class="block text-[10px] font-bold uppercase tracking-wider text-amber-900 mb-1">💬 Personality &amp; Behavior</label>
                                     <textarea x-model="c.personality" rows="2" placeholder="Disposition, quirks, instincts, combat behavior..."
-                                              class="w-full text-xs font-sans p-1.5 border border-slate-200 rounded focus:outline-hidden focus:border-amber-500 bg-slate-50/60 text-slate-800 leading-relaxed"></textarea>
+                                              class="w-full text-xs font-sans p-1.5 border border-slate-200 rounded focus:outline-none focus:border-amber-500 bg-slate-50/60 text-slate-800 leading-relaxed"></textarea>
                                 </div>
                                 <div class="bg-white/90 border border-amber-900/20 rounded p-2">
                                     <label class="block text-[10px] font-bold uppercase tracking-wider text-amber-900 mb-1">📜 Background History &amp; Origin</label>
                                     <textarea x-model="c.history" rows="2" placeholder="Origin, past events, lair history..."
-                                              class="w-full text-xs font-sans p-1.5 border border-slate-200 rounded focus:outline-hidden focus:border-amber-500 bg-slate-50/60 text-slate-800 leading-relaxed"></textarea>
+                                              class="w-full text-xs font-sans p-1.5 border border-slate-200 rounded focus:outline-none focus:border-amber-500 bg-slate-50/60 text-slate-800 leading-relaxed"></textarea>
                                 </div>
                                 <div class="bg-white/90 border border-amber-900/20 rounded p-2">
                                     <label class="block text-[10px] font-bold uppercase tracking-wider text-amber-900 mb-1">🕸️ Connections &amp; Hooks</label>
                                     <textarea x-model="c.connections" rows="2" placeholder="Allies, rivals, ecology hooks, plot ties..."
-                                              class="w-full text-xs font-sans p-1.5 border border-slate-200 rounded focus:outline-hidden focus:border-amber-500 bg-slate-50/60 text-slate-800 leading-relaxed"></textarea>
+                                              class="w-full text-xs font-sans p-1.5 border border-slate-200 rounded focus:outline-none focus:border-amber-500 bg-slate-50/60 text-slate-800 leading-relaxed"></textarea>
                                 </div>
                             </div>
                         </div>
@@ -1170,7 +1170,7 @@
                             <div x-show="showNotes" class="mt-1.5 space-y-1">
                                 <textarea x-model="c.notes" rows="2" 
                                           placeholder="Buffs, spell durations, concentration, positioning, GM notes..."
-                                          class="w-full text-xs font-mono p-1.5 border border-slate-300 rounded focus:outline-hidden focus:border-amber-500 bg-slate-50 text-slate-800"></textarea>
+                                          class="w-full text-xs font-mono p-1.5 border border-slate-300 rounded focus:outline-none focus:border-amber-500 bg-slate-50 text-slate-800"></textarea>
                             </div>
                         </div>
                     </div>
@@ -1188,7 +1188,7 @@
                      @click="trapsSidebarOpen = !trapsSidebarOpen">
                     <div class="font-bold text-xs text-slate-900 flex items-center gap-1.5 font-display uppercase tracking-wider">
                         <span>⚠️</span> Active Traps
-                        <span class="text-[10px] text-amber-950 bg-amber-200/90 border border-amber-400 px-1.5 py-0.2 rounded-full font-mono font-bold"
+                        <span class="text-[10px] text-amber-950 bg-amber-200/90 border border-amber-400 px-1.5 py-0.5 rounded-full font-mono font-bold"
                               x-text="currentEncounter?.traps_and_hazards?.length || 0"></span>
                     </div>
                     <button type="button" class="text-[10px] text-amber-900/60 font-bold"
@@ -1201,7 +1201,7 @@
                              :class="trap.is_disabled ? 'bg-stone-100 border-stone-300 opacity-70' : (trap.is_triggered ? 'bg-rose-50 border-rose-300' : 'bg-white border-amber-900/20')">
                             <div class="flex items-center justify-between gap-1">
                                 <strong class="text-slate-900 truncate text-[11px]" x-text="trap.name || ('Trap #' + (tIdx + 1))"></strong>
-                                <span class="text-[8px] font-black px-1.5 py-0.2 rounded uppercase shrink-0"
+                                <span class="text-[8px] font-black px-1.5 py-0.5 rounded uppercase shrink-0"
                                       :class="trap.is_disabled ? 'bg-emerald-100 text-emerald-800' : (trap.is_triggered ? 'bg-rose-600 text-white' : 'bg-amber-100 text-amber-900')"
                                       x-text="trap.is_disabled ? 'Disabled' : (trap.is_triggered ? 'Triggered' : 'Armed')"></span>
                             </div>
@@ -1320,7 +1320,10 @@
     </div>
 
     <!-- Monster Reference Search Modal -->
-    <div x-show="showMonsterModal" 
+    <div x-show="showMonsterModal"
+         role="dialog"
+         aria-modal="true"
+         aria-label="Search Bestiary Monsters"
          style="display: none; z-index: 9999;" 
          class="fixed inset-0 z-[9999] overflow-y-auto bg-slate-950/80 backdrop-blur-sm min-h-full flex items-start sm:items-center justify-center p-2 sm:p-4 pt-4 sm:pt-8" 
          @keydown.escape.window="showMonsterModal = false">
@@ -1455,10 +1458,10 @@
                         <div class="space-y-1 flex-1 min-w-0">
                             <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
                                 <span class="font-bold text-sm text-slate-900 font-serif" x-text="m.name"></span>
-                                <span class="bg-rose-100 text-rose-900 text-[10px] font-bold px-1.5 py-0.2 rounded border border-rose-200 font-mono" x-text="'Lvl ' + m.level"></span>
-                                <span class="bg-slate-100 text-slate-700 text-[10px] font-medium px-1.5 py-0.2 rounded border border-slate-200" x-text="(m.size_abbr ? m.size_abbr + ' ' : '') + (m.type_name || 'Creature')"></span>
+                                <span class="bg-rose-100 text-rose-900 text-[10px] font-bold px-1.5 py-0.5 rounded border border-rose-200 font-mono" x-text="'Lvl ' + m.level"></span>
+                                <span class="bg-slate-100 text-slate-700 text-[10px] font-medium px-1.5 py-0.5 rounded border border-slate-200" x-text="(m.size_abbr ? m.size_abbr + ' ' : '') + (m.type_name || 'Creature')"></span>
                                 <template x-if="m.subtype_name && m.subtype_name !== m.type_name">
-                                    <span class="bg-amber-50 text-amber-800 text-[10px] font-medium px-1.5 py-0.2 rounded border border-amber-200" x-text="m.subtype_name"></span>
+                                    <span class="bg-amber-50 text-amber-800 text-[10px] font-medium px-1.5 py-0.5 rounded border border-amber-200" x-text="m.subtype_name"></span>
                                 </template>
                                 <template x-if="m.descriptors">
                                     <span class="text-[10px] text-slate-500 font-mono italic" x-text="'(' + m.descriptors + ')'"></span>
@@ -1543,7 +1546,7 @@
     </div>
 
     <!-- Custom Combatant Modal -->
-    <div x-show="showCustomModal" style="display: none; z-index: 9999;" class="fixed inset-0 z-[9999] overflow-y-auto bg-slate-950/80 backdrop-blur-sm min-h-full flex items-start sm:items-center justify-center p-2 sm:p-4 pt-4 sm:pt-8" @keydown.escape.window="showCustomModal = false">
+    <div x-show="showCustomModal" role="dialog" aria-modal="true" aria-label="Add Custom Combatant" style="display: none; z-index: 9999;" class="fixed inset-0 z-[9999] overflow-y-auto bg-slate-950/80 backdrop-blur-sm min-h-full flex items-start sm:items-center justify-center p-2 sm:p-4 pt-4 sm:pt-8" @keydown.escape.window="showCustomModal = false">
         <div @click.outside="showCustomModal = false" class="bg-white rounded-xl shadow-2xl max-w-md w-full p-5 space-y-4 border border-slate-300 relative z-[10000] max-h-[92vh] flex flex-col my-auto">
             <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                 <h3 class="font-bold text-base text-slate-900 flex items-center gap-2">
@@ -1639,7 +1642,10 @@
     </div>
 
     <!-- End Encounter Summary & Resolution Modal -->
-    <div x-show="showEndEncounterModal" 
+    <div x-show="showEndEncounterModal"
+         role="dialog"
+         aria-modal="true"
+         aria-label="End Encounter Summary"
          style="display: none; z-index: 9999;" 
          class="fixed inset-0 z-[9999] overflow-y-auto bg-slate-950/80 backdrop-blur-sm min-h-full flex items-start sm:items-center justify-center p-2 sm:p-4 pt-4 sm:pt-8" 
          @keydown.escape.window="showEndEncounterModal = false">
@@ -1672,15 +1678,15 @@
                         <div class="font-bold text-slate-900 text-sm font-serif" x-text="currentEncounterName"></div>
                     </div>
                     <div class="flex items-center gap-3">
-                        <div class="bg-white px-2.5 py-1 rounded-lg border border-emerald-300 shadow-2xs text-center font-mono">
+                        <div class="bg-white px-2.5 py-1 rounded-lg border border-emerald-300 shadow-sm text-center font-mono">
                             <div class="text-[9px] text-slate-500 uppercase font-sans font-bold">Foes Defeated</div>
                             <div class="text-xs font-black text-emerald-700" x-text="defeatedFoesCount + ' / ' + totalFoesCount"></div>
                         </div>
-                        <div class="bg-white px-2.5 py-1 rounded-lg border border-emerald-300 shadow-2xs text-center font-mono">
+                        <div class="bg-white px-2.5 py-1 rounded-lg border border-emerald-300 shadow-sm text-center font-mono">
                             <div class="text-[9px] text-slate-500 uppercase font-sans font-bold">Rounds Fought</div>
                             <div class="text-xs font-black text-amber-700" x-text="round"></div>
                         </div>
-                        <div class="bg-white px-2.5 py-1 rounded-lg border shadow-2xs text-center font-mono"
+                        <div class="bg-white px-2.5 py-1 rounded-lg border shadow-sm text-center font-mono"
                              :class="endSummary.items && endSummary.items.length > 0 ? 'border-amber-400 bg-amber-50/60' : 'border-slate-200'">
                             <div class="text-[9px] text-slate-500 uppercase font-sans font-bold">Additional Loot</div>
                             <div class="text-xs font-black"
@@ -1700,14 +1706,14 @@
                         </div>
                         <div class="space-y-1.5 max-h-40 overflow-y-auto pr-1">
                             <template x-for="pc in partyCombatants" :key="pc.id">
-                                <div class="p-1.5 bg-white rounded-lg border border-slate-200 shadow-2xs flex items-center justify-between gap-1 text-[11px]">
+                                <div class="p-1.5 bg-white rounded-lg border border-slate-200 shadow-sm flex items-center justify-between gap-1 text-[11px]">
                                     <div class="truncate">
                                         <strong class="text-slate-900" x-text="pc.name"></strong>
                                         <span class="text-[9px] text-slate-400 font-mono" x-text="' (Lvl ' + pc.level + ')'"></span>
                                     </div>
                                     <div class="flex items-center gap-1.5 shrink-0 font-mono">
                                         <span class="text-slate-600 font-bold" x-text="pc.hp_curr + '/' + pc.hp_max + ' HP'"></span>
-                                        <span class="text-[9px] font-black px-1.5 py-0.2 rounded"
+                                        <span class="text-[9px] font-black px-1.5 py-0.5 rounded"
                                               :class="{
                                                   'bg-emerald-100 text-emerald-800': pc.hp_curr > pc.hp_max * 0.5,
                                                   'bg-amber-100 text-amber-800': pc.hp_curr <= pc.hp_max * 0.5 && pc.hp_curr > 0,
@@ -1729,13 +1735,13 @@
                         </div>
                         <div class="space-y-1.5 max-h-40 overflow-y-auto pr-1">
                             <template x-for="foe in foeCombatants" :key="foe.id">
-                                <div class="p-1.5 bg-white rounded-lg border border-slate-200 shadow-2xs flex items-center justify-between gap-1 text-[11px]">
+                                <div class="p-1.5 bg-white rounded-lg border border-slate-200 shadow-sm flex items-center justify-between gap-1 text-[11px]">
                                     <div class="truncate">
                                         <strong class="text-slate-900" x-text="foe.name"></strong>
                                         <span class="text-[9px] text-slate-400 font-mono" x-text="' (Lvl ' + foe.level + ')'"></span>
                                     </div>
                                     <div class="flex items-center gap-1.5 shrink-0 font-mono">
-                                        <span class="text-[9px] font-black px-1.5 py-0.2 rounded"
+                                        <span class="text-[9px] font-black px-1.5 py-0.5 rounded"
                                               :class="{
                                                   'bg-slate-200 text-slate-700': foe.hp_curr <= 0,
                                                   'bg-rose-100 text-rose-800': foe.hp_curr > 0
@@ -1812,7 +1818,7 @@
                             </div>
                             <div class="max-h-32 overflow-y-auto space-y-1 pr-1 border border-amber-200/90 rounded-lg p-1.5 bg-white/80">
                                 <template x-for="(item, itemIdx) in endSummary.items" :key="itemIdx">
-                                    <div class="flex items-center justify-between gap-2 px-2.5 py-1 bg-white rounded border border-slate-200 text-xs shadow-2xs">
+                                    <div class="flex items-center justify-between gap-2 px-2.5 py-1 bg-white rounded border border-slate-200 text-xs shadow-sm">
                                         <div class="font-bold text-slate-900 truncate flex items-center gap-1.5">
                                             <span class="text-amber-600 text-[10px]">◆</span>
                                             <span x-text="item.name"></span>
@@ -2785,7 +2791,7 @@ function combatTrackerApp() {
                 window.location.href = dest;
             } catch (e) {
                 console.error(e);
-                alert('Error completing encounter: ' + e.message);
+                window.rolToast('Error completing encounter: ' + e.message, 'error');
                 this.isEndingEncounter = false;
             }
         },
@@ -2812,7 +2818,7 @@ function combatTrackerApp() {
                 window.location.href = dest;
             } catch (e) {
                 console.error(e);
-                alert('Error completing encounter: ' + e.message);
+                window.rolToast('Error completing encounter: ' + e.message, 'error');
                 this.isEndingEncounter = false;
             }
         },
@@ -3306,9 +3312,42 @@ function combatTrackerApp() {
             }
         },
 
+        sanitizeLogHtml(raw) {
+            const str = String(raw ?? '');
+            const parser = new DOMParser();
+            const doc = parser.parseFromString('<div>' + str + '</div>', 'text/html');
+            const allowedTags = new Set(['STRONG', 'B', 'EM', 'I', 'BR', 'SPAN', 'CODE']);
+            const walk = (node) => {
+                let out = '';
+                node.childNodes.forEach(child => {
+                    if (child.nodeType === Node.TEXT_NODE) {
+                        out += child.textContent
+                            .replace(/&/g, '&amp;')
+                            .replace(/</g, '&lt;')
+                            .replace(/>/g, '&gt;')
+                            .replace(/"/g, '&quot;');
+                    } else if (child.nodeType === Node.ELEMENT_NODE) {
+                        const tag = child.tagName.toUpperCase();
+                        if (tag === 'BR') {
+                            out += '<br/>';
+                        } else if (allowedTags.has(tag)) {
+                            const cls = child.getAttribute('class');
+                            const safeCls = cls ? ' class="' + cls.replace(/[^a-zA-Z0-9_\-\s:\/\[\]]/g, '') + '"' : '';
+                            const lower = tag.toLowerCase();
+                            out += `<${lower}${safeCls}>${walk(child)}</${lower}>`;
+                        } else {
+                            out += walk(child);
+                        }
+                    }
+                });
+                return out;
+            };
+            return walk(doc.body.firstChild || doc.body);
+        },
+
         logEvent(msg) {
             const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-            this.eventLog.unshift({ time, msg });
+            this.eventLog.unshift({ time, msg: this.sanitizeLogHtml(msg) });
             if (this.eventLog.length > 50) this.eventLog.pop();
         }
     };

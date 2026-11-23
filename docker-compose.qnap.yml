@@ -9,12 +9,21 @@ services:
       - "8090:80"
     volumes:
       - /share/Container/rold20:/var/www/html
-      - /share/Container/rold20/docker/php.ini:/usr/local/etc/php/conf.d/custom.ini:ro
+      - /share/Container/rold20/docker/php.ini:/usr/local/etc/php/conf.d/99-custom.ini:ro
     environment:
+      APP_NAME: "RoL d20"
+      APP_ENV: production
+      APP_DEBUG: "false"
+      DB_CONNECTION: mysql
       DB_HOST: db
-      DB_USER: rold20_user
-      DB_PASSWORD: rold20_pass
-      DB_NAME: rold20
+      DB_PORT: 3306
+      DB_DATABASE: ${DB_NAME:-rold20}
+      DB_USERNAME: ${DB_USER:-rold20_user}
+      DB_PASSWORD: ${DB_PASSWORD:-rold20_pass}
+      DB_USER: ${DB_USER:-rold20_user}
+      DB_NAME: ${DB_NAME:-rold20}
+      SESSION_DRIVER: cookie
+      CACHE_STORE: file
     depends_on:
       db:
         condition: service_healthy
@@ -26,12 +35,12 @@ services:
     container_name: rold20_db
     restart: unless-stopped
     ports:
-      - "3307:3306"
+      - "127.0.0.1:${DB_PORT:-3307}:3306"
     environment:
-      MYSQL_ROOT_PASSWORD: root_password
-      MYSQL_DATABASE: rold20
-      MYSQL_USER: rold20_user
-      MYSQL_PASSWORD: rold20_pass
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root_password}
+      MYSQL_DATABASE: ${DB_NAME:-rold20}
+      MYSQL_USER: ${DB_USER:-rold20_user}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-rold20_pass}
     volumes:
       - db_data:/var/lib/mysql
       - /share/Container/rold20/dbdump/Dump20200708.sql:/docker-entrypoint-initdb.d/01-initial-dump.sql:ro
@@ -46,14 +55,12 @@ services:
   phpmyadmin:
     image: phpmyadmin:latest
     container_name: rold20_phpmyadmin
+    profiles: ["dev"]
     restart: unless-stopped
     ports:
-      - "8885:80"
+      - "127.0.0.1:${PMA_PORT:-8885}:80"
     environment:
       PMA_HOST: db
-      PMA_USER: rold20_user
-      PMA_PASSWORD: rold20_pass
-      PMA_DB: rold20
     depends_on:
       - db
     networks:

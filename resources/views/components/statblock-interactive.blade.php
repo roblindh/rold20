@@ -223,7 +223,7 @@
 @endphp
 
 <div id="{{ $componentId }}" 
-     class="statblock-container bg-white border border-slate-800 rounded-lg shadow-xs overflow-hidden text-slate-900 text-xs font-mono leading-normal"
+     class="statblock-container bg-white border border-slate-800 rounded-lg shadow-sm overflow-hidden text-slate-900 text-xs font-mono leading-normal"
      x-data="{
          viewMode: '{{ $initialMode }}',
          showMob: true,
@@ -264,7 +264,7 @@
                     @click="isAnyCollapsed() ? toggleAll(true) : toggleAll(false)"
                     class="px-1.5 py-0.5 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white rounded border border-slate-700 transition text-[10px]"
                     :title="isAnyCollapsed() ? 'Expand all sections' : 'Collapse all sections'">
-                <span x-text="isAnyCollapsed() ? 'Expand All [−]' : 'Collapse All [+]'"></span>
+                <span x-text="isAnyCollapsed() ? 'Expand All [+]' : 'Collapse All [−]'"></span>
             </button>
 
             @if($canToggleMode)
@@ -272,14 +272,14 @@
                 <div class="inline-flex rounded bg-slate-800 p-0.5 border border-slate-700">
                     <button type="button" 
                             @click="viewMode = 'interactive'"
-                            :class="viewMode === 'interactive' ? 'bg-indigo-600 text-white font-bold shadow-xs' : 'text-slate-300 hover:text-white'"
+                            :class="viewMode === 'interactive' ? 'bg-indigo-600 text-white font-bold shadow-sm' : 'text-slate-300 hover:text-white'"
                             :style="viewMode === 'interactive' ? 'background-color: #4f46e5; color: #ffffff;' : 'color: #cbd5e1;'"
                             class="px-2 py-0.5 rounded transition text-[10px]">
                         Interactive
                     </button>
                     <button type="button" 
                             @click="viewMode = 'classic'"
-                            :class="viewMode === 'classic' ? 'bg-indigo-600 text-white font-bold shadow-xs' : 'text-slate-300 hover:text-white'"
+                            :class="viewMode === 'classic' ? 'bg-indigo-600 text-white font-bold shadow-sm' : 'text-slate-300 hover:text-white'"
                             :style="viewMode === 'classic' ? 'background-color: #4f46e5; color: #ffffff;' : 'color: #cbd5e1;'"
                             class="px-2 py-0.5 rounded transition text-[10px]">
                         Classic
@@ -291,9 +291,10 @@
             <button type="button" 
                     @click="
                         if ($refs.classicBlock) {
-                            const raw = $refs.classicBlock.innerText || $refs.classicBlock.textContent || '';
-                            const md = `### Stat Block: {{ $name }}\n\`\`\`text\n${raw.trim()}\n\`\`\`\n**Configuration:**\n\`${$refs.configInput ? $refs.configInput.value : ''}\``;
-                            navigator.clipboard.writeText(md);
+                            const raw = ($refs.classicBlock.innerText || $refs.classicBlock.textContent || '').trim();
+                            const sbName = @js($name);
+                            const md = '### Stat Block: ' + sbName + '\n```text\n' + raw + '\n```\n**Configuration:**\n`' + ($refs.configInput ? $refs.configInput.value : '') + '`';
+                            window.rolCopyText(md);
                             copiedMd = true;
                             setTimeout(() => copiedMd = false, 2000);
                         }
@@ -308,7 +309,7 @@
                         if ($refs.classicBlock) {
                             const tmp = document.createElement('div');
                             tmp.innerHTML = $refs.classicBlock.innerHTML;
-                            navigator.clipboard.writeText(tmp.textContent || tmp.innerText || '');
+                            window.rolCopyText(tmp.textContent || tmp.innerText || '');
                             copiedSb = true;
                             setTimeout(() => copiedSb = false, 2000);
                         }
@@ -322,7 +323,7 @@
                 <button type="button" 
                         @click="
                             if ($refs.configInput) {
-                                navigator.clipboard.writeText($refs.configInput.value || '');
+                                window.rolCopyText($refs.configInput.value || '');
                                 copiedCfg = true;
                                 setTimeout(() => copiedCfg = false, 2000);
                             }
@@ -533,7 +534,7 @@
                    readonly 
                    x-ref="configInput"
                    value="{{ $configString }}" 
-                   class="bg-slate-950 border border-slate-800 rounded px-2 py-0.5 text-slate-300 w-full font-mono text-[10px] focus:outline-hidden focus:border-amber-500 select-all" />
+                   class="bg-slate-950 border border-slate-800 rounded px-2 py-0.5 text-slate-300 w-full font-mono text-[10px] focus:outline-none focus:border-amber-500 select-all" />
         </div>
     @endif
 </div>

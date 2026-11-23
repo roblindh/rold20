@@ -6,6 +6,7 @@ namespace App\Http\Controllers;
 use App\Services\Combat\CombatSimulatorService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
 
 class CombatSimulatorController extends Controller
@@ -66,9 +67,10 @@ class CombatSimulatorController extends Controller
                 'combatant' => $combatant,
             ]);
         } catch (\Throwable $e) {
+            Log::error('CombatSimulator getEntityInfo failed: ' . $e->getMessage(), ['exception' => $e]);
             return response()->json([
                 'status' => 'error',
-                'message' => $e->getMessage(),
+                'message' => config('app.debug') ? $e->getMessage() : 'Failed to load combatant statistics.',
             ], 500);
         }
     }
@@ -114,9 +116,10 @@ class CombatSimulatorController extends Controller
                 'data' => $result,
             ]);
         } catch (\Throwable $e) {
+            Log::error('CombatSimulator simulate failed: ' . $e->getMessage(), ['exception' => $e]);
             return response()->json([
                 'status' => 'error',
-                'message' => $e->getMessage(),
+                'message' => config('app.debug') ? $e->getMessage() : 'Combat simulation failed.',
             ], 500);
         }
     }

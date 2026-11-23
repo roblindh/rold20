@@ -29,6 +29,13 @@ class ProceduralItemFactory
     protected static ?array $townTypesCache = null;
 
     /**
+     * Static caches for treasure & creature lookup tables
+     */
+    protected static ?array $treasureMagicCache = null;
+    protected static ?array $treasureRandomCache = null;
+    protected static ?array $creaturesTreasureCache = null;
+
+    /**
      * Ensure application rules data is loaded
      */
     public static function ensureAppLoaded(): void
@@ -174,7 +181,7 @@ class ProceduralItemFactory
         $baseItem = null;
 
         if ($baseItemName) {
-            foreach ($_APP['items'] as $it) {
+            foreach ($_APP['items'] ?? [] as $it) {
                 if (strcasecmp($it['Name'], $baseItemName) === 0) {
                     if (!isset($options['ignore_budget']) && (float)($it['BaseValue'] ?? 0) > $maxBudgetSp) {
                         $baseItem = null;
@@ -208,7 +215,7 @@ class ProceduralItemFactory
                     if ($category === 'any') {
                         return str_contains($stName, 'weapon') || str_contains($stName, 'ammunition');
                     }
-                    return str_contains($stName, 'melee weapon') || str_contains($stName, 'weapons');
+                    return str_contains($stName, 'melee weapon') || $st === 6;
                 })
                 ->values()
                 ->all();
@@ -433,7 +440,7 @@ class ProceduralItemFactory
         $baseItem = null;
 
         if ($baseItemName) {
-            foreach ($_APP['items'] as $it) {
+            foreach ($_APP['items'] ?? [] as $it) {
                 if (strcasecmp($it['Name'], $baseItemName) === 0) {
                     if (!isset($options['ignore_budget']) && (float)($it['BaseValue'] ?? 0) > $maxBudgetSp) {
                         $baseItem = null;
@@ -508,7 +515,7 @@ class ProceduralItemFactory
                     $isShield ? 'Mod=ParryEnh&x=5' : 'Mod=ArmorEnh&x=5',
                     'Mod=FireRes&x=10',
                 ],
-                'mat' => $material ?? ($level >= 18 ? 'Mithral' : null),
+                'mat' => $material ?? ($level >= 18 ? 'Mithril' : null),
             ];
             $candidateConfigs[] = [
                 'prefix' => "Exceptional {$baseName} +4",
@@ -928,9 +935,12 @@ class ProceduralItemFactory
 
         $category = $preferredCategory;
         if (!$category) {
-            // Roll on ref_treasuremagic
+            // Roll on ref_treasuremagic (statically cached)
             $roll = rand(1, 100);
-            $catRecords = DB::table('ref_treasuremagic')->get();
+            if (self::$treasureMagicCache === null) {
+                self::$treasureMagicCache = DB::table('ref_treasuremagic')->get()->all();
+            }
+            $catRecords = self::$treasureMagicCache;
             foreach ($catRecords as $cr) {
                 $rangeCol = ($tier === 'major') ? 'MajorRange' : (($tier === 'medium') ? 'MediumRange' : 'MinorRange');
                 $rangeVal = $cr->$rangeCol ?? '';
@@ -1390,7 +1400,10 @@ class ProceduralItemFactory
         self::ensureAppLoaded();
 
         $el = max(1, min(40, $el));
-        $tableRow = DB::table('ref_treasurerandom')->where('EL', min(20, $el))->first();
+        if (self::$treasureRandomCache === null) {
+            self::$treasureRandomCache = DB::table('ref_treasurerandom')->get()->keyBy('EL')->all();
+        }
+        $tableRow = self::$treasureRandomCache[min(20, $el)] ?? null;
 
         $coinsMul = (float)($options['coins_multiplier'] ?? 1.0);
         $goodsMul = (float)($options['goods_multiplier'] ?? 1.0);
@@ -1604,7 +1617,7 @@ class ProceduralItemFactory
             $magicItems[] = self::generateRandomTreasureItem($el, 'major');
         }
 
-        if (empty($magicItems) && $el >= 4 && rand(1, 100) <= 60) {
+        if (empty($magicItems) && $itemsMul > 0 && $el >= 4 && rand(1, 100) <= 60) {
             $magicItems[] = self::generateRandomTreasureItem($el, 'minor');
         }
 
@@ -1788,7 +1801,10 @@ class ProceduralItemFactory
             ];
         }
 
-        $creaturesDb = DB::table('ref_creatures')->select('ID', 'Name', 'BaseRL', 'Treasure')->get()->keyBy('ID');
+        if (self::$creaturesTreasureCache === null) {
+            self::$creaturesTreasureCache = DB::table('ref_creatures')->select('ID', 'Name', 'BaseRL', 'Treasure')->get()->keyBy('ID')->all();
+        }
+        $creaturesDb = self::$creaturesTreasureCache;
         $creaturesByName = [];
         foreach ($creaturesDb as $cr) {
             $creaturesByName[strtolower(trim($cr->Name))] = $cr;
@@ -2109,7 +2125,7 @@ class ProceduralItemFactory
                 $hasValidRange = str_contains($firstRangeLine, 'tch') || str_contains($firstRangeLine, 'touch')
                     || str_contains($firstRangeLine, 'rch') || str_contains($firstRangeLine, 'reach')
                     || str_contains($firstRangeLine, 'personal') || str_contains($firstRangeLine, '0 (+0)')
-                    || str_contains($firstRangeLine, '0') || str_contains($firstRangeLine, '+0')
+                    || (bool)preg_match('/(?:^|\s)0(?:\s|$|\()/', $firstRangeLine) || str_contains($firstRangeLine, '+0')
                     || str_contains($firstRangeLine, 'you') || str_contains($firstRangeLine, 'self');
                 if (!$hasValidRange) return false;
 
@@ -2174,7 +2190,7 @@ class ProceduralItemFactory
         $subtypeId = (int)($baseItemRef['Subtype'] ?? 0);
         $isArmor = ($typeId === 3) || in_array($subtypeId, [11, 12, 13, 14, 15, 16, 17, 18, 19, 41, 42, 43, 44, 45, 46]);
         $isShield = ($subtypeId === 9);
-        $isProjectile = ($subtypeId === 7) || in_array($subtypeId, [5, 6, 7]);
+        $isProjectile = ($subtypeId === 7);
         $isMelee = ($typeId === 2) && !$isProjectile;
 
         $params = ["Item={$baseItemName}"];
@@ -2394,7 +2410,7 @@ class ProceduralItemFactory
         $subtypeId = (int)($baseItem['Subtype'] ?? 0);
         $isArmor = ($typeId === 3) || in_array($subtypeId, [11, 12, 13, 14, 15, 16, 17, 18, 19, 41, 42, 43, 44, 45, 46]);
         $isShield = ($subtypeId === 9);
-        $isProjectile = ($subtypeId === 7) || in_array($subtypeId, [5, 6, 7]);
+        $isProjectile = ($subtypeId === 7);
         $isWeapon = ($typeId === 2);
 
         $params = ["Item={$baseName}"];
@@ -2433,7 +2449,9 @@ class ProceduralItemFactory
         if (preg_match('/\+([1-5])\b/', $text, $m)) {
             $hasMod = true;
             $bonus = $m[1];
-            if ($isArmor || $isShield) {
+            if ($isShield) {
+                $params[] = "Mod=ParryEnh&x={$bonus}";
+            } elseif ($isArmor) {
                 $params[] = "Mod=ArmorEnh&x={$bonus}";
             } elseif ($isWeapon) {
                 $params[] = "Mod=WeaponEnh&x={$bonus}";

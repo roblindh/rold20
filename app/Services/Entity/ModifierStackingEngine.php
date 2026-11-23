@@ -277,7 +277,7 @@ class ModifierStackingEngine
         }
 
         $typeArray = is_array($types) ? $types : [$types];
-        $normTypes = array_map([self::class, 'normalizeType'], $typeArray);
+        $normTypes = array_values(array_unique(array_map([self::class, 'normalizeType'], $typeArray)));
 
         $total = 0.0;
         foreach ($normTypes as $normType) {

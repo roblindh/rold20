@@ -1,5 +1,5 @@
 <!-- Party Trade & Vault Modal -->
-<div x-show="showTradeModal" style="display: none; z-index: 9999;" class="fixed inset-0 z-[9999] overflow-y-auto bg-slate-900/75 backdrop-blur-sm min-h-full flex items-start sm:items-center justify-center p-2 sm:p-4 pt-4 sm:pt-8" @keydown.escape.window="showTradeModal = false">
+<div x-show="showTradeModal" role="dialog" aria-modal="true" aria-label="Party Trade" style="display: none; z-index: 9999;" class="fixed inset-0 z-[9999] overflow-y-auto bg-slate-900/75 backdrop-blur-sm min-h-full flex items-start sm:items-center justify-center p-2 sm:p-4 pt-4 sm:pt-8" @keydown.escape.window="showTradeModal = false">
     <div class="bg-white rounded-xl shadow-2xl max-w-2xl w-full border border-slate-200 overflow-hidden relative z-[10000] max-h-[92vh] flex flex-col my-auto" @click.outside="showTradeModal = false">
         <div class="px-6 py-4 flex items-center justify-between border-b border-slate-700 rounded-t-xl shrink-0" style="background-color: #3a4f63; color: #ffffff;">
             <div class="font-bold text-lg flex items-center gap-2" style="color: #ffffff;">
@@ -35,13 +35,13 @@
 
                 <!-- Tabs Header -->
                 <div class="flex items-center gap-2 border-b border-slate-200 pb-2">
-                    <button type="button" @click="tradeTab = 'money'" :class="tradeTab === 'money' ? 'bg-indigo-700 text-white font-bold shadow-xs border border-indigo-800' : 'bg-slate-100 text-slate-800 hover:bg-slate-200 border border-slate-300 font-semibold'" class="px-3 py-1.5 rounded-lg transition cursor-pointer">
+                    <button type="button" @click="tradeTab = 'money'" :class="tradeTab === 'money' ? 'bg-indigo-700 text-white font-bold shadow-sm border border-indigo-800' : 'bg-slate-100 text-slate-800 hover:bg-slate-200 border border-slate-300 font-semibold'" class="px-3 py-1.5 rounded-lg transition cursor-pointer">
                         🪙 Trade Money
                     </button>
-                    <button type="button" @click="tradeTab = 'give_item'" :class="tradeTab === 'give_item' ? 'bg-indigo-700 text-white font-bold shadow-xs border border-indigo-800' : 'bg-slate-100 text-slate-800 hover:bg-slate-200 border border-slate-300 font-semibold'" class="px-3 py-1.5 rounded-lg transition cursor-pointer">
+                    <button type="button" @click="tradeTab = 'give_item'" :class="tradeTab === 'give_item' ? 'bg-indigo-700 text-white font-bold shadow-sm border border-indigo-800' : 'bg-slate-100 text-slate-800 hover:bg-slate-200 border border-slate-300 font-semibold'" class="px-3 py-1.5 rounded-lg transition cursor-pointer">
                         🎒 Give / Store Item
                     </button>
-                    <button type="button" @click="tradeTab = 'take_item'" :class="tradeTab === 'take_item' ? 'bg-indigo-700 text-white font-bold shadow-xs border border-indigo-800' : 'bg-slate-100 text-slate-800 hover:bg-slate-200 border border-slate-300 font-semibold'" class="px-3 py-1.5 rounded-lg transition cursor-pointer">
+                    <button type="button" @click="tradeTab = 'take_item'" :class="tradeTab === 'take_item' ? 'bg-indigo-700 text-white font-bold shadow-sm border border-indigo-800' : 'bg-slate-100 text-slate-800 hover:bg-slate-200 border border-slate-300 font-semibold'" class="px-3 py-1.5 rounded-lg transition cursor-pointer">
                         💎 Take from Vault ({{ count($campaignVaultItems) }})
                     </button>
                 </div>
@@ -154,7 +154,7 @@
                     @else
                         <div class="space-y-2 max-h-72 overflow-y-auto pr-1">
                             @foreach($equipmentList as $eIdx => $item)
-                                <div class="bg-white border border-slate-200 p-3 rounded-lg flex items-center justify-between gap-2 shadow-2xs">
+                                <div class="bg-white border border-slate-200 p-3 rounded-lg flex items-center justify-between gap-2 shadow-sm">
                                     <div class="min-w-0 flex-1">
                                         <span class="font-bold text-slate-900 block truncate">✨ {{ $item['name'] ?? $item['Name'] ?? 'Item' }}</span>
                                         <span class="text-[10px] text-slate-500">
@@ -177,7 +177,7 @@
                                                 </select>
                                                 <button type="submit"
                                                         style="background-color: #047857; color: #ffffff;"
-                                                        class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] rounded shadow-xs transition cursor-pointer shrink-0">
+                                                        class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] rounded shadow-sm transition cursor-pointer shrink-0">
                                                     Give &rarr;
                                                 </button>
                                             </form>
@@ -190,7 +190,7 @@
                                             <input type="hidden" name="item_index" value="{{ $eIdx }}">
                                             <button type="submit"
                                                     style="background-color: #4338ca; color: #ffffff;"
-                                                    class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-[11px] rounded shadow-xs transition cursor-pointer shrink-0" title="Deposit into Campaign Vault">
+                                                    class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-[11px] rounded shadow-sm transition cursor-pointer shrink-0" title="Deposit into Campaign Vault">
                                                 💎 To Vault
                                             </button>
                                         </form>
@@ -215,7 +215,7 @@
                     @else
                         <div class="space-y-2 max-h-72 overflow-y-auto pr-1">
                             @foreach($campaignVaultItems as $vIdx => $vItem)
-                                <div class="bg-indigo-50/50 border border-indigo-200 p-3 rounded-lg flex items-center justify-between gap-2 shadow-2xs">
+                                <div class="bg-indigo-50/50 border border-indigo-200 p-3 rounded-lg flex items-center justify-between gap-2 shadow-sm">
                                     <div>
                                         <span class="font-bold text-indigo-950 block">✨ {{ $vItem['name'] ?? 'Vault Item' }}</span>
                                         <span class="text-[10px] text-slate-500 font-mono">
@@ -231,7 +231,7 @@
                                         <input type="hidden" name="item_index" value="{{ $vIdx }}">
                                         <button type="submit"
                                                 style="background-color: #047857; color: #ffffff;"
-                                                class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-lg shadow-xs transition cursor-pointer flex items-center gap-1">
+                                                class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-lg shadow-sm transition cursor-pointer flex items-center gap-1">
                                             <span>📥</span> Take Item
                                         </button>
                                     </form>

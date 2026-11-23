@@ -55,6 +55,7 @@ $ExcludeDirs = @(
     "bootstrap\cache",
     "cache",
     "legacy",
+    "scratch",
     "RPGWorldAtlas",
     "rpgworldatlas",
     "RPGMapperTool",
@@ -158,22 +159,30 @@ if (Test-Path $SrcCreatures) {
     } catch {}
 }
 
+# Deploy hardened .htaccess into public/uploads/portraits without touching existing portrait images
+$SrcPortraitHtaccess = Join-Path $Source "public\uploads\portraits\.htaccess"
+$DstPortraitsDir = Join-Path $Destination "public\uploads\portraits"
+if (Test-Path $SrcPortraitHtaccess) {
+    try {
+        if (!(Test-Path $DstPortraitsDir)) {
+            New-Item -ItemType Directory -Path $DstPortraitsDir -Force | Out-Null
+        }
+        Copy-Item -Path $SrcPortraitHtaccess -Destination (Join-Path $DstPortraitsDir ".htaccess") -Force -ErrorAction SilentlyContinue
+        Write-Host "Deployed security .htaccess to public/uploads/portraits/." -ForegroundColor Cyan
+    } catch {}
+}
+
 # Automatically trigger OPcache, migrations, in-container cache purge, and rules sync via HTTP if server is up
 try {
-    $ResetUri = "http://ROL-NAS-MINI:8090/opcache_reset.php?migrate=1&sync=1"
-    $Response = Invoke-WebRequest -Uri $ResetUri -UseBasicParsing -TimeoutSec 20 -ErrorAction SilentlyContinue
+    $ResetUri = "http://ROL-NAS-MINI:8090/opcache_reset.php?migrate=1&sync=1&reindex=1"
+    $Response = Invoke-WebRequest -Uri $ResetUri -UseBasicParsing -TimeoutSec 60 -ErrorAction SilentlyContinue
     if ($Response.StatusCode -eq 200) {
-        Write-Host "Triggered OPcache reset, database migrations, rules sync & in-container cache purge via HTTP ($ResetUri)." -ForegroundColor Green
+        Write-Host "Triggered OPcache reset, database migrations, rules sync, search reindex & in-container cache purge via HTTP ($ResetUri)." -ForegroundColor Green
+        Write-Host $Response.Content -ForegroundColor DarkGray
     }
-} catch {}
-
-try {
-    $SyncUri = "http://ROL-NAS-MINI:8090/clear-cache?sync=1&reindex=1"
-    $Response2 = Invoke-WebRequest -Uri $SyncUri -UseBasicParsing -TimeoutSec 30 -ErrorAction SilentlyContinue
-    if ($Response2.StatusCode -eq 200) {
-        Write-Host "Triggered rules database sync, search reindex & cache clear via HTTP ($SyncUri)." -ForegroundColor Green
-    }
-} catch {}
+} catch {
+    Write-Host "Note: Could not reach $ResetUri ($($_.Exception.Message))" -ForegroundColor Yellow
+}
 
 # Robocopy exit codes: 0-7 mean success/copies occurred; 8+ means errors
 if ($RoboExitCode -lt 8) {

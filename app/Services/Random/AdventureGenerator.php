@@ -519,15 +519,28 @@ class AdventureGenerator
      */
     protected static function findCreatureForLevel(int $targetLevel, ?string $environment = null, ?string $creatureType = null, ?int $excludeId = null): ?object
     {
-        $baseQuery = DB::table('ref_creatures');
+        $baseQuery = DB::table('ref_creatures')
+            ->leftJoin('ref_creaturesubtypes', 'ref_creatures.CreatureType', '=', 'ref_creaturesubtypes.ID')
+            ->leftJoin('ref_creaturetypes', 'ref_creaturesubtypes.GroupID', '=', 'ref_creaturetypes.ID')
+            ->select('ref_creatures.*', 'ref_creaturesubtypes.Name as SubtypeName', 'ref_creaturetypes.Name as MainTypeName');
 
         if ($excludeId !== null) {
-            $baseQuery->where('ID', '!=', $excludeId);
+            $baseQuery->where('ref_creatures.ID', '!=', $excludeId);
         }
 
-        // Filter by creature type if specified
+        // Filter by creature type (supports numeric ID or creature type/subtype name)
         if (!empty($creatureType)) {
-            $baseQuery->where('CreatureType', 'LIKE', "%{$creatureType}%");
+            if (is_numeric($creatureType)) {
+                $baseQuery->where(function ($q) use ($creatureType) {
+                    $q->where('ref_creatures.CreatureType', (int)$creatureType)
+                      ->orWhere('ref_creaturesubtypes.GroupID', (int)$creatureType);
+                });
+            } else {
+                $baseQuery->where(function ($q) use ($creatureType) {
+                    $q->where('ref_creaturesubtypes.Name', 'LIKE', "%{$creatureType}%")
+                      ->orWhere('ref_creaturetypes.Name', 'LIKE', "%{$creatureType}%");
+                });
+            }
         }
 
         // Extract potential environment keywords
@@ -568,11 +581,14 @@ class AdventureGenerator
             return $adjMatches->random();
         }
 
-        // 3. Fallback: closest level across all creatures
-        $fallback = DB::table('ref_creatures')
+        // 3. Fallback: closest level across all creatures (still honoring $excludeId)
+        $fallbackQuery = DB::table('ref_creatures')
             ->orderByRaw('ABS(BaseRL - ?)', [$targetLevel])
-            ->limit(10)
-            ->get();
+            ->limit(10);
+        if ($excludeId !== null) {
+            $fallbackQuery->where('ID', '!=', $excludeId);
+        }
+        $fallback = $fallbackQuery->get();
 
         return $fallback->isNotEmpty() ? $fallback->random() : null;
     }

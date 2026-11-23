@@ -13,6 +13,11 @@ class SpecialCompanionService
     public const SKILL_FAMILIAR = 171;
     public const SKILL_PSICRYSTAL = 189;
 
+    /**
+     * Static cache of ref_companionimprovements rows grouped by SkillID.
+     */
+    private static ?array $improvementsBySkillCache = null;
+
     public const COMPANION_TYPES = [
         'animal_companion' => [
             'skill_id' => self::SKILL_ANIMAL_COMPANION,
@@ -73,15 +78,15 @@ class SpecialCompanionService
     ];
 
     public const PSICRYSTAL_PERSONALITIES = [
-        'Observant' => ['name' => 'Observant', 'benefit' => '+2 skill bonus to Perception (Spot & Listen)', 'stat_trait' => 'SkMod { Qual=Perception; Type=enh; Value=+2; }'],
+        'Observant' => ['name' => 'Observant', 'benefit' => '+2 skill bonus to Perception (Spot & Listen)', 'stat_trait' => 'SklMod { Qual=Perception; Type=enh; Value=+2; }'],
         'Resolved' => ['name' => 'Resolved', 'benefit' => '+2 bonus on Will defense saves', 'stat_trait' => 'DefMod { Qual=Will; Type=enh; Value=+2; }'],
         'Nimble' => ['name' => 'Nimble', 'benefit' => '+2 bonus on Initiative checks', 'stat_trait' => 'ActMod { Qual=Initiative; Type=enh; Value=+2; }'],
-        'Sage' => ['name' => 'Sage', 'benefit' => '+2 skill bonus to Knowledge & Lore checks', 'stat_trait' => 'SkMod { Qual=Lore; Type=enh; Value=+2; }'],
-        'Sneaky' => ['name' => 'Sneaky', 'benefit' => '+2 skill bonus to Stealth checks', 'stat_trait' => 'SkMod { Qual=Stealth; Type=enh; Value=+2; }'],
-        'Friendly' => ['name' => 'Friendly', 'benefit' => '+2 skill bonus to Diplomacy & Animal Empathy', 'stat_trait' => 'SkMod { Qual=Diplomacy; Type=enh; Value=+2; }'],
+        'Sage' => ['name' => 'Sage', 'benefit' => '+2 skill bonus to Knowledge & Lore checks', 'stat_trait' => 'SklMod { Qual=Lore; Type=enh; Value=+2; }'],
+        'Sneaky' => ['name' => 'Sneaky', 'benefit' => '+2 skill bonus to Stealth checks', 'stat_trait' => 'SklMod { Qual=Stealth; Type=enh; Value=+2; }'],
+        'Friendly' => ['name' => 'Friendly', 'benefit' => '+2 skill bonus to Diplomacy & Animal Empathy', 'stat_trait' => 'SklMod { Qual=Diplomacy; Type=enh; Value=+2; }'],
         'Heroic' => ['name' => 'Heroic', 'benefit' => '+2 bonus on Fortitude defense saves', 'stat_trait' => 'DefMod { Qual=Fort; Type=enh; Value=+2; }'],
-        'Single-minded' => ['name' => 'Single-minded', 'benefit' => '+2 bonus on Concentration checks', 'stat_trait' => 'SkMod { Qual=Concentration; Type=enh; Value=+2; }'],
-        'Bully' => ['name' => 'Bully', 'benefit' => '+2 skill bonus to Intimidate checks', 'stat_trait' => 'SkMod { Qual=Intimidate; Type=enh; Value=+2; }'],
+        'Single-minded' => ['name' => 'Single-minded', 'benefit' => '+2 bonus on Concentration checks', 'stat_trait' => 'SklMod { Qual=Concentration; Type=enh; Value=+2; }'],
+        'Bully' => ['name' => 'Bully', 'benefit' => '+2 skill bonus to Intimidate checks', 'stat_trait' => 'SklMod { Qual=Intimidate; Type=enh; Value=+2; }'],
     ];
 
     /**
@@ -171,7 +176,7 @@ class SpecialCompanionService
                 'active_companions' => $activeOfType,
                 'used_cl' => $usedCL,
                 'remaining_cl' => $remainingCL,
-                'can_call_more' => $isEnabled && ($meta['single_companion'] ? count($activeOfType) === 0 : $remainingCL >= 0),
+                'can_call_more' => $isEnabled && ($meta['single_companion'] ? count($activeOfType) === 0 : $remainingCL > 0),
             ];
         }
 
@@ -279,12 +284,17 @@ class SpecialCompanionService
         $maxAllowedCL = max(0, $masterSkillLevel - 1);
         $allowedCLMod = max(0, $maxAllowedCL - $baseCreatureRL);
 
-        $improvements = DB::table('ref_companionimprovements')
-            ->where('SkillID', $skillId)
-            ->orderBy('CLMod', 'asc')
-            ->get();
+        if (self::$improvementsBySkillCache === null) {
+            self::$improvementsBySkillCache = DB::table('ref_companionimprovements')
+                ->orderBy('CLMod', 'asc')
+                ->get()
+                ->groupBy('SkillID')
+                ->map(fn ($group) => $group->all())
+                ->all();
+        }
+        $improvements = self::$improvementsBySkillCache[$skillId] ?? [];
 
-        if ($improvements->isEmpty()) {
+        if (empty($improvements)) {
             return null;
         }
 
@@ -361,6 +371,9 @@ class SpecialCompanionService
             $creature = DB::table('ref_creatures')->where('ID', 358)->first(); // Default to Wolf
             $baseCreatureId = 358;
         }
+        if (!$creature) {
+            return ['success' => false, 'message' => 'Base companion creature not found.'];
+        }
 
         $baseRL = (int)($creature->BaseRL ?? 0);
         $improvement = self::calculateImprovement($skillId, $masterSkillLevel, $baseRL);
@@ -372,23 +385,26 @@ class SpecialCompanionService
             $companionName = $creature->Name;
         }
 
-        // Calculate ability scores
-        $str = isset($creature->StrAdj) ? 10 + (int)$creature->StrAdj + ($improvement['str_mod'] ?? 0) : 10;
-        $dex = isset($creature->DexAdj) ? 10 + (int)$creature->DexAdj + ($improvement['dex_mod'] ?? 0) : 10;
-        $con = isset($creature->ConAdj) ? 10 + (int)$creature->ConAdj : 10;
-        $wis = isset($creature->WisAdj) ? 10 + (int)$creature->WisAdj : 10;
-        $cha = isset($creature->ChaAdj) ? 10 + (int)$creature->ChaAdj : 10;
+        // Calculate BASE ability scores (EntityEngine::calculate applies racial *Adj once automatically)
+        $str = 10 + (int)($improvement['str_mod'] ?? 0);
+        $dex = 10 + (int)($improvement['dex_mod'] ?? 0);
+        $con = 10;
+        $wis = 10;
+        $cha = 10;
 
-        // Int score handling: Psicrystal/Familiar/Mount has Int improvements
-        $int = 2; // default animal Int
+        // Int score handling: Psicrystal/Familiar/Mount set target Int score (offset by racial IntAdj so final Int matches)
+        $racialIntAdj = (int)($creature->IntAdj ?? 0);
         if ($skillId === self::SKILL_PSICRYSTAL) {
-            $int = max(6, (int)($improvement['int_mod'] ?? 6));
+            $targetInt = max(6, (int)($improvement['int_mod'] ?? 6));
+            $int = $targetInt - $racialIntAdj;
         } elseif ($skillId === self::SKILL_FAMILIAR) {
-            $int = max(6, 5 + (int)($improvement['int_mod'] ?? 1));
+            $targetInt = max(6, 5 + (int)($improvement['int_mod'] ?? 1));
+            $int = $targetInt - $racialIntAdj;
         } elseif ($skillId === self::SKILL_DIVINE_MOUNT) {
-            $int = max(6, (int)($improvement['int_mod'] ?? 6));
-        } elseif (isset($creature->IntAdj)) {
-            $int = 10 + (int)$creature->IntAdj + ($improvement['int_mod'] ?? 0);
+            $targetInt = max(6, (int)($improvement['int_mod'] ?? 6));
+            $int = $targetInt - $racialIntAdj;
+        } else {
+            $int = 10 + (int)($improvement['int_mod'] ?? 0);
         }
 
         // Build config string
@@ -413,6 +429,18 @@ class SpecialCompanionService
         $traitsToApply = [];
         if (!empty($improvement['traits'])) {
             $traitsToApply[] = $improvement['traits'];
+        }
+        if (!empty($improvement['hp_mod'])) {
+            $traitsToApply[] = "HeaMod { Qual=HP; Type=nil; Value=+" . (int)$improvement['hp_mod'] . "; }";
+        }
+        if (!empty($improvement['dr_mod'])) {
+            $traitsToApply[] = "DefMod { Qual=DR; Type=nat; Value=+" . (int)$improvement['dr_mod'] . "; }";
+        }
+        if (!empty($improvement['att_mod'])) {
+            $traitsToApply[] = "AttMod { Qual=All; Type=nil; Value=+" . (int)$improvement['att_mod'] . "; }";
+        }
+        if (!empty($improvement['def_mod'])) {
+            $traitsToApply[] = "DefMod { Qual=DeC; Type=nil; Value=+" . (int)$improvement['def_mod'] . "; }";
         }
 
         // If Psicrystal personality selected, add its trait

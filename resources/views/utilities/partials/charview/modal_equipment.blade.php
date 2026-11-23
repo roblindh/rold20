@@ -1,5 +1,5 @@
 <!-- Equipment & Possessions Management Modal -->
-<div x-show="showEquipmentModal" style="display: none; z-index: 9999;" class="fixed inset-0 z-[9999] overflow-y-auto bg-slate-900/75 backdrop-blur-sm min-h-full flex items-start sm:items-center justify-center p-2 sm:p-4 pt-4 sm:pt-8" @keydown.escape.window="showEquipmentModal = false">
+<div x-show="showEquipmentModal" role="dialog" aria-modal="true" aria-label="Manage Equipment" style="display: none; z-index: 9999;" class="fixed inset-0 z-[9999] overflow-y-auto bg-slate-900/75 backdrop-blur-sm min-h-full flex items-start sm:items-center justify-center p-2 sm:p-4 pt-4 sm:pt-8" @keydown.escape.window="showEquipmentModal = false">
     <div class="bg-white rounded-xl shadow-2xl max-w-5xl w-full border border-slate-200 overflow-hidden relative z-[10000] max-h-[94vh] flex flex-col my-auto" @click.outside="showEquipmentModal = false">
         <!-- Modal Header -->
         <div class="px-6 py-4 flex items-center justify-between border-b border-slate-700 rounded-t-xl shrink-0" style="background-color: #3a4f63; color: #ffffff;">
@@ -53,14 +53,14 @@
                         <div class="inline-flex p-0.5 bg-slate-200/80 rounded-lg border border-slate-300">
                             <button type="button" 
                                     @click="equipmentViewMode = 'slots'"
-                                    :class="equipmentViewMode === 'slots' ? 'bg-indigo-700 text-white font-bold shadow-xs' : 'text-slate-700 hover:text-slate-950 font-semibold'"
+                                    :class="equipmentViewMode === 'slots' ? 'bg-indigo-700 text-white font-bold shadow-sm' : 'text-slate-700 hover:text-slate-950 font-semibold'"
                                     class="px-3 py-1 rounded-md text-xs transition flex items-center gap-1.5 cursor-pointer">
                                 <span>👤</span>
                                 <span>Character Outline &amp; Slots</span>
                             </button>
                             <button type="button" 
                                     @click="equipmentViewMode = 'list'"
-                                    :class="equipmentViewMode === 'list' ? 'bg-indigo-700 text-white font-bold shadow-xs' : 'text-slate-700 hover:text-slate-950 font-semibold'"
+                                    :class="equipmentViewMode === 'list' ? 'bg-indigo-700 text-white font-bold shadow-sm' : 'text-slate-700 hover:text-slate-950 font-semibold'"
                                     class="px-3 py-1 rounded-md text-xs transition flex items-center gap-1.5 cursor-pointer">
                                 <span>📋</span>
                                 <span>All Items List (<span x-text="equipmentItems.length"></span>)</span>
@@ -133,7 +133,7 @@
                         <input type="checkbox" x-model="customItem.is_container" class="rounded text-indigo-600">
                         <span>This item is a container (can hold other items)</span>
                     </label>
-                    <button type="button" @click="addCustomItemToInventory()" :disabled="!customItem.name.trim()" class="px-3 py-1.5 bg-amber-800 hover:bg-amber-900 disabled:opacity-50 text-white font-bold rounded text-xs cursor-pointer shadow-2xs">
+                    <button type="button" @click="addCustomItemToInventory()" :disabled="!customItem.name.trim()" class="px-3 py-1.5 bg-amber-800 hover:bg-amber-900 disabled:opacity-50 text-white font-bold rounded text-xs cursor-pointer shadow-sm">
                         + Add to Inventory
                     </button>
                 </div>
@@ -144,7 +144,7 @@
             <!-- ========================================================= -->
             <div x-show="equipmentViewMode === 'slots'" class="space-y-4">
                 <!-- Body Type & Race Header Banner -->
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl border shadow-xs" style="background-color: #1e293b; border-color: #334155; color: #ffffff;">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl border shadow-sm" style="background-color: #1e293b; border-color: #334155; color: #ffffff;">
                     <div class="flex items-center gap-2.5">
                         <span class="text-xl">🧬</span>
                         <div>
@@ -185,7 +185,7 @@
                             </div>
                             <template x-for="slot in getAvailableSlotsLeft()" :key="slot.key">
                                 <!-- Slot Card -->
-                                <div class="bg-white rounded-lg border p-1.5 shadow-2xs transition hover:border-indigo-400"
+                                <div class="bg-white rounded-lg border p-1.5 shadow-sm transition hover:border-indigo-400"
                                      :class="getEquippedItemForSlot(slot.key, modalActivePreset) ? 'border-amber-300 bg-amber-50/20' : 'border-dashed border-slate-300 bg-slate-50/50'">
                                     <div class="flex items-center justify-between gap-1 mb-1">
                                         <span class="font-bold text-[11px] text-slate-800 flex items-center gap-1.5">
@@ -195,7 +195,7 @@
                                         <template x-if="getEquippedItemForSlot(slot.key, modalActivePreset)">
                                             <button type="button" 
                                                     @click="assignItemToSlot(slot.key, '')" 
-                                                    class="text-[9px] text-rose-600 hover:text-rose-800 font-bold px-1 py-0.2 rounded hover:bg-rose-50 cursor-pointer"
+                                                    class="text-[9px] text-rose-600 hover:text-rose-800 font-bold px-1 py-0.5 rounded hover:bg-rose-50 cursor-pointer"
                                                     title="Unequip this slot">
                                                 ✕ Unequip
                                             </button>
@@ -247,7 +247,7 @@
                             </div>
                             <template x-for="slot in getAvailableSlotsRight()" :key="slot.key">
                                 <!-- Slot Card -->
-                                <div class="bg-white rounded-lg border p-1.5 shadow-2xs transition hover:border-indigo-400"
+                                <div class="bg-white rounded-lg border p-1.5 shadow-sm transition hover:border-indigo-400"
                                      :class="getEquippedItemForSlot(slot.key, modalActivePreset) ? 'border-amber-300 bg-amber-50/20' : 'border-dashed border-slate-300 bg-slate-50/50'">
                                     <div class="flex items-center justify-between gap-1 mb-1">
                                         <span class="font-bold text-[11px] text-slate-800 flex items-center gap-1.5">
@@ -257,7 +257,7 @@
                                         <template x-if="getEquippedItemForSlot(slot.key, modalActivePreset)">
                                             <button type="button" 
                                                     @click="assignItemToSlot(slot.key, '')" 
-                                                    class="text-[9px] text-rose-600 hover:text-rose-800 font-bold px-1 py-0.2 rounded hover:bg-rose-50 cursor-pointer"
+                                                    class="text-[9px] text-rose-600 hover:text-rose-800 font-bold px-1 py-0.5 rounded hover:bg-rose-50 cursor-pointer"
                                                     title="Unequip this slot">
                                                 ✕ Unequip
                                             </button>
@@ -289,7 +289,7 @@
             <!-- ========================================================= -->
             <!-- VIEW MODE 2: INVENTORY ITEMS TABLE (ALL ITEMS LIST) -->
             <!-- ========================================================= -->
-            <div x-show="equipmentViewMode === 'list'" class="border border-slate-200 rounded-xl overflow-hidden shadow-2xs bg-white">
+            <div x-show="equipmentViewMode === 'list'" class="border border-slate-200 rounded-xl overflow-hidden shadow-sm bg-white">
                 <div class="max-h-[50vh] overflow-y-auto">
                     <table class="w-full text-left border-collapse">
                         <thead class="bg-slate-100 text-slate-700 text-[11px] uppercase tracking-wider font-bold border-b border-slate-200 sticky top-0 z-10 select-none">
@@ -349,10 +349,10 @@
                                                 <span class="text-[10px] text-slate-400 font-medium" x-text="'(' + (item.SubtypeName || item.subtype_name) + ')'"></span>
                                             </template>
                                             <template x-if="item.is_container">
-                                                <span class="px-1.5 py-0.2 bg-amber-100 text-amber-900 border border-amber-300 rounded text-[10px] font-bold">🎒 Container</span>
+                                                <span class="px-1.5 py-0.5 bg-amber-100 text-amber-900 border border-amber-300 rounded text-[10px] font-bold">🎒 Container</span>
                                             </template>
                                             <template x-if="item.container_id && getContainerName(item.container_id)">
-                                                <span class="px-1.5 py-0.2 bg-indigo-50 text-indigo-800 border border-indigo-200 rounded text-[10px] font-mono" x-text="'(In ' + getContainerName(item.container_id) + ')'"></span>
+                                                <span class="px-1.5 py-0.5 bg-indigo-50 text-indigo-800 border border-indigo-200 rounded text-[10px] font-mono" x-text="'(In ' + getContainerName(item.container_id) + ')'"></span>
                                             </template>
                                             <button type="button" @click="selectedEquipmentPreviewItem = (selectedEquipmentPreviewItem?.uid === item.uid ? null : item)" class="text-[10px] text-indigo-600 hover:text-indigo-800 font-bold ml-1 cursor-pointer">ℹ️ Details</button>
                                         </div>
@@ -361,7 +361,7 @@
                                         <template x-if="getItemTraitsBadges(item).length > 0">
                                             <div class="flex flex-wrap gap-1 mt-1">
                                                 <template x-for="(tr, trIdx) in getItemTraitsBadges(item)" :key="trIdx">
-                                                    <span class="inline-flex items-center gap-1 px-1.5 py-0.2 rounded text-[9px] font-bold border"
+                                                    <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] font-bold border"
                                                           :class="{
                                                               'bg-emerald-100 text-emerald-900 border-emerald-300': tr.color === 'emerald',
                                                               'bg-amber-100 text-amber-900 border-amber-300': tr.color === 'amber',
@@ -404,7 +404,7 @@
                                                 <template x-if="item.qty > 1">
                                                     <div class="flex flex-col items-center gap-1">
                                                         <span class="text-xs font-bold text-amber-800 bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200" x-text="item.qty + 'x'"></span>
-                                                        <button type="button" @click="splitNonStackableItem(idx)" class="px-1.5 py-0.5 text-[10px] font-semibold bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 rounded shadow-2xs cursor-pointer" title="Separate into individual tracked items">Split</button>
+                                                        <button type="button" @click="splitNonStackableItem(idx)" class="px-1.5 py-0.5 text-[10px] font-semibold bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 rounded shadow-sm cursor-pointer" title="Separate into individual tracked items">Split</button>
                                                     </div>
                                                 </template>
                                                 <template x-if="item.qty <= 1">
@@ -473,7 +473,7 @@
 
             <!-- Selected Inventory Item Details Card -->
             <template x-if="selectedEquipmentPreviewItem">
-                <div class="p-3.5 bg-gradient-to-br from-amber-50/90 to-indigo-50/80 border border-indigo-200 rounded-xl space-y-2 shadow-xs">
+                <div class="p-3.5 bg-gradient-to-br from-amber-50/90 to-indigo-50/80 border border-indigo-200 rounded-xl space-y-2 shadow-sm">
                     <div class="flex items-start justify-between gap-2 border-b border-indigo-200/60 pb-1.5">
                         <div>
                             <div class="font-bold text-xs sm:text-sm text-slate-900 flex items-center gap-1.5 flex-wrap">

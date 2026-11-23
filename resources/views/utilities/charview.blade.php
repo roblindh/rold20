@@ -574,9 +574,7 @@
                 <button type="button" 
                         @click="
                             const md = $refs.charMarkdown ? $refs.charMarkdown.value : '';
-                            navigator.clipboard.writeText(md);
-                            copiedMd = true;
-                            setTimeout(() => copiedMd = false, 2000);
+                            window.rolCopyText(md).then(() => { copiedMd = true; setTimeout(() => copiedMd = false, 2000); });
                         "
                         class="btn-action-view" title="Copy Markdown">
                     <span x-show="!copiedMd">📝 MD</span>
@@ -585,9 +583,7 @@
                 <button type="button" 
                         @click="
                             const txt = $refs.charPlaintext ? $refs.charPlaintext.value : '';
-                            navigator.clipboard.writeText(txt);
-                            copiedTxt = true;
-                            setTimeout(() => copiedTxt = false, 2000);
+                            window.rolCopyText(txt).then(() => { copiedTxt = true; setTimeout(() => copiedTxt = false, 2000); });
                         "
                         class="btn-action-view" title="Copy Plaintext">
                     <span x-show="!copiedTxt">📋 Text</span>
@@ -2058,14 +2054,14 @@ function characterViewerApp() {
             }
         },
 
-        splitStackableItem(idx) {
+        async splitStackableItem(idx) {
             const item = this.equipmentItems[idx];
             if (!item || item.qty <= 1) return;
-            const promptVal = prompt('How many units would you like to split into a new stack?', '1');
+            const promptVal = await window.rolPrompt('How many units would you like to split into a new stack?', '1', { title: 'Split Stack', confirmText: 'Split' });
             if (promptVal === null) return;
             const splitQty = parseInt(promptVal);
             if (isNaN(splitQty) || splitQty <= 0 || splitQty >= item.qty) {
-                alert('Please enter a valid amount between 1 and ' + (item.qty - 1));
+                window.rolToast('Please enter a valid amount between 1 and ' + (item.qty - 1) + '.', 'warning');
                 return;
             }
             item.qty -= splitQty;
@@ -2893,11 +2889,11 @@ function characterViewerApp() {
                     this.sellToastMessage = data.message;
                     setTimeout(() => { this.sellToastMessage = ''; }, 4000);
                 } else {
-                    alert(data.message || 'Failed to sell items.');
+                    window.rolToast(data.message || 'Failed to sell items.', 'error');
                 }
             } catch (e) {
                 console.error('Error selling inventory:', e);
-                alert('Error processing sale.');
+                window.rolToast('Error processing sale.', 'error');
             }
             this.sellingInventory = false;
         },
@@ -3698,9 +3694,10 @@ function characterViewerApp() {
 • Target DC: ${this.castEffectiveDC} (Base 10 + TPC ${this.castTPC} + MR ${this.castSpellState.targetMR} + AM ${this.castSpellState.localAntimagic} + WM ${this.castSpellState.localWildMagic} + Opposing PL ${this.castSpellState.opposingPL})
 • Result: ${this.castOutcome.badge} (Margin ${this.castMargin >= 0 ? '+' : ''}${this.castMargin})
 • Effect: ${this.castOutcome.desc}`;
-            navigator.clipboard.writeText(text);
-            this.castSpellState.copiedLog = true;
-            setTimeout(() => this.castSpellState.copiedLog = false, 2500);
+            window.rolCopyText(text).then(() => {
+                this.castSpellState.copiedLog = true;
+                setTimeout(() => this.castSpellState.copiedLog = false, 2500);
+            });
         },
 
         // Spell Favorites / Presets Management
@@ -3919,7 +3916,7 @@ function characterViewerApp() {
         },
 
         async dismissCompanion(companionId, companionName = 'Companion') {
-            if (!confirm(`Are you sure you want to dismiss ${companionName}?`)) {
+            if (!(await window.rolConfirm(`Are you sure you want to dismiss ${companionName}?`, { title: 'Dismiss Companion', confirmText: 'Dismiss', danger: true }))) {
                 return;
             }
 

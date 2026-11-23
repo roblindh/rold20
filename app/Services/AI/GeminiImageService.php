@@ -138,7 +138,6 @@ class GeminiImageService
 
             try {
                 $response = Http::timeout(25)
-                    ->withOptions(['verify' => false])
                     ->get($url);
 
                 if ($response->successful() && strlen($response->body()) > 20) {
@@ -327,22 +326,33 @@ class GeminiImageService
         // Strip data URI prefix if present
         if (str_contains($base64Data, ',')) {
             [$meta, $rawBase64] = explode(',', $base64Data, 2);
-            if (preg_match('/image\/([a-zA-Z0-9]+)/', $meta, $m)) {
+            if (preg_match('/image\/([a-zA-Z0-9.+-]+)/', $meta, $m)) {
                 $mimeType = "image/{$m[1]}";
             }
         } else {
             $rawBase64 = $base64Data;
         }
 
-        $binaryData = base64_decode($rawBase64);
+        $binaryData = base64_decode($rawBase64, true);
         if ($binaryData === false || strlen($binaryData) === 0) {
             throw new \InvalidArgumentException('Invalid base64 image data.');
         }
 
-        $ext = match($mimeType) {
+        if (strlen($binaryData) > 5 * 1024 * 1024) {
+            throw new \InvalidArgumentException('Image exceeds maximum allowed size of 5MB.');
+        }
+
+        $normalizedMime = strtolower(trim(explode(';', $mimeType)[0]));
+        if ($normalizedMime === 'image/svg+xml') {
+            throw new \InvalidArgumentException('SVG images are not permitted for portraits.');
+        }
+
+        $ext = match ($normalizedMime) {
             'image/png' => 'png',
             'image/webp' => 'webp',
-            default => 'jpg'
+            'image/gif' => 'gif',
+            'image/jpeg', 'image/jpg' => 'jpg',
+            default => 'jpg',
         };
 
         $targetDir = public_path(self::DEFAULT_PORTRAIT_DIR);
@@ -369,12 +379,26 @@ class GeminiImageService
      */
     public static function savePortraitFromFile(UploadedFile $file, int $characterId): string
     {
+        $allowedExtensions = [
+            'jpg' => 'jpg',
+            'jpeg' => 'jpg',
+            'png' => 'png',
+            'webp' => 'webp',
+            'gif' => 'gif',
+        ];
+
+        $guessedExt = strtolower((string)($file->guessExtension() ?? ''));
+        if (!isset($allowedExtensions[$guessedExt])) {
+            throw new \InvalidArgumentException('Unsupported portrait file type. Allowed formats: JPG, PNG, WebP, GIF.');
+        }
+
+        $ext = $allowedExtensions[$guessedExt];
+
         $targetDir = public_path(self::DEFAULT_PORTRAIT_DIR);
         if (!File::exists($targetDir)) {
             File::makeDirectory($targetDir, 0755, true, true);
         }
 
-        $ext = $file->getClientOriginalExtension() ?: 'jpg';
         $filename = "char_{$characterId}_" . time() . ".{$ext}";
         $file->move($targetDir, $filename);
 
@@ -388,23 +412,86 @@ class GeminiImageService
     }
 
     /**
+     * Validate an external portrait URL against SSRF (scheme + private/reserved IP blocking).
+     */
+    protected static function assertSafeExternalUrl(string $url): void
+    {
+        $parts = parse_url($url);
+        $scheme = strtolower((string)($parts['scheme'] ?? ''));
+        $host = strtolower((string)($parts['host'] ?? ''));
+
+        if (!in_array($scheme, ['http', 'https'], true) || $host === '') {
+            throw new \InvalidArgumentException('Only valid http:// and https:// URLs are permitted.');
+        }
+
+        if (in_array($host, ['localhost', '127.0.0.1', '::1', '0.0.0.0'], true) || str_ends_with($host, '.local') || str_ends_with($host, '.internal')) {
+            throw new \InvalidArgumentException('Private or local network URLs are not permitted.');
+        }
+
+        // If host is a literal IP, validate immediately
+        $trimmedHost = trim($host, '[]');
+        if (filter_var($trimmedHost, FILTER_VALIDATE_IP)) {
+            if (!filter_var($trimmedHost, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
+                throw new \InvalidArgumentException('Private or reserved IP addresses are not permitted.');
+            }
+            return;
+        }
+
+        // Resolve DNS records and reject private/reserved IPs
+        $ips = @gethostbynamel($host);
+        if (is_array($ips)) {
+            foreach ($ips as $ip) {
+                if (!filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
+                    throw new \InvalidArgumentException('URL resolves to a private or reserved IP address.');
+                }
+            }
+        }
+    }
+
+    /**
      * Save a portrait from an external URL and update the character record.
      */
     public static function savePortraitFromUrl(string $url, int $characterId): string
     {
+        self::assertSafeExternalUrl($url);
+
         $response = Http::timeout(30)
-            ->withOptions(['verify' => false])
+            ->withoutRedirecting()
             ->get($url);
 
-        if (!$response->successful() || strlen($response->body()) === 0) {
+        // Follow up to 3 redirects safely, validating each redirect target against SSRF
+        $redirects = 0;
+        while ($response->redirect() && $redirects < 3) {
+            $location = $response->header('Location');
+            if (empty($location)) {
+                break;
+            }
+            self::assertSafeExternalUrl($location);
+            $response = Http::timeout(30)
+                ->withoutRedirecting()
+                ->get($location);
+            $redirects++;
+        }
+
+        $body = $response->body();
+        if (!$response->successful() || strlen($body) === 0) {
             throw new \Exception("Failed to download image from the provided URL (HTTP {$response->status()}).");
         }
 
-        $contentType = $response->header('Content-Type') ?? 'image/jpeg';
-        $ext = match(true) {
+        if (strlen($body) > 5 * 1024 * 1024) {
+            throw new \InvalidArgumentException('Downloaded image exceeds maximum allowed size of 5MB.');
+        }
+
+        $contentType = strtolower(trim(explode(';', (string)($response->header('Content-Type') ?? ''))[0]));
+        if ($contentType === '' || !str_starts_with($contentType, 'image/') || $contentType === 'image/svg+xml') {
+            throw new \InvalidArgumentException('The provided URL did not return a valid raster image.');
+        }
+
+        $ext = match (true) {
             str_contains($contentType, 'png') => 'png',
             str_contains($contentType, 'webp') => 'webp',
-            default => 'jpg'
+            str_contains($contentType, 'gif') => 'gif',
+            default => 'jpg',
         };
 
         $targetDir = public_path(self::DEFAULT_PORTRAIT_DIR);
@@ -414,7 +501,7 @@ class GeminiImageService
 
         $filename = "char_{$characterId}_" . time() . ".{$ext}";
         $fullPath = $targetDir . DIRECTORY_SEPARATOR . $filename;
-        File::put($fullPath, $response->body());
+        File::put($fullPath, $body);
 
         $relativePath = '/' . self::DEFAULT_PORTRAIT_DIR . '/' . $filename;
 

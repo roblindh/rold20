@@ -72,7 +72,7 @@
             <button type="button" @click="generateNpc()" :disabled="loading"
                     class="btn-rol-primary">
                 <span x-show="!loading">⚡ Generate Stat Block</span>
-                <span x-show="loading" class="animate-spin">⏳</span>
+                <span x-show="loading" class="animate-pulse">⏳</span>
             </button>
             <button type="button" @click="resetForm()"
                     class="btn-rol-secondary">
@@ -119,7 +119,7 @@
                     <!-- 6 Generation & Preset Buttons -->
                     <div class="flex flex-wrap items-center gap-1.5 shrink-0">
                         <!-- Fixed Score Presets -->
-                        <div class="inline-flex rounded-md shadow-2xs gap-1" role="group">
+                        <div class="inline-flex rounded-md shadow-sm gap-1" role="group">
                             <button type="button" @click="setAbilities(10)"
                                     class="btn-action-pill text-xs font-semibold"
                                     title="Set all base scores to 10 (Average)">
@@ -138,7 +138,7 @@
                         </div>
 
                         <!-- Random Roll Tiers -->
-                        <div class="inline-flex rounded-md shadow-2xs gap-1" role="group">
+                        <div class="inline-flex rounded-md shadow-sm gap-1" role="group">
                             <button type="button" @click="rollAbilities('average')" :disabled="rollingAbil"
                                     class="btn-action-pill text-xs font-bold flex items-center gap-1"
                                     title="Roll 3d6 per score prioritized by class/background (Average - Random)">
@@ -161,15 +161,15 @@
                 <div class="space-y-2 pt-0.5">
                     <!-- Row 1: STR, CON, DEX on a single row -->
                     <div class="npcgen-row-3">
-                        <div class="npcgen-col-3 bg-white border border-amber-900/25 rounded-lg px-2.5 py-1.5 shadow-2xs focus-within:ring-2 focus-within:ring-amber-500/40">
+                        <div class="npcgen-col-3 bg-white border border-amber-900/25 rounded-lg px-2.5 py-1.5 shadow-sm focus-within:ring-2 focus-within:ring-amber-500/40">
                             <label for="score-str" class="text-amber-950 font-bold">STR</label>
                             <input id="score-str" type="number" min="1" max="50" x-model.number="str">
                         </div>
-                        <div class="npcgen-col-3 bg-white border border-amber-900/25 rounded-lg px-2.5 py-1.5 shadow-2xs focus-within:ring-2 focus-within:ring-amber-500/40">
+                        <div class="npcgen-col-3 bg-white border border-amber-900/25 rounded-lg px-2.5 py-1.5 shadow-sm focus-within:ring-2 focus-within:ring-amber-500/40">
                             <label for="score-con" class="text-amber-950 font-bold">CON</label>
                             <input id="score-con" type="number" min="1" max="50" x-model.number="con">
                         </div>
-                        <div class="npcgen-col-3 bg-white border border-amber-900/25 rounded-lg px-2.5 py-1.5 shadow-2xs focus-within:ring-2 focus-within:ring-amber-500/40">
+                        <div class="npcgen-col-3 bg-white border border-amber-900/25 rounded-lg px-2.5 py-1.5 shadow-sm focus-within:ring-2 focus-within:ring-amber-500/40">
                             <label for="score-dex" class="text-amber-950 font-bold">DEX</label>
                             <input id="score-dex" type="number" min="1" max="50" x-model.number="dex">
                         </div>
@@ -177,15 +177,15 @@
 
                     <!-- Row 2: INT, WIS, CHA on a single row -->
                     <div class="npcgen-row-3">
-                        <div class="npcgen-col-3 bg-white border border-amber-900/25 rounded-lg px-2.5 py-1.5 shadow-2xs focus-within:ring-2 focus-within:ring-amber-500/40">
+                        <div class="npcgen-col-3 bg-white border border-amber-900/25 rounded-lg px-2.5 py-1.5 shadow-sm focus-within:ring-2 focus-within:ring-amber-500/40">
                             <label for="score-int" class="text-amber-950 font-bold">INT</label>
                             <input id="score-int" type="number" min="1" max="50" x-model.number="int">
                         </div>
-                        <div class="npcgen-col-3 bg-white border border-amber-900/25 rounded-lg px-2.5 py-1.5 shadow-2xs focus-within:ring-2 focus-within:ring-amber-500/40">
+                        <div class="npcgen-col-3 bg-white border border-amber-900/25 rounded-lg px-2.5 py-1.5 shadow-sm focus-within:ring-2 focus-within:ring-amber-500/40">
                             <label for="score-wis" class="text-amber-950 font-bold">WIS</label>
                             <input id="score-wis" type="number" min="1" max="50" x-model.number="wis">
                         </div>
-                        <div class="npcgen-col-3 bg-white border border-amber-900/25 rounded-lg px-2.5 py-1.5 shadow-2xs focus-within:ring-2 focus-within:ring-amber-500/40">
+                        <div class="npcgen-col-3 bg-white border border-amber-900/25 rounded-lg px-2.5 py-1.5 shadow-sm focus-within:ring-2 focus-within:ring-amber-500/40">
                             <label for="score-cha" class="text-amber-950 font-bold">CHA</label>
                             <input id="score-cha" type="number" min="1" max="50" x-model.number="cha">
                         </div>
@@ -434,7 +434,7 @@
                     </label>
                     <div class="flex items-center gap-1.5">
                         <span x-show="generatingEquipment" class="text-[10px] text-amber-800 font-semibold flex items-center gap-1 animate-pulse">
-                            <span class="animate-spin">⏳</span> Outfitting...
+                            <span class="animate-pulse">⏳</span> Outfitting...
                         </span>
                         <button type="button" @click="equipment = ''"
                                 class="btn-action-pill btn-action-pill-danger text-[10px] font-semibold">
@@ -472,7 +472,7 @@
                         class="w-full py-2.5 btn-rol-primary text-sm flex items-center justify-center gap-2 cursor-pointer shadow-sm">
                     <span x-show="!loading">⚡ Generate Stat Block</span>
                     <span x-show="loading" class="flex items-center gap-2">
-                        <span class="animate-spin">⏳</span> Generating...
+                        <span class="animate-pulse">⏳</span> Generating...
                     </span>
                 </button>
             </div>
@@ -482,9 +482,9 @@
         <div class="lg:col-span-5 flex flex-col space-y-3">
             <!-- 1. Stat Block Container -->
             <div class="relative">
-                <div x-show="loading" class="absolute inset-0 bg-white/70 backdrop-blur-xs flex items-center justify-center z-10 rounded-2xl">
+                <div x-show="loading" class="absolute inset-0 bg-white/70 backdrop-blur-sm flex items-center justify-center z-10 rounded-2xl">
                     <div class="p-3.5 bg-white border border-indigo-200 rounded-xl shadow-lg flex items-center gap-2.5">
-                        <span class="text-lg animate-spin">⏳</span>
+                        <span class="text-lg animate-pulse">⏳</span>
                         <span class="text-indigo-950 font-bold text-xs">Evaluating Rold20 rules engine...</span>
                     </div>
                 </div>
@@ -518,7 +518,7 @@
                                 class="btn-rol-primary text-[11px] py-1 px-2.5 font-bold cursor-pointer flex items-center gap-1 disabled:opacity-50"
                                 title="Randomly generate Appearance, Personality, Background History, and Connections">
                             <span x-show="rollingLore !== 'all'">🎲 Roll All Details</span>
-                            <span x-show="rollingLore === 'all'" class="animate-spin">⏳</span>
+                            <span x-show="rollingLore === 'all'" class="animate-pulse">⏳</span>
                         </button>
                         <button type="button" @click="clearLore()"
                                 x-show="appearance || personality || history || connections"
@@ -536,7 +536,7 @@
                             <button type="button" @click="rollAppearance()" :disabled="rollingLore !== ''"
                                     class="btn-action-pill text-[10px] font-bold cursor-pointer flex items-center gap-1">
                                 <span x-show="rollingLore !== 'appearance'">🎲 Roll Appearance</span>
-                                <span x-show="rollingLore === 'appearance'" class="animate-spin">⏳</span>
+                                <span x-show="rollingLore === 'appearance'" class="animate-pulse">⏳</span>
                             </button>
                         </div>
                         <textarea x-model="appearance" rows="2"
@@ -551,7 +551,7 @@
                             <button type="button" @click="rollPersonality()" :disabled="rollingLore !== ''"
                                     class="btn-action-pill text-[10px] font-bold cursor-pointer flex items-center gap-1">
                                 <span x-show="rollingLore !== 'personality'">🎲 Roll Personality</span>
-                                <span x-show="rollingLore === 'personality'" class="animate-spin">⏳</span>
+                                <span x-show="rollingLore === 'personality'" class="animate-pulse">⏳</span>
                             </button>
                         </div>
                         <textarea x-model="personality" rows="2"
@@ -566,7 +566,7 @@
                             <button type="button" @click="rollBackground()" :disabled="rollingLore !== ''"
                                     class="btn-action-pill text-[10px] font-bold cursor-pointer flex items-center gap-1">
                                 <span x-show="rollingLore !== 'history'">🎲 Roll History</span>
-                                <span x-show="rollingLore === 'history'" class="animate-spin">⏳</span>
+                                <span x-show="rollingLore === 'history'" class="animate-pulse">⏳</span>
                             </button>
                         </div>
                         <textarea x-model="history" rows="2"
@@ -581,7 +581,7 @@
                             <button type="button" @click="rollConnections()" :disabled="rollingLore !== ''"
                                     class="btn-action-pill text-[10px] font-bold cursor-pointer flex items-center gap-1">
                                 <span x-show="rollingLore !== 'connections'">🎲 Roll Connections</span>
-                                <span x-show="rollingLore === 'connections'" class="animate-spin">⏳</span>
+                                <span x-show="rollingLore === 'connections'" class="animate-pulse">⏳</span>
                             </button>
                         </div>
                         <textarea x-model="connections" rows="2"
@@ -617,7 +617,7 @@
                                 class="btn-rol-success text-xs py-1.5 px-3 flex items-center justify-center gap-1.5 cursor-pointer shrink-0 disabled:opacity-50"
                                 title="Save as a recurring Campaign NPC in the selected campaign">
                             <span x-show="!savingCamp">💾 Save to Campaign</span>
-                            <span x-show="savingCamp" class="animate-spin">⏳</span>
+                            <span x-show="savingCamp" class="animate-pulse">⏳</span>
                         </button>
                     </div>
 
@@ -651,7 +651,7 @@
                                     class="w-full sm:w-auto btn-rol-primary text-xs py-1.5 px-3.5 flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
                                     title="Add this NPC/monster with its stat block and lore details to the selected encounter">
                                 <span x-show="!savingEnc">⚔️ Add to Encounter</span>
-                                <span x-show="savingEnc" class="animate-spin">⏳</span>
+                                <span x-show="savingEnc" class="animate-pulse">⏳</span>
                             </button>
                         </div>
                     </div>

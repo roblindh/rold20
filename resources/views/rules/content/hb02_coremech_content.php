@@ -587,7 +587,7 @@
 
 <h4 id="Influence">Influence</h4>
 <p>
-    <em id="Influence">Influence (Infl):</em> Quantifies an individual's leverage, political capital, favors, and authority over specific people, organizations, aristocratic families, or administrative regions. A character often maintains distinct Influence ratings with multiple independent factions (e.g., rank within a thieves' guild, goodwill with the city guard, and leverage over local magistrates). Influence can be built on loyalty, shared ideology, patronage, debt, or coercion.
+    <em>Influence (Infl):</em> Quantifies an individual's leverage, political capital, favors, and authority over specific people, organizations, aristocratic families, or administrative regions. A character often maintains distinct Influence ratings with multiple independent factions (e.g., rank within a thieves' guild, goodwill with the city guard, and leverage over local magistrates). Influence can be built on loyalty, shared ideology, patronage, debt, or coercion.
 </p>
 <p>
     <em>Bilateral Obligations:</em> Influence is inherently reciprocal. While elevated influence grants authority to command subordinates and demand institutional favors, it simultaneously imposes duties, obligations, and the expectation of obedience to superiors within the hierarchy.
@@ -612,7 +612,7 @@
 
 <h4 id="Reputation">Reputation</h4>
 <p>
-    <em id="Reputation">Reputation (Rep):</em> Measures the geographic reach of an individual's renown or infamy, as well as the specific titles and deeds they are known for. Total reputation is distributed among distinct descriptive qualities—ranging from broad archetypes (<em>"Honorable Knight"</em>, <em>"Cunning Rake"</em>, <em>"Fierce Berserker"</em>) to specific accolades (<em>"Troll Slayer"</em>, <em>"Defender of the Crown"</em>, <em>"Scourge of the High Seas"</em>).
+    <em>Reputation (Rep):</em> Measures the geographic reach of an individual's renown or infamy, as well as the specific titles and deeds they are known for. Total reputation is distributed among distinct descriptive qualities—ranging from broad archetypes (<em>"Honorable Knight"</em>, <em>"Cunning Rake"</em>, <em>"Fierce Berserker"</em>) to specific accolades (<em>"Troll Slayer"</em>, <em>"Defender of the Crown"</em>, <em>"Scourge of the High Seas"</em>).
 </p>
 <div class="formula-box">
     <strong>Total Rep</strong> = TL (total level) + SC + WC + other modifiers
@@ -1835,7 +1835,7 @@
 
 <h4 id="XRayVision">X-Ray Vision (LoS)</h4>
 <p>
-    X-ray vision allows a creature to see through solid, opaque matter. Unless otherwise specified, the default maximum range is 4 squares, and the maximum density penetrable is equivalent to a barrier detection DC modifier of +150 (see <a href="/reference/equipment#Materials">Materials</a>).
+    X-ray vision allows a creature to see through solid, opaque matter. Unless otherwise specified, the default maximum range is 4 squares, and the maximum density penetrable is equivalent to a barrier detection DC modifier of +150 (see <a href="/reference/equipment/list#Materials">Materials</a>).
 </p>
 
 <h3 id="SpecialAttacks">Special Attacks</h3>
@@ -2070,7 +2070,7 @@
     Sustained detection requiring active concentration allows the scanning of one 90-degree quadrant per action. Repeatedly focusing on the same quadrant reveals progressive layers of detail (such as exact location, strength, and aura type).
 </p>
 <p>
-    Penetrating physical barriers requires a spellcasting check against a difficulty determined by the barrier’s <a href="/reference/equipment#Materials">material</a> and thickness.
+    Penetrating physical barriers requires a spellcasting check against a difficulty determined by the barrier’s <a href="/reference/equipment/list#Materials">material</a> and thickness.
 </p>
 
 <h4 id="Etherealness">Etherealness [Su, Dimension]</h4>
@@ -2163,7 +2163,7 @@
     If the physical body is destroyed, the silver cord snaps and the soul passes on to the afterlife. If the astral form is slain, the soul instantly snaps back to its physical vessel, awakening immediately without trauma.
 </p>
 <p>
-    Traversing dimensional blocks, dimensional anchors, or warded barriers requires a spellcasting check against the ward’s PL or the <a href="/reference/equipment#Materials">material’s</a> MR.
+    Traversing dimensional blocks, dimensional anchors, or warded barriers requires a spellcasting check against the ward’s PL or the <a href="/reference/equipment/list#Materials">material’s</a> MR.
 </p>
 
 <?php if (empty($isPrintableRuleset)): ?>
@@ -2255,7 +2255,7 @@
     <em>Empathy:</em> A primal emotional link that conveys basic emotional impressions and instinctual concepts, functioning even on creatures without language.
 </p>
 <p>
-    Transmitting telepathic contact through warded structures or barriers requires a spellcasting check against the ward's PL or the <a href="/reference/equipment#Materials">material's</a> MR.
+    Transmitting telepathic contact through warded structures or barriers requires a spellcasting check against the ward's PL or the <a href="/reference/equipment/list#Materials">material's</a> MR.
 </p>
 
 <h4 id="Teleportation">Teleportation [Su, MR, Dimension, Teleport]</h4>

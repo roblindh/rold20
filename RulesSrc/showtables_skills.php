@@ -5,6 +5,12 @@ function show_skillaccess() {
     global $db_server, $db_user, $db_password, $db_name;
 
     $db = Database::getInstance();
+    // Preload all skillaccess rows in a single query to avoid O(skills * classes) N+1 query storm
+    $accessMap = [];
+    $accRes = $db->query("SELECT SkillID, ClassID, Prim FROM skillaccess");
+    while ($accRow = $accRes->fetch()) {
+        $accessMap[(int)$accRow['SkillID']][(int)$accRow['ClassID']] = (int)$accRow['Prim'];
+    }
     $query = "SELECT * FROM skilltypes ORDER BY SortOrder";
     $result = $db->query($query);
     ?>
@@ -47,10 +53,10 @@ function show_skillaccess() {
                     echo '<td>' . $row2['Abbreviation'] . '</td>';
                     foreach ($_APP['classes'] ?? [] as $class) {
                         if (!is_array($class)) continue;
-                        $query3 = "SELECT Prim FROM skillaccess WHERE SkillID=" . $row2['ID'] . " AND ClassID=" . $class['ID'];
-                        $result3 = $db->query($query3);
-                        if ($row3 = $result3->fetch()) {
-                            echo '<td style="text-align:center">' . ($row3['Prim'] >= 1 ? 'X' : '/') . '</td>';
+                        $sId = (int)$row2['ID'];
+                        $cId = (int)$class['ID'];
+                        if (isset($accessMap[$sId][$cId])) {
+                            echo '<td style="text-align:center">' . ($accessMap[$sId][$cId] >= 1 ? 'X' : '/') . '</td>';
                         } else {
                             echo '<td></td>';
                         }
@@ -138,12 +144,12 @@ function show_skilldescriptions() {
             }
             if (!$first) {
                 ?>
-                <tbody></table>
+                </tbody></table>
                 <?php
             }
 
-            $query3 = "SELECT * FROM actions WHERE ActionCheck LIKE '%+ " . $row2['Name'] . " %' ORDER BY Name";
-            $result3 = $db->query($query3);
+            $query3 = "SELECT * FROM actions WHERE ActionCheck LIKE ? ORDER BY Name";
+            $result3 = $db->query($query3, ['%+ ' . $row2['Name'] . ' %']);
 
             $first = true;
             while ($row3 = $result3->fetch()) {

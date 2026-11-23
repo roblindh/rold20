@@ -9,7 +9,7 @@
      @keydown.escape.window="showImportModal = false">
     
     <!-- Backdrop -->
-    <div class="fixed inset-0 bg-stone-950/70 backdrop-blur-xs transition-opacity"
+    <div class="fixed inset-0 bg-stone-950/70 backdrop-blur-sm transition-opacity"
          @click="showImportModal = false"></div>
 
     <div class="flex min-h-full items-center justify-center p-3 sm:p-5">
@@ -108,7 +108,7 @@
 
                 <template x-for="item in visibleImportItems" :key="item.id">
                     <div @click="importItem(item)"
-                         class="group px-3 py-2 bg-white hover:bg-amber-50/80 border border-stone-200 hover:border-amber-400 rounded-lg transition shadow-2xs hover:shadow-xs cursor-pointer flex items-center justify-between gap-3">
+                         class="group px-3 py-2 bg-white hover:bg-amber-50/80 border border-stone-200 hover:border-amber-400 rounded-lg transition shadow-sm hover:shadow-sm cursor-pointer flex items-center justify-between gap-3">
                         
                         <!-- Left Details -->
                         <div class="space-y-0.5 min-w-0 flex-1">
@@ -149,7 +149,7 @@
                         <!-- Right-Aligned Import Button -->
                         <div class="shrink-0 ml-auto flex items-center">
                             <button type="button" @click.stop="importItem(item)"
-                                    class="btn-rol-primary text-xs px-3 py-1 rounded-md flex items-center gap-1 shadow-2xs font-semibold cursor-pointer whitespace-nowrap">
+                                    class="btn-rol-primary text-xs px-3 py-1 rounded-md flex items-center gap-1 shadow-sm font-semibold cursor-pointer whitespace-nowrap">
                                 <span>📥</span>
                                 <span>Import</span>
                             </button>

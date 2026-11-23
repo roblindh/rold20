@@ -27,12 +27,12 @@ class Character extends Model
 
     public function primaryClass(): BelongsTo
     {
-        return $this->belongsTo(RefClass::class, 'ClassID', 'ID');
+        return $this->belongsTo(RefClass::class, 'BackgndClass', 'ID');
     }
 
     public function race(): BelongsTo
     {
-        return $this->belongsTo(RefCreature::class, 'RaceID', 'ID');
+        return $this->belongsTo(RefCreature::class, 'BaseRace', 'ID');
     }
 
     /**

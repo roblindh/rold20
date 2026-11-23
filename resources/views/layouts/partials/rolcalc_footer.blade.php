@@ -17,11 +17,15 @@
                 },
                 body: JSON.stringify({ expression: toEval })
             });
-            const data = await res.json();
-            this.previous = toEval;
-            this.result = data.result;
-            this.history.unshift({ expr: toEval, res: data.result });
-            if (this.history.length > 5) this.history.pop();
+            if (!res.ok) {
+                this.result = 'Error (' + res.status + ')';
+            } else {
+                const data = await res.json();
+                this.previous = toEval;
+                this.result = data.result ?? 'Error';
+                this.history.unshift({ expr: toEval, res: this.result });
+                if (this.history.length > 5) this.history.pop();
+            }
         } catch (e) {
             this.result = 'Error';
         }
@@ -37,24 +41,24 @@
         
         <!-- Expression input form -->
         <form @submit.prevent="evaluate()" class="flex items-center gap-1.5 flex-1 max-w-[200px] sm:max-w-xs md:max-w-sm">
-            <input type="text" x-model="expression" placeholder="e.g. d20!, 1d20+5, 3d6!"
+            <input type="text" x-model="expression" aria-label="Dice expression" placeholder="e.g. d20!, 1d20+5, 3d6!"
                    class="bg-slate-950 border border-amber-900/40 rounded px-2 sm:px-2.5 py-1 text-xs sm:text-sm text-amber-100 placeholder-slate-500 focus:outline-none focus:border-amber-500 w-full font-mono">
             <button type="submit" class="btn-rol-primary text-xs py-1 px-2.5 sm:px-3 shrink-0">
                 <span x-show="!loading">Roll</span>
-                <span x-show="loading" class="animate-spin">⏳</span>
+                <span x-show="loading" class="animate-pulse">⏳</span>
             </button>
         </form>
 
         <!-- Primary quick dice buttons: d20, d20!, d100 -->
         <div class="flex items-center gap-1 sm:gap-1.5 text-xs">
             <button type="button" @click="quickRoll('d20')" 
-                    class="bg-slate-800 hover:bg-slate-700 active:bg-slate-600 px-2 sm:px-2.5 py-1 rounded text-amber-200 border border-amber-900/40 font-mono font-bold cursor-pointer transition shadow-2xs" 
+                    class="bg-slate-800 hover:bg-slate-700 active:bg-slate-600 px-2 sm:px-2.5 py-1 rounded text-amber-200 border border-amber-900/40 font-mono font-bold cursor-pointer transition shadow-sm" 
                     title="Roll Standard 1d20">d20</button>
             <button type="button" @click="quickRoll('d20!')" 
                     class="btn-rol-primary py-0.5 sm:py-1 px-2.5 sm:px-3 rounded font-mono font-black tracking-wide border border-amber-400 shadow-sm cursor-pointer transition" 
                     title="Open-Ended d20! (Exploding on 20 / Imploding on 1)">d20!</button>
             <button type="button" @click="quickRoll('d100')" 
-                    class="bg-slate-800 hover:bg-slate-700 active:bg-slate-600 px-2 sm:px-2.5 py-1 rounded text-amber-200 border border-amber-900/40 font-mono font-bold cursor-pointer transition shadow-2xs" 
+                    class="bg-slate-800 hover:bg-slate-700 active:bg-slate-600 px-2 sm:px-2.5 py-1 rounded text-amber-200 border border-amber-900/40 font-mono font-bold cursor-pointer transition shadow-sm" 
                     title="Roll 1d100 (Percentile)">d100</button>
         </div>
 

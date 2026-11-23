@@ -29,7 +29,7 @@ class ReferencePaginationTest extends TestCase
         $this->assertStringContainsString('btn-action-view', $content);
         $this->assertStringContainsString('Showing', $content);
         $this->assertStringContainsString('results', $content);
-        $this->assertStringContainsString('bg-indigo-600', $content);
+        $this->assertStringContainsString('bg-amber-800', $content);
         $this->assertStringContainsString('Prev', $content);
         $this->assertStringContainsString('Next', $content);
     }
@@ -42,7 +42,7 @@ class ReferencePaginationTest extends TestCase
         $this->assertEquals(200, $response->getStatusCode());
         $this->assertStringContainsString('col-action', $content);
         $this->assertStringContainsString('btn-action-view', $content);
-        $this->assertStringContainsString('bg-indigo-600', $content);
+        $this->assertStringContainsString('bg-amber-800', $content);
     }
 
     public function testCreaturesReferencePageHasProperPaginationAndButtons(): void
@@ -54,7 +54,7 @@ class ReferencePaginationTest extends TestCase
         $this->assertStringContainsString('col-action', $content);
         $this->assertStringContainsString('btn-action-view', $content);
         $this->assertStringContainsString('Stat Block', $content);
-        $this->assertStringContainsString('bg-indigo-600', $content);
+        $this->assertStringContainsString('bg-amber-800', $content);
     }
 
     public function testEquipmentReferencePageHasProperPaginationAndButtons(): void
@@ -65,7 +65,7 @@ class ReferencePaginationTest extends TestCase
         $this->assertEquals(200, $response->getStatusCode());
         $this->assertStringContainsString('col-action', $content);
         $this->assertStringContainsString('btn-action-view', $content);
-        $this->assertStringContainsString('bg-indigo-600', $content);
+        $this->assertStringContainsString('bg-amber-800', $content);
     }
 
     public function testActionsReferencePageHasProperPaginationAndButtons(): void
@@ -76,7 +76,7 @@ class ReferencePaginationTest extends TestCase
         $this->assertEquals(200, $response->getStatusCode());
         $this->assertStringContainsString('col-action', $content);
         $this->assertStringContainsString('btn-action-view', $content);
-        $this->assertStringContainsString('bg-indigo-600', $content);
+        $this->assertStringContainsString('bg-amber-800', $content);
     }
 
     public function testCulturesReferencePageHasProperPaginationAndButtons(): void

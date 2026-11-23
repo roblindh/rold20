@@ -12,6 +12,9 @@ class LoreGenerator
      */
     public static function resolveCreatureContext(array $params = []): array
     {
+        if (!empty($params['_resolved_ctx']) && is_array($params['_resolved_ctx'])) {
+            return $params['_resolved_ctx'];
+        }
         $creatureId = isset($params['creature_id']) ? (int)$params['creature_id'] : 0;
         $raceName = trim((string)($params['race'] ?? ''));
         $gender = trim((string)($params['gender'] ?? 'Male'));
@@ -959,11 +962,12 @@ class LoreGenerator
         $class = $params['class'] ?? null;
         $socialClass = isset($params['social_class']) ? (string)$params['social_class'] : null;
 
+        $paramsWithCtx = array_merge($params, ['_resolved_ctx' => $ctx]);
         $name = NameGenerator::generateName($race, $culture, $gender);
-        $appearance = self::generateAppearance($race, $gender, null, $params);
-        $personality = self::generatePersonality($class, $race, $params);
-        $background = self::generateBackgroundLore($race, $class, $socialClass, $params);
-        $connections = self::generateConnections($ctx);
+        $appearance = self::generateAppearance($race, $gender, null, $paramsWithCtx);
+        $personality = self::generatePersonality($class, $race, $paramsWithCtx);
+        $background = self::generateBackgroundLore($race, $class, $socialClass, $paramsWithCtx);
+        $connections = $background['connections'] ?? self::generateConnections($ctx);
 
         return [
             'name' => $name,

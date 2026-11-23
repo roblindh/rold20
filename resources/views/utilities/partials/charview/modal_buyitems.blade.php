@@ -1,5 +1,5 @@
 <!-- Buy Items / Equipment Market Modal -->
-<div x-show="showBuyItemsModal" style="display: none; z-index: 9999;" class="fixed inset-0 z-[9999] overflow-y-auto bg-slate-900/75 backdrop-blur-sm min-h-full flex items-start sm:items-center justify-center p-2 sm:p-4 pt-4 sm:pt-8" @keydown.escape.window="showBuyItemsModal = false">
+<div x-show="showBuyItemsModal" role="dialog" aria-modal="true" aria-label="Buy Items &amp; Equipment" style="display: none; z-index: 9999;" class="fixed inset-0 z-[9999] overflow-y-auto bg-slate-900/75 backdrop-blur-sm min-h-full flex items-start sm:items-center justify-center p-2 sm:p-4 pt-4 sm:pt-8" @keydown.escape.window="showBuyItemsModal = false">
     <div class="bg-white rounded-xl shadow-2xl max-w-5xl w-full border border-slate-200 overflow-hidden relative z-[10000] max-h-[92vh] flex flex-col my-auto" @click.outside="showBuyItemsModal = false">
         <!-- Header -->
         <div class="px-6 py-3.5 flex items-center justify-between border-b border-slate-700 rounded-t-xl shrink-0" style="background-color: #3a4f63; color: #ffffff;">
@@ -91,7 +91,7 @@
 
                         <div class="space-y-1.5 max-h-72 overflow-y-auto pr-1">
                             <template x-for="item in filteredShopItems" :key="item.ID">
-                                <div class="bg-white border border-slate-200 hover:border-indigo-300 p-2.5 rounded-lg flex items-center justify-between gap-2 shadow-2xs transition cursor-pointer"
+                                <div class="bg-white border border-slate-200 hover:border-indigo-300 p-2.5 rounded-lg flex items-center justify-between gap-2 shadow-sm transition cursor-pointer"
                                      :class="selectedMarketPreviewItem?.ID === item.ID ? 'bg-indigo-50/80 border-l-4 border-indigo-600 ring-1 ring-indigo-300' : ''"
                                      @click="selectedMarketPreviewItem = (selectedMarketPreviewItem?.ID === item.ID ? null : item)">
                                     <div class="min-w-0 flex-1">
@@ -122,7 +122,7 @@
 
                         <!-- Selected Catalog Item Details Card -->
                         <template x-if="selectedMarketPreviewItem">
-                            <div class="p-3 bg-gradient-to-br from-amber-50/90 to-indigo-50/80 border border-indigo-200 rounded-xl space-y-2 shadow-xs">
+                            <div class="p-3 bg-gradient-to-br from-amber-50/90 to-indigo-50/80 border border-indigo-200 rounded-xl space-y-2 shadow-sm">
                                 <div class="flex items-start justify-between gap-2 border-b border-indigo-200/60 pb-1.5">
                                     <div>
                                         <div class="font-bold text-xs sm:text-sm text-slate-900 flex items-center gap-1.5 flex-wrap">
@@ -225,7 +225,7 @@
                                         class="px-3 py-1 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white rounded font-bold text-xs flex items-center gap-1 cursor-pointer">
                                     <span x-show="!loadingTownShop">🔄 Refresh Town Stock</span>
                                     <span x-show="loadingTownShop" class="flex items-center gap-1">
-                                        <span class="animate-spin">⏳</span> Generating...
+                                        <span class="animate-pulse">⏳</span> Generating...
                                     </span>
                                 </button>
                             </div>
@@ -245,7 +245,7 @@
                             </template>
 
                             <template x-for="(tItem, tIdx) in townShopItems" :key="tIdx">
-                                <div class="bg-white border border-slate-200 hover:border-indigo-300 p-2.5 rounded-lg flex items-center justify-between gap-2 shadow-2xs transition cursor-pointer"
+                                <div class="bg-white border border-slate-200 hover:border-indigo-300 p-2.5 rounded-lg flex items-center justify-between gap-2 shadow-sm transition cursor-pointer"
                                      :class="selectedMarketPreviewItem === tItem ? 'bg-indigo-50/80 border-l-4 border-indigo-600 ring-1 ring-indigo-300' : ''"
                                      @click="selectedMarketPreviewItem = (selectedMarketPreviewItem === tItem ? null : tItem)">
                                     <div class="min-w-0 flex-1">
@@ -273,7 +273,7 @@
 
                         <!-- Selected Town Item Details Card -->
                         <template x-if="selectedMarketPreviewItem">
-                            <div class="p-3 bg-gradient-to-br from-amber-50/90 to-indigo-50/80 border border-indigo-200 rounded-xl space-y-2 shadow-xs">
+                            <div class="p-3 bg-gradient-to-br from-amber-50/90 to-indigo-50/80 border border-indigo-200 rounded-xl space-y-2 shadow-sm">
                                 <div class="flex items-start justify-between gap-2 border-b border-indigo-200/60 pb-1.5">
                                     <div>
                                         <div class="font-bold text-xs sm:text-sm text-slate-900 flex items-center gap-1.5 flex-wrap">
@@ -338,7 +338,7 @@
                     <div x-show="marketTab === 'commission'" style="display: none;" class="space-y-4">
                         
                         <!-- Free Custom Commission Builder Section (Player Free Selection) -->
-                        <div class="bg-gradient-to-r from-amber-50 to-indigo-50/60 p-4 rounded-xl border border-amber-300/80 shadow-2xs space-y-3">
+                        <div class="bg-gradient-to-r from-amber-50 to-indigo-50/60 p-4 rounded-xl border border-amber-300/80 shadow-sm space-y-3">
                             <div class="flex items-center justify-between border-b border-amber-200 pb-2">
                                 <div class="font-bold text-slate-900 text-xs flex items-center gap-1.5">
                                     <span>⚒️</span>
@@ -409,19 +409,19 @@
 
                             <!-- Real-time Custom Commission Preview Card -->
                             <div x-show="commissionPreviewLoading" class="p-4 text-center text-slate-500 italic text-xs">
-                                <span class="animate-spin mr-1">⏳</span> Calculating custom commission price and properties...
+                                <span class="animate-pulse mr-1">⏳</span> Calculating custom commission price and properties...
                             </div>
 
                             <div x-show="commissionError" x-text="commissionError" class="p-2 bg-red-50 text-red-700 border border-red-200 rounded text-xs"></div>
 
                             <template x-if="commissionCustomPreview && commissionCustomPreview.item">
-                                <div class="bg-white border-2 border-indigo-300 p-3.5 rounded-xl shadow-xs space-y-2.5">
+                                <div class="bg-white border-2 border-indigo-300 p-3.5 rounded-xl shadow-sm space-y-2.5">
                                     <div class="flex items-start justify-between gap-3">
                                         <div class="space-y-1 flex-1">
                                             <div class="font-bold text-sm text-slate-900 flex items-center gap-2">
                                                 <span x-text="commissionCustomPreview.item.name"></span>
                                                 <template x-if="commissionCustomPreview.item.traits">
-                                                    <span class="text-[9px] bg-indigo-100 text-indigo-800 px-1.5 py-0.2 rounded font-bold" x-text="commissionCustomPreview.item.traits"></span>
+                                                    <span class="text-[9px] bg-indigo-100 text-indigo-800 px-1.5 py-0.5 rounded font-bold" x-text="commissionCustomPreview.item.traits"></span>
                                                 </template>
                                             </div>
                                             <div class="text-xs font-mono text-indigo-700 font-bold flex flex-wrap items-center gap-2">
@@ -458,7 +458,7 @@
 
                                         <button type="button" @click="addItemToCart(commissionCustomPreview.item, true)"
                                                 :disabled="commissionCustomPreview.exceeds_location_limit || commissionCustomPreview.exceeds_wealth"
-                                                class="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 text-white font-bold rounded-lg text-xs shadow-xs transition flex items-center gap-1 cursor-pointer shrink-0">
+                                                class="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 text-white font-bold rounded-lg text-xs shadow-sm transition flex items-center gap-1 cursor-pointer shrink-0">
                                             <span>🛒</span> + Add Commission to Cart
                                         </button>
                                     </div>
@@ -526,14 +526,14 @@
                                             class="w-full py-1.5 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white rounded-lg font-bold text-xs flex items-center justify-center gap-1 cursor-pointer">
                                         <span x-show="!generatingCommission">⚡ Generate Item</span>
                                         <span x-show="generatingCommission" class="flex items-center gap-1">
-                                            <span class="animate-spin">⏳</span> Rolling...
+                                            <span class="animate-pulse">⏳</span> Rolling...
                                         </span>
                                     </button>
                                 </div>
                             </div>
 
                             <template x-if="commissionItem">
-                                <div class="bg-white border border-indigo-200 p-3 rounded-lg shadow-2xs space-y-2 mt-2">
+                                <div class="bg-white border border-indigo-200 p-3 rounded-lg shadow-sm space-y-2 mt-2">
                                     <div class="flex items-start justify-between gap-3">
                                         <div>
                                             <div class="font-bold text-xs text-slate-900" x-text="commissionItem.name"></div>
@@ -543,7 +543,7 @@
                                             </div>
                                         </div>
                                         <button type="button" @click="addItemToCart(commissionItem, true)"
-                                                class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded text-xs shadow-xs transition flex items-center gap-1 cursor-pointer">
+                                                class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded text-xs shadow-sm transition flex items-center gap-1 cursor-pointer">
                                             + Add
                                         </button>
                                     </div>
@@ -627,7 +627,7 @@
                         </div>
 
                         <!-- Toast Notification -->
-                        <div x-show="sellToastMessage" x-text="sellToastMessage" class="p-2.5 bg-emerald-100 text-emerald-900 border border-emerald-300 rounded-lg text-xs font-bold shadow-xs"></div>
+                        <div x-show="sellToastMessage" x-text="sellToastMessage" class="p-2.5 bg-emerald-100 text-emerald-900 border border-emerald-300 rounded-lg text-xs font-bold shadow-sm"></div>
 
                         <template x-if="filteredInventoryToSell.length === 0">
                             <div class="p-8 text-center text-slate-400 italic bg-slate-50 rounded-xl border border-slate-200">
@@ -638,7 +638,7 @@
                         <!-- Items to Sell List -->
                         <div class="space-y-1.5 max-h-96 overflow-y-auto pr-1" x-show="filteredInventoryToSell.length > 0">
                             <template x-for="item in filteredInventoryToSell" :key="item.uid || item.id">
-                                <label class="bg-white border hover:border-emerald-400 p-2.5 rounded-lg flex items-center justify-between gap-3 shadow-2xs transition cursor-pointer"
+                                <label class="bg-white border hover:border-emerald-400 p-2.5 rounded-lg flex items-center justify-between gap-3 shadow-sm transition cursor-pointer"
                                        :class="selectedItemsToSell.includes(item.uid || item.id) ? 'border-emerald-500 bg-emerald-50/40 ring-1 ring-emerald-400' : 'border-slate-200'">
                                     <div class="flex items-center gap-2.5 min-w-0 flex-1">
                                         <input type="checkbox" :value="item.uid || item.id" x-model="selectedItemsToSell" class="rounded text-emerald-600 focus:ring-emerald-500 w-4 h-4 cursor-pointer">
@@ -646,13 +646,13 @@
                                             <div class="flex items-center gap-1.5 flex-wrap">
                                                 <span class="font-bold text-slate-900 truncate" x-text="item.name || item.Name"></span>
                                                 <template x-if="isValuableItem(item)">
-                                                    <span class="text-[9px] px-1.5 py-0.2 bg-emerald-100 text-emerald-800 rounded font-bold">💎 Valuable (100%)</span>
+                                                    <span class="text-[9px] px-1.5 py-0.5 bg-emerald-100 text-emerald-800 rounded font-bold">💎 Valuable (100%)</span>
                                                 </template>
                                                 <template x-if="!isValuableItem(item)">
-                                                    <span class="text-[9px] px-1.5 py-0.2 bg-slate-100 text-slate-700 rounded font-bold">⚔️ Gear (50%)</span>
+                                                    <span class="text-[9px] px-1.5 py-0.5 bg-slate-100 text-slate-700 rounded font-bold">⚔️ Gear (50%)</span>
                                                 </template>
                                                 <template x-if="parseFloat(item.unit_price || item.BaseValue || item.value || 0) > partyLocationGpLimitSp && !isNoShopLocation">
-                                                    <span class="text-[9px] px-1.5 py-0.2 bg-amber-100 text-amber-800 rounded font-bold">⚠️ Exceeds Town Limit</span>
+                                                    <span class="text-[9px] px-1.5 py-0.5 bg-amber-100 text-amber-800 rounded font-bold">⚠️ Exceeds Town Limit</span>
                                                 </template>
                                             </div>
                                             <div class="text-[10px] text-slate-500 font-mono">
@@ -703,7 +703,7 @@
 
                         <div class="space-y-2 max-h-72 overflow-y-auto pr-1" x-show="cartItems.length > 0">
                             <template x-for="(cIt, cIdx) in cartItems" :key="cIdx">
-                                <div class="bg-white border border-slate-200 p-2.5 rounded-lg flex items-center justify-between gap-2 shadow-2xs">
+                                <div class="bg-white border border-slate-200 p-2.5 rounded-lg flex items-center justify-between gap-2 shadow-sm">
                                     <div class="min-w-0 flex-1">
                                         <div class="font-bold text-slate-800 truncate" x-text="cIt.name"></div>
                                         <div class="text-[10px] text-slate-500 font-mono">

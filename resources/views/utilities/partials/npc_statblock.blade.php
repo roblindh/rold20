@@ -9,20 +9,20 @@
         :showConfig="true"
     />
 @else
-    <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden space-y-4">
+    <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden space-y-4" x-data="{ copiedSb: false, copiedCfg: false, copiedMd: false }">
         <!-- Statblock Header & Action Bar -->
         <div class="bg-slate-900 border-b border-amber-500/40 text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-2.5">
                 <span class="text-xl">📜</span>
                 <span class="font-bold text-sm sm:text-base text-amber-300 font-serif">Generated Stat Block</span>
             </div>
-            <div class="flex items-center gap-2" x-data="{ copiedSb: false, copiedCfg: false, copiedMd: false }">
+            <div class="flex items-center gap-2">
                 <button type="button" 
                         @click="
                             if ($refs.statblockContent) {
                                 const rawText = $refs.statblockContent.innerText || $refs.statblockContent.textContent || '';
                                 const md = `### Stat Block\n\`\`\`text\n${rawText.trim()}\n\`\`\`\n**Configuration:**\n\`${$refs.configStringText ? $refs.configStringText.value : ''}\``;
-                                navigator.clipboard.writeText(md);
+                                window.rolCopyText(md);
                                 copiedMd = true;
                                 setTimeout(() => copiedMd = false, 2000);
                             }
@@ -37,7 +37,7 @@
                             if ($refs.statblockContent) {
                                 const tmp = document.createElement('div');
                                 tmp.innerHTML = $refs.statblockContent.innerHTML;
-                                navigator.clipboard.writeText(tmp.textContent || tmp.innerText || '');
+                                window.rolCopyText(tmp.textContent || tmp.innerText || '');
                                 copiedSb = true;
                                 setTimeout(() => copiedSb = false, 2000);
                             }
@@ -51,7 +51,7 @@
                     <button type="button" 
                             @click="
                                 if ($refs.configStringText) {
-                                    navigator.clipboard.writeText($refs.configStringText.value || '');
+                                    window.rolCopyText($refs.configStringText.value || '');
                                     copiedCfg = true;
                                     setTimeout(() => copiedCfg = false, 2000);
                                 }
@@ -67,7 +67,7 @@
 
         <!-- Stat Block Render Body (D&D Parchment Style Card) -->
         <div class="p-5 space-y-4">
-            <div class="p-4 bg-amber-50/70 border border-amber-300 rounded-xl shadow-2xs font-mono text-xs sm:text-sm text-slate-900 leading-relaxed space-y-2 select-text" x-ref="statblockContent">
+            <div class="p-4 bg-amber-50/70 border border-amber-300 rounded-xl shadow-sm font-mono text-xs sm:text-sm text-slate-900 leading-relaxed space-y-2 select-text" x-ref="statblockContent">
                 {!! $statblockHtml !!}
             </div>
 

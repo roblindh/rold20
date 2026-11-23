@@ -3,12 +3,12 @@
 @section('content')
 <div class="space-y-6">
     <!-- Back to Search / List Header -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-3">
-        <a href="{{ route('reference.other') }}" class="text-xs sm:text-sm text-indigo-600 hover:text-indigo-800 font-semibold flex items-center gap-1 shrink-0 self-start sm:self-auto">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-amber-900/20 pb-3">
+        <a href="{{ route('reference.other', [], false) }}" class="btn-rol-secondary text-xs py-1.5 px-3 shrink-0 self-start sm:self-auto">
             <span>&larr; Back to Other Lists Search</span>
         </a>
         <div class="flex items-center gap-2">
-            <a href="{{ route('reference.other.list') }}" class="btn-rol-secondary text-xs py-1 px-2.5">
+            <a href="{{ route('reference.other.list', [], false) }}" class="btn-rol-secondary text-xs py-1.5 px-3">
                 <span>📋 Complete List</span>
             </a>
         </div>
@@ -16,7 +16,7 @@
 
     @if(isset($condition))
         <!-- Condition Stat Card -->
-        <div class="bg-white rounded-xl shadow-md border border-slate-200 overflow-hidden">
+        <div class="parchment-card rounded-xl shadow-md overflow-hidden">
             <!-- Header Banner -->
             <div class="bg-slate-900 text-white p-5 sm:p-6 border-b border-amber-600/30 flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
@@ -100,9 +100,9 @@
                         @for($i = 1; $i <= 6; $i++)
                             @php $stageField = "Stage{$i}"; @endphp
                             @if(!empty($condition->$stageField))
-                                <div class="flex flex-col sm:flex-row sm:items-start gap-3 p-3.5 bg-slate-50 border border-slate-200 rounded-lg shadow-2xs">
+                                <div class="flex flex-col sm:flex-row sm:items-start gap-3 p-3.5 bg-slate-50 border border-slate-200 rounded-lg shadow-sm">
                                     <div class="shrink-0">
-                                        <span class="inline-flex items-center justify-center w-20 px-2 py-1 rounded bg-slate-900 text-amber-300 font-mono text-xs font-bold shadow-2xs">
+                                        <span class="inline-flex items-center justify-center w-20 px-2 py-1 rounded bg-slate-900 text-amber-300 font-mono text-xs font-bold shadow-sm">
                                             Stage {{ $i }}
                                         </span>
                                     </div>
@@ -129,7 +129,7 @@
         </div>
     @elseif(isset($organization))
         <!-- Organization Stat Card -->
-        <div class="bg-white rounded-xl shadow-md border border-slate-200 overflow-hidden">
+        <div class="parchment-card rounded-xl shadow-md overflow-hidden">
             <!-- Header Banner -->
             <div class="bg-slate-900 text-white p-5 sm:p-6 border-b border-amber-600/30 flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>

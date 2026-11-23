@@ -693,19 +693,20 @@ class CombatSimulatorService
     {
         $routineAP = max(1, (int)($routine['ap'] ?? 6));
         $maxExecutions = max(1, (int)floor($totalAP / $routineAP));
-        $numStrikes = count($routine['strikes'] ?? [1]);
+        $strikes = $routine['strikes'] ?? [];
+        $numStrikes = max(1, count($strikes));
 
         $bestExecutions = 1;
         $bestApBonus = 0;
         $bestExpectedDpr = -1.0;
 
         for ($i = 1; $i <= $maxExecutions; $i++) {
-            $leftoverAP = $totalAP - ($i * $routineAP);
+            $leftoverAP = max(0, $totalAP - ($i * $routineAP));
             // RoL d20 formula: leftover AP split across total strikes, 2 AP = +1 bonus
             $apBonus = (int)floor($leftoverAP / (2 * ($i * $numStrikes)));
 
             $roundDpr = 0.0;
-            foreach ($routine['strikes'] as $strike) {
+            foreach ($strikes as $strike) {
                 $att = (float)($strike['attack_bonus'] ?? 0) + $apBonus;
                 $avgDmg = (float)($strike['avg_damage'] ?? 4.0) + $apBonus;
                 $critRange = (float)max(0, 20 - (int)($strike['crit_range'] ?? 20));
@@ -741,22 +742,43 @@ class CombatSimulatorService
     public static function rollDamageDice(string $formula, int $extraBonus = 0): int
     {
         $formula = trim($formula);
-        $clean = preg_replace('/[a-zA-Z\/]+$/', '', $formula);
-        $clean = trim($clean);
-
-        if (preg_match('/^(\d+)d(\d+)(?:([+-])(\d+))?$/i', $clean, $m)) {
-            $count = (int)$m[1];
-            $sides = (int)$m[2];
-            $mod = isset($m[3]) ? ((int)$m[4] * ($m[3] === '-' ? -1 : 1)) : 0;
-            $total = 0;
-            for ($i = 0; $i < $count; $i++) {
-                $total += mt_rand(1, $sides);
-            }
-            return max(1, $total + $mod + $extraBonus);
+        if ($formula === '') {
+            return max(1, mt_rand(1, 6) + $extraBonus);
         }
 
-        if (is_numeric($clean)) {
-            return max(1, (int)$clean + $extraBonus);
+        // Parse all dice terms like "1d10+5 S", "1d8+3 P HP", "d6+2 B", "1d8+4 + 1d6 fire"
+        $total = 0;
+        $matchedAny = false;
+
+        // Strip trailing damage type labels like "S", "P", "B", "HP", "SP", "fire", "cold", etc.
+        $expr = preg_replace('/\b(?:HP|SP|PP|S\/P|B\/P|S\/B|S|P|B|fire|cold|acid|elec|sonic|force|neg|pos|magic|nonlethal)\b/i', '', $formula);
+        $expr = trim((string)$expr);
+
+        // Extract and sum all dice terms (e.g. 2d6, d8, -1d4)
+        $remainder = preg_replace_callback('/([+-]?)\s*(\d*)d(\d+)/i', function ($m) use (&$total, &$matchedAny) {
+            $sign = ($m[1] === '-') ? -1 : 1;
+            $count = ($m[2] !== '') ? max(1, min(100, (int)$m[2])) : 1;
+            $sides = max(1, (int)$m[3]);
+            $sub = 0;
+            for ($i = 0; $i < $count; $i++) {
+                $sub += mt_rand(1, $sides);
+            }
+            $total += $sign * $sub;
+            $matchedAny = true;
+            return ' ';
+        }, $expr);
+
+        // Sum any remaining flat signed modifiers (e.g. +5, -2, or standalone integer "15")
+        if (preg_match_all('/([+-]?)\s*(\d+)/', (string)$remainder, $flatMatches, PREG_SET_ORDER)) {
+            foreach ($flatMatches as $fm) {
+                $sign = ($fm[1] === '-') ? -1 : 1;
+                $total += $sign * (int)$fm[2];
+                $matchedAny = true;
+            }
+        }
+
+        if ($matchedAny) {
+            return max(1, $total + $extraBonus);
         }
 
         return max(1, mt_rand(1, 6) + $extraBonus);
@@ -797,7 +819,11 @@ class CombatSimulatorService
         $initTotA = $initRollA + (int)$combatantA['init_mod'];
         $initTotB = $initRollB + (int)$combatantB['init_mod'];
 
-        if ($initTotA > $initTotB || ($initTotA === $initTotB && (int)$combatantA['init_mod'] >= (int)$combatantB['init_mod'])) {
+        if (
+            $initTotA > $initTotB ||
+            ($initTotA === $initTotB && (int)$combatantA['init_mod'] > (int)$combatantB['init_mod']) ||
+            ($initTotA === $initTotB && (int)$combatantA['init_mod'] === (int)$combatantB['init_mod'] && mt_rand(0, 1) === 0)
+        ) {
             $first = 'A';
             $second = 'B';
         } else {
@@ -912,9 +938,15 @@ class CombatSimulatorService
         }
 
         for ($e = 1; $e <= $executions; $e++) {
-            // Deduct PP cost for spell routines if any
+            // Check and deduct PP cost for spell routines if any
             if ($ppCost > 0) {
-                $attPp = max(0, $attPp - $ppCost);
+                if ($attPp < $ppCost) {
+                    if ($logDetails) {
+                        $log[] = "  ⚡ Insufficient PP ({$attPp}/{$ppCost}) to cast **{$routine['name']}**.";
+                    }
+                    break;
+                }
+                $attPp -= $ppCost;
             }
 
             foreach ($routine['strikes'] as $sIdx => $strike) {

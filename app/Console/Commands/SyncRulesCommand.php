@@ -77,46 +77,66 @@ class SyncRulesCommand extends Command
                 $sample = $records[0];
                 $hasId = isset($sample['ID']);
 
-                // If the table does not have a single 'ID' primary key (e.g. ref_skillaccess), truncate and bulk insert
-                if (!$hasId) {
-                    DB::table($refTable)->truncate();
-                    $chunks = array_chunk($records, 250);
-                    foreach ($chunks as $chunk) {
-                        $cleanChunk = array_map(function ($row) {
-                            foreach ($row as $k => $v) {
-                                if (is_bool($v)) {
-                                    $row[$k] = $v ? 1 : 0;
-                                }
-                            }
-                            return $row;
-                        }, $chunk);
-                        DB::table($refTable)->insert($cleanChunk);
+                $normalizeRow = function (array $row): array {
+                    foreach ($row as $k => $v) {
+                        if (is_bool($v)) {
+                            $row[$k] = $v ? 1 : 0;
+                        }
                     }
+                    return $row;
+                };
+
+                // If the table does not have a single 'ID' primary key (e.g. ref_skillaccess), replace inside a transaction
+                if (!$hasId) {
+                    DB::transaction(function () use ($refTable, $records, $normalizeRow) {
+                        DB::table($refTable)->delete();
+                        foreach (array_chunk($records, 250) as $chunk) {
+                            DB::table($refTable)->insert(array_map($normalizeRow, $chunk));
+                        }
+                    });
                 } else {
                     $pk = 'ID';
-                    $columns = array_keys($sample);
+                    // Collect union of all column keys across records so optional columns absent from row 0 aren't dropped
+                    $allCols = [];
+                    foreach ($records as $r) {
+                        foreach (array_keys($r) as $colName) {
+                            $allCols[$colName] = true;
+                        }
+                    }
+                    $columns = array_keys($allCols);
                     $updateColumns = array_values(array_diff($columns, [$pk]));
 
-                    $chunks = array_chunk($records, 100);
-                    foreach ($chunks as $chunk) {
-                        $cleanChunk = array_map(function ($row) {
-                            foreach ($row as $k => $v) {
-                                if (is_bool($v)) {
-                                    $row[$k] = $v ? 1 : 0;
-                                }
-                            }
-                            return $row;
-                        }, $chunk);
+                    $cleanRecords = array_map(function ($row) use ($columns, $normalizeRow) {
+                        $row = $normalizeRow($row);
+                        $padded = [];
+                        foreach ($columns as $col) {
+                            $padded[$col] = $row[$col] ?? null;
+                        }
+                        return $padded;
+                    }, $records);
 
-                        try {
-                            DB::table($refTable)->upsert($cleanChunk, [$pk], $updateColumns);
-                        } catch (\Exception $e) {
-                            try {
-                                DB::table($refTable)->truncate();
-                                DB::table($refTable)->insert($cleanChunk);
-                            } catch (\Exception $e2) {
-                                $this->error("  Error syncing $refTable: " . $e2->getMessage());
+                    $upsertFailed = false;
+                    try {
+                        DB::transaction(function () use ($refTable, $cleanRecords, $pk, $updateColumns) {
+                            foreach (array_chunk($cleanRecords, 100) as $chunk) {
+                                DB::table($refTable)->upsert($chunk, [$pk], $updateColumns);
                             }
+                        });
+                    } catch (\Exception $e) {
+                        $upsertFailed = true;
+                    }
+
+                    // Only fall back to full-table replace OUTSIDE the chunk loop so partial chunks never wipe prior chunks
+                    if ($upsertFailed) {
+                        try {
+                            DB::transaction(function () use ($refTable, $cleanRecords) {
+                                DB::table($refTable)->delete();
+                                foreach (array_chunk($cleanRecords, 100) as $chunk) {
+                                    DB::table($refTable)->insert($chunk);
+                                }
+                            });
+                        } catch (\Exception $e2) {
+                            $this->error("  Error syncing $refTable: " . $e2->getMessage());
                         }
                     }
                 }

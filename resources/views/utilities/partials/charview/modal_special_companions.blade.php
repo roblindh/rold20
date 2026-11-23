@@ -1,5 +1,5 @@
 <!-- Special Companions & Bonded Servants Modal -->
-<div x-show="showCompanionsModal" style="display: none; z-index: 9999;" class="fixed inset-0 z-[9999] overflow-y-auto bg-slate-900/80 backdrop-blur-sm min-h-full flex items-start sm:items-center justify-center p-2 sm:p-4 pt-4 sm:pt-8" @keydown.escape.window="showCompanionsModal = false">
+<div x-show="showCompanionsModal" role="dialog" aria-modal="true" aria-label="Special Companions" style="display: none; z-index: 9999;" class="fixed inset-0 z-[9999] overflow-y-auto bg-slate-900/80 backdrop-blur-sm min-h-full flex items-start sm:items-center justify-center p-2 sm:p-4 pt-4 sm:pt-8" @keydown.escape.window="showCompanionsModal = false">
     <div class="bg-white rounded-2xl shadow-2xl max-w-4xl w-full border border-amber-900/30 overflow-hidden relative z-[10000] max-h-[94vh] flex flex-col my-auto"
          @click.outside="if (!isCallingCompanion && !isDismissingCompanion) showCompanionsModal = false">
         
@@ -44,7 +44,7 @@
                                 : 'modal-tab-inactive'">
                         <span x-text="meta.icon"></span>
                         <span x-text="meta.name"></span>
-                        <span class="ml-1 px-1.5 py-0.2 rounded-full text-[10px] font-mono font-bold"
+                        <span class="ml-1 px-1.5 py-0.5 rounded-full text-[10px] font-mono font-bold"
                               :class="meta.enabled ? (selectedCompanionTab === typeKey ? 'bg-slate-700 text-amber-200' : 'bg-slate-200 text-slate-800') : 'bg-stone-200 text-stone-500'">
                             <span x-text="'Rank ' + meta.skill_level"></span>
                         </span>
@@ -55,7 +55,7 @@
             <!-- Active Tab Content -->
             <div class="space-y-5">
                 <!-- Skill Overview & Rules Plaque -->
-                <div class="bg-amber-50/70 border border-amber-800/20 rounded-xl p-4 text-xs text-stone-800 space-y-2.5 shadow-2xs">
+                <div class="bg-amber-50/70 border border-amber-800/20 rounded-xl p-4 text-xs text-stone-800 space-y-2.5 shadow-sm">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div class="font-bold text-sm text-amber-950 flex items-center gap-1.5">
                             <span x-text="activeTabMeta.icon"></span>
@@ -127,7 +127,7 @@
                         <!-- Active Companion Cards -->
                         <div class="grid grid-cols-1 gap-3">
                             <template x-for="comp in activeTabMeta.active_companions" :key="comp.id">
-                                <div class="bg-white border border-amber-900/30 rounded-xl p-4 space-y-3 shadow-xs">
+                                <div class="bg-white border border-amber-900/30 rounded-xl p-4 space-y-3 shadow-sm">
                                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-stone-200 pb-2.5">
                                         <div>
                                             <div class="font-bold text-stone-950 text-sm flex items-center gap-2">
@@ -197,7 +197,7 @@
                     </div>
 
                     <!-- Calling / Summoning Assistant -->
-                    <div class="bg-white border border-amber-900/20 rounded-xl p-5 space-y-4 shadow-xs">
+                    <div class="bg-white border border-amber-900/20 rounded-xl p-5 space-y-4 shadow-sm">
                         <div class="flex items-center justify-between border-b border-amber-900/10 pb-2">
                             <h4 class="font-bold text-sm text-stone-900 flex items-center gap-2">
                                 <span>✨</span>
@@ -226,7 +226,7 @@
                                     </label>
                                     <select x-model="callingForm.base_creature_id" 
                                             @change="updateCompanionPreview()"
-                                            class="w-full bg-white border border-amber-900/30 rounded-lg px-3 py-2 text-xs font-medium text-stone-900 focus:outline-none focus:border-amber-600 shadow-2xs">
+                                            class="w-full bg-white border border-amber-900/30 rounded-lg px-3 py-2 text-xs font-medium text-stone-900 focus:outline-none focus:border-amber-600 shadow-sm">
                                         <option value="">-- Choose Base Creature --</option>
                                         <template x-for="cr in eligibleCreaturesForCurrentTab" :key="cr.ID">
                                             <option :value="cr.ID" x-text="cr.Name + ' (Base CL ' + cr.BaseRL + (cr.SubtypeName ? ', ' + cr.SubtypeName : '') + ')'"></option>
@@ -242,7 +242,7 @@
                                            x-model="callingForm.name" 
                                            @input="updateCompanionPreview()"
                                            placeholder="e.g. Shadow, Pip, Thunderhoof..." 
-                                           class="w-full bg-white border border-amber-900/30 rounded-lg px-3 py-2 text-xs text-stone-900 focus:outline-none focus:border-amber-600 shadow-2xs" />
+                                           class="w-full bg-white border border-amber-900/30 rounded-lg px-3 py-2 text-xs text-stone-900 focus:outline-none focus:border-amber-600 shadow-sm" />
                                     <p class="text-[11px] text-stone-500">Leave blank to use base creature species name.</p>
                                 </div>
                             </div>
@@ -255,7 +255,7 @@
                                 </label>
                                 <select x-model="callingForm.personality_fragment" 
                                         @change="updateCompanionPreview()"
-                                        class="w-full bg-white border border-purple-400 rounded-lg px-3 py-2 text-xs font-medium text-stone-900 focus:outline-none focus:border-purple-600 shadow-2xs">
+                                        class="w-full bg-white border border-purple-400 rounded-lg px-3 py-2 text-xs font-medium text-stone-900 focus:outline-none focus:border-purple-600 shadow-sm">
                                     <option value="Observant">Observant (+2 skill bonus to Perception)</option>
                                     <option value="Resolved">Resolved (+2 bonus on Will defense saves)</option>
                                     <option value="Nimble">Nimble (+2 bonus on Initiative checks)</option>
@@ -319,7 +319,7 @@
                                         :disabled="isCallingCompanion || !callingForm.base_creature_id"
                                         class="btn-rol-success flex items-center gap-2 px-5 py-2.5 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed text-xs">
                                     <span x-show="!isCallingCompanion">✨ Call &amp; Bond Companion</span>
-                                    <span x-show="isCallingCompanion" class="animate-spin">⏳</span>
+                                    <span x-show="isCallingCompanion" class="animate-pulse">⏳</span>
                                     <span x-show="isCallingCompanion">Performing Ritual...</span>
                                 </button>
                             </div>

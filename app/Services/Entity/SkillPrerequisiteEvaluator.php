@@ -220,18 +220,11 @@ class SkillPrerequisiteEvaluator
             return $passed ? 'true' : 'false';
         }, $evaluatedExpr);
 
-        // 5. Evaluate boolean structure
+        // 5. Evaluate boolean structure safely without eval()
         $boolExpr = preg_replace('/\bAND\b/i', '&&', $evaluatedExpr);
         $boolExpr = preg_replace('/\bOR\b/i', '||', $boolExpr);
 
-        $overallPassed = false;
-        if (preg_match('/^[01truefalse\s\(\)&\|!]+$/i', $boolExpr)) {
-            try {
-                $overallPassed = (bool)eval('return (bool)(' . $boolExpr . ');');
-            } catch (\Throwable $e) {
-                $overallPassed = false;
-            }
-        }
+        $overallPassed = self::evaluateBooleanExpression($boolExpr);
 
         return [
             'passed' => $overallPassed,
@@ -239,6 +232,106 @@ class SkillPrerequisiteEvaluator
             'formatted' => self::formatPrereq($prereqStr),
             'raw' => $prereqStr,
         ];
+    }
+
+    /**
+     * Safe recursive-descent boolean expression evaluator (supports true, false, 1, 0, !, &&, ||, parentheses).
+     */
+    protected static function evaluateBooleanExpression(string $expr): bool
+    {
+        if (!preg_match_all('/\s*(true|false|1|0|&&|\|\||!|\(|\)|\S)/i', $expr, $matches)) {
+            return false;
+        }
+
+        $tokens = [];
+        foreach ($matches[1] as $tok) {
+            $lower = strtolower($tok);
+            if (!in_array($lower, ['true', 'false', '1', '0', '&&', '||', '!', '(', ')'], true)) {
+                return false;
+            }
+            $tokens[] = $lower;
+        }
+
+        if (empty($tokens)) {
+            return false;
+        }
+
+        $pos = 0;
+        $count = count($tokens);
+
+        $parseOr = null;
+        $parseAnd = null;
+        $parseNot = null;
+        $parsePrimary = null;
+
+        $parsePrimary = function () use (&$tokens, &$pos, $count, &$parseOr): ?bool {
+            if ($pos >= $count) {
+                return null;
+            }
+            $tok = $tokens[$pos];
+            if ($tok === '(') {
+                $pos++;
+                $val = $parseOr();
+                if ($val === null || $pos >= $count || $tokens[$pos] !== ')') {
+                    return null;
+                }
+                $pos++;
+                return $val;
+            }
+            if ($tok === 'true' || $tok === '1') {
+                $pos++;
+                return true;
+            }
+            if ($tok === 'false' || $tok === '0') {
+                $pos++;
+                return false;
+            }
+            return null;
+        };
+
+        $parseNot = function () use (&$tokens, &$pos, $count, &$parseNot, &$parsePrimary): ?bool {
+            if ($pos < $count && $tokens[$pos] === '!') {
+                $pos++;
+                $val = $parseNot();
+                return $val === null ? null : !$val;
+            }
+            return $parsePrimary();
+        };
+
+        $parseAnd = function () use (&$tokens, &$pos, $count, &$parseNot): ?bool {
+            $left = $parseNot();
+            if ($left === null) {
+                return null;
+            }
+            while ($pos < $count && $tokens[$pos] === '&&') {
+                $pos++;
+                $right = $parseNot();
+                if ($right === null) {
+                    return null;
+                }
+                $left = $left && $right;
+            }
+            return $left;
+        };
+
+        $parseOr = function () use (&$tokens, &$pos, $count, &$parseAnd): ?bool {
+            $left = $parseAnd();
+            if ($left === null) {
+                return null;
+            }
+            while ($pos < $count && $tokens[$pos] === '||') {
+                $pos++;
+                $right = $parseAnd();
+                if ($right === null) {
+                    return null;
+                }
+                $left = $left || $right;
+            }
+            return $left;
+        };
+
+        $result = $parseOr();
+        return ($result !== null && $pos === $count) ? $result : false;
     }
 
     /**

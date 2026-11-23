@@ -224,7 +224,7 @@
                 <li class="list-none p-0 m-0">
                     <a href="{{ route('reference.skills', [], false) }}" class="sidebar-nav-item {{ $isSkills ? 'active' : '' }}">
                         <span>⚔️ Skills</span>
-                        <span class="text-[11px] bg-slate-800 px-1.5 py-0.2 rounded text-amber-300 border border-slate-700 font-mono">216</span>
+                        <span class="text-[11px] bg-slate-800 px-1.5 py-0.5 rounded text-amber-300 border border-slate-700 font-mono">{{ $sidebarRefCounts['skills'] ?? '—' }}</span>
                     </a>
                     @if($isSkills)
                         <ul class="border-l-2 border-amber-600/40 ml-3.5 pl-2.5 my-1.5 space-y-0.5 text-xs list-none">
@@ -239,7 +239,7 @@
                 <li class="list-none p-0 m-0">
                     <a href="{{ route('reference.actions', [], false) }}" class="sidebar-nav-item {{ $isActions ? 'active' : '' }}">
                         <span>⚡ Actions</span>
-                        <span class="text-[11px] bg-slate-800 px-1.5 py-0.2 rounded text-amber-300 border border-slate-700 font-mono">304</span>
+                        <span class="text-[11px] bg-slate-800 px-1.5 py-0.5 rounded text-amber-300 border border-slate-700 font-mono">{{ $sidebarRefCounts['actions'] ?? '—' }}</span>
                     </a>
                     @if($isActions)
                         <ul class="border-l-2 border-amber-600/40 ml-3.5 pl-2.5 my-1.5 space-y-0.5 text-xs list-none">
@@ -254,7 +254,7 @@
                 <li class="list-none p-0 m-0">
                     <a href="{{ route('reference.spells', [], false) }}" class="sidebar-nav-item {{ $isSpells ? 'active' : '' }}">
                         <span>✨ Spells & Powers</span>
-                        <span class="text-[11px] bg-slate-800 px-1.5 py-0.2 rounded text-amber-300 border border-slate-700 font-mono">206</span>
+                        <span class="text-[11px] bg-slate-800 px-1.5 py-0.5 rounded text-amber-300 border border-slate-700 font-mono">{{ $sidebarRefCounts['spells'] ?? '—' }}</span>
                     </a>
                     @if($isSpells)
                         <ul class="border-l-2 border-amber-600/40 ml-3.5 pl-2.5 my-1.5 space-y-0.5 text-xs list-none">
@@ -270,7 +270,7 @@
                 <li class="list-none p-0 m-0">
                     <a href="{{ route('reference.equipment', [], false) }}" class="sidebar-nav-item {{ $isEquipment ? 'active' : '' }}">
                         <span>🛡️ Equipment</span>
-                        <span class="text-[11px] bg-slate-800 px-1.5 py-0.2 rounded text-amber-300 border border-slate-700 font-mono">625</span>
+                        <span class="text-[11px] bg-slate-800 px-1.5 py-0.5 rounded text-amber-300 border border-slate-700 font-mono">{{ $sidebarRefCounts['equipment'] ?? '—' }}</span>
                     </a>
                     @if($isEquipment)
                         <ul class="border-l-2 border-amber-600/40 ml-3.5 pl-2.5 my-1.5 space-y-0.5 text-xs list-none">
@@ -285,7 +285,7 @@
                 <li class="list-none p-0 m-0">
                     <a href="{{ route('reference.creatures', [], false) }}" class="sidebar-nav-item {{ $isCreatures ? 'active' : '' }}">
                         <span>🐲 Bestiary & Races</span>
-                        <span class="text-[11px] bg-slate-800 px-1.5 py-0.2 rounded text-amber-300 border border-slate-700 font-mono">449</span>
+                        <span class="text-[11px] bg-slate-800 px-1.5 py-0.5 rounded text-amber-300 border border-slate-700 font-mono">{{ $sidebarRefCounts['creatures'] ?? '—' }}</span>
                     </a>
                     @if($isCreatures)
                         <ul class="border-l-2 border-amber-600/40 ml-3.5 pl-2.5 my-1.5 space-y-0.5 text-xs list-none">
@@ -300,7 +300,7 @@
                 <li class="list-none p-0 m-0">
                     <a href="{{ route('reference.cultures', [], false) }}" class="sidebar-nav-item {{ $isCultures ? 'active' : '' }}">
                         <span>🏛️ Cultures</span>
-                        <span class="text-[11px] bg-slate-800 px-1.5 py-0.2 rounded text-amber-300 border border-slate-700 font-mono">57</span>
+                        <span class="text-[11px] bg-slate-800 px-1.5 py-0.5 rounded text-amber-300 border border-slate-700 font-mono">{{ $sidebarRefCounts['cultures'] ?? '—' }}</span>
                     </a>
                     @if($isCultures)
                         <ul class="border-l-2 border-amber-600/40 ml-3.5 pl-2.5 my-1.5 space-y-0.5 text-xs list-none">
@@ -315,7 +315,7 @@
                 <li class="list-none p-0 m-0">
                     <a href="{{ route('reference.other', [], false) }}" class="sidebar-nav-item {{ $isOther ? 'active' : '' }}">
                         <span>📜 Other Lists</span>
-                        <span class="text-[11px] bg-slate-800 px-1.5 py-0.2 rounded text-amber-300 border border-slate-700 font-mono">65</span>
+                        <span class="text-[11px] bg-slate-800 px-1.5 py-0.5 rounded text-amber-300 border border-slate-700 font-mono">{{ $sidebarRefCounts['other'] ?? '—' }}</span>
                     </a>
                     @if($isOther)
                         <ul class="border-l-2 border-amber-600/40 ml-3.5 pl-2.5 my-1.5 space-y-0.5 text-xs list-none">
@@ -342,7 +342,7 @@
                     </a>
                 </li>
                 <li class="list-none p-0 m-0">
-                    <a href="{{ route('utilities.combattracker', [], false) }}" class="sidebar-nav-item {{ request()->routeIs('*combattracker*') || request()->routeIs('*encountertracker*') || request()->is('utilities/combat*') || request()->is('utilities/encounter*') ? 'active' : '' }}">
+                    <a href="{{ route('utilities.combattracker', [], false) }}" class="sidebar-nav-item {{ request()->routeIs('*combattracker*') || request()->routeIs('*encountertracker*') || request()->is('utilities/combat-tracker*') || request()->is('utilities/combattracker*') || request()->is('utilities/encounter*') ? 'active' : '' }}">
                         <span>⚔️ Encounter Tracker</span>
                     </a>
                 </li>

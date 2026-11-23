@@ -37,15 +37,19 @@ class AuthController extends Controller
 
         if (!$player) {
             return back()->withErrors([
-                'Name' => 'No account found with this username.',
+                'Name' => 'Invalid username or password.',
             ])->onlyInput('Name');
         }
 
         // Verify password (supports modern bcrypt and legacy fallback)
         $passwordMatches = false;
-        if (Hash::check($credentials['Password'], (string)$player->Password)) {
+        $storedPassword = (string)$player->Password;
+        if (Hash::check($credentials['Password'], $storedPassword)) {
             $passwordMatches = true;
-        } elseif ($player->Password === md5($credentials['Password']) || $player->Password === $credentials['Password']) {
+        } elseif (
+            hash_equals($storedPassword, md5($credentials['Password'])) ||
+            hash_equals($storedPassword, $credentials['Password'])
+        ) {
             $passwordMatches = true;
             // Upgrade legacy password hash to modern bcrypt
             $player->Password = Hash::make($credentials['Password']);
@@ -54,7 +58,7 @@ class AuthController extends Controller
 
         if (!$passwordMatches) {
             return back()->withErrors([
-                'Password' => 'The provided password does not match our records.',
+                'Name' => 'Invalid username or password.',
             ])->onlyInput('Name');
         }
 

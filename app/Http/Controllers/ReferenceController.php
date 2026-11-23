@@ -151,53 +151,57 @@ class ReferenceController extends Controller
      */
     public function spellsBySkill(Request $request): View
     {
-        $allSpells = DB::table('ref_spells')->orderBy('Name')->get();
-        $allOptions = DB::table('ref_spelloptions')->get()->groupBy('SpellID');
+        $skillsData = \Illuminate\Support\Facades\Cache::remember('ref_spells_by_skill', 3600, function () {
+            $allSpells = DB::table('ref_spells')->orderBy('Name')->get();
+            $allOptions = DB::table('ref_spelloptions')->get()->groupBy('SpellID');
 
-        $categories = [
-            'Arcane Spell Skills' => DB::table('ref_skills')->where('Type', 4)->orderBy('Name')->get(),
-            'Divine Spell Skills' => DB::table('ref_skills')->where('Type', 5)->orderBy('Name')->get(),
-            'Psionic Power Skills' => DB::table('ref_skills')->where('Type', 6)->orderBy('Name')->get(),
-        ];
+            $categories = [
+                'Arcane Spell Skills' => DB::table('ref_skills')->where('Type', 4)->orderBy('Name')->get(),
+                'Divine Spell Skills' => DB::table('ref_skills')->where('Type', 5)->orderBy('Name')->get(),
+                'Psionic Power Skills' => DB::table('ref_skills')->where('Type', 6)->orderBy('Name')->get(),
+            ];
 
-        $skillsData = [];
-        foreach ($categories as $catTitle => $skills) {
-            $skillsData[$catTitle] = [];
-            foreach ($skills as $skill) {
-                $shortName = trim(substr($skill->Name, strrpos($skill->Name, ' ') ?: 0));
-                $matchedSpells = [];
+            $data = [];
+            foreach ($categories as $catTitle => $skills) {
+                $data[$catTitle] = [];
+                foreach ($skills as $skill) {
+                    $shortName = trim(substr($skill->Name, strrpos($skill->Name, ' ') ?: 0));
+                    $matchedSpells = [];
 
-                foreach ($allSpells as $spell) {
-                    $matched = false;
-                    if (str_contains($spell->Skills, $shortName) || str_contains($spell->Skills, $skill->Name)) {
-                        $matched = true;
-                    }
-                    
-                    $matchedOptions = [];
-                    if (isset($allOptions[$spell->ID])) {
-                        foreach ($allOptions[$spell->ID] as $opt) {
-                            if ($opt->Skills && (str_contains($opt->Skills, $shortName) || str_contains($opt->Skills, $skill->Name))) {
-                                $matchedOptions[] = $opt;
-                            } elseif ($matched) {
-                                $matchedOptions[] = $opt;
+                    foreach ($allSpells as $spell) {
+                        $matched = false;
+                        if (str_contains((string)$spell->Skills, $shortName) || str_contains((string)$spell->Skills, $skill->Name)) {
+                            $matched = true;
+                        }
+
+                        $matchedOptions = [];
+                        if (isset($allOptions[$spell->ID])) {
+                            foreach ($allOptions[$spell->ID] as $opt) {
+                                if ($opt->Skills && (str_contains((string)$opt->Skills, $shortName) || str_contains((string)$opt->Skills, $skill->Name))) {
+                                    $matchedOptions[] = $opt;
+                                } elseif ($matched) {
+                                    $matchedOptions[] = $opt;
+                                }
                             }
+                        }
+
+                        if ($matched || count($matchedOptions) > 0) {
+                            $matchedSpells[] = [
+                                'spell' => $spell,
+                                'options' => $matchedOptions
+                            ];
                         }
                     }
 
-                    if ($matched || count($matchedOptions) > 0) {
-                        $matchedSpells[] = [
-                            'spell' => $spell,
-                            'options' => $matchedOptions
-                        ];
-                    }
+                    $data[$catTitle][] = [
+                        'skill' => $skill,
+                        'spells' => $matchedSpells
+                    ];
                 }
-
-                $skillsData[$catTitle][] = [
-                    'skill' => $skill,
-                    'spells' => $matchedSpells
-                ];
             }
-        }
+
+            return $data;
+        });
 
         return view('reference.spells_by_skill', compact('skillsData'));
     }
@@ -678,9 +682,18 @@ class ReferenceController extends Controller
             });
         }
 
+        $sortMap = [
+            'Name' => 'ref_cultures.Name',
+            'Languages' => 'ref_cultures.Languages',
+            'Description' => 'ref_cultures.Description',
+            'ClassConfig' => 'ref_cultures.ClassConfig',
+        ];
         $sort = $request->input('sort', 'Name');
+        if (!isset($sortMap[$sort])) {
+            $sort = 'Name';
+        }
         $direction = $request->input('direction', 'asc') === 'desc' ? 'desc' : 'asc';
-        $query->orderBy("ref_cultures.{$sort}", $direction);
+        $query->orderBy($sortMap[$sort], $direction);
 
         $cultures = $query->paginate(10)->withQueryString();
 
@@ -828,23 +841,27 @@ class ReferenceController extends Controller
         $this->ensureRulesLoaded();
         $name = urldecode($name);
 
-        $condition = DB::table('ref_stagedconditions')
+        $conditionQuery = DB::table('ref_stagedconditions')
             ->leftJoin('ref_conditiontypes', 'ref_stagedconditions.Type', '=', 'ref_conditiontypes.ID')
             ->select('ref_stagedconditions.*', 'ref_conditiontypes.ConditionType as TypeName')
-            ->where('ref_stagedconditions.Name', $name)
-            ->orWhere('ref_stagedconditions.ID', $name)
-            ->first();
+            ->where('ref_stagedconditions.Name', $name);
+        if (ctype_digit($name)) {
+            $conditionQuery->orWhere('ref_stagedconditions.ID', (int)$name);
+        }
+        $condition = $conditionQuery->first();
 
         if ($condition) {
             return view('reference.other_show', compact('condition'));
         }
 
-        $organization = DB::table('ref_organizations')
+        $orgQuery = DB::table('ref_organizations')
             ->leftJoin('ref_organizationtypes', 'ref_organizations.Type', '=', 'ref_organizationtypes.ID')
             ->select('ref_organizations.*', 'ref_organizationtypes.Type as TypeName')
-            ->where('ref_organizations.Name', $name)
-            ->orWhere('ref_organizations.ID', $name)
-            ->first();
+            ->where('ref_organizations.Name', $name);
+        if (ctype_digit($name)) {
+            $orgQuery->orWhere('ref_organizations.ID', (int)$name);
+        }
+        $organization = $orgQuery->first();
 
         if ($organization) {
             return view('reference.other_show', compact('organization'));

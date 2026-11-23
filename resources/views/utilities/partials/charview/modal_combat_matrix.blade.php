@@ -1,5 +1,5 @@
 <!-- Combat Matrix & Attack Routine Configuration Modal -->
-<div x-show="showCombatMatrixModal" style="display: none; z-index: 9999;" class="fixed inset-0 z-[9999] overflow-y-auto bg-slate-900/80 backdrop-blur-sm min-h-full flex items-start sm:items-center justify-center p-2 sm:p-4 pt-4 sm:pt-8" @keydown.escape.window="showCombatMatrixModal = false">
+<div x-show="showCombatMatrixModal" role="dialog" aria-modal="true" aria-label="Combat Matrix" style="display: none; z-index: 9999;" class="fixed inset-0 z-[9999] overflow-y-auto bg-slate-900/80 backdrop-blur-sm min-h-full flex items-start sm:items-center justify-center p-2 sm:p-4 pt-4 sm:pt-8" @keydown.escape.window="showCombatMatrixModal = false">
     <div class="bg-white rounded-xl shadow-2xl max-w-4xl w-full border border-slate-200 overflow-hidden relative z-[10000] my-auto flex flex-col max-h-[92vh] text-left" @click.outside="showCombatMatrixModal = false">
             
             <!-- Modal Header -->
@@ -169,7 +169,7 @@
                     <!-- Component Slots (Up to 5) -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
                         <template x-for="(comp, idx) in selectedComboComponents" :key="idx">
-                            <div class="p-2.5 bg-white border border-slate-200 rounded-lg shadow-2xs space-y-1 relative">
+                            <div class="p-2.5 bg-white border border-slate-200 rounded-lg shadow-sm space-y-1 relative">
                                 <div class="flex items-center justify-between text-[11px] font-bold text-slate-700">
                                     <span x-text="'Attack #' + (idx + 1) + (idx === 0 ? ' (Primary)' : ' (Secondary)')"></span>
                                     <button type="button" @click="removeComboComponent(idx)" class="text-red-500 hover:text-red-700 font-bold text-sm leading-none cursor-pointer" title="Clear or remove slot">&times;</button>
@@ -201,7 +201,7 @@
                                     <span class="px-2 py-0.5 rounded bg-amber-900 text-amber-100 font-mono font-bold text-xs" x-text="comboPreview.ap + ' AP'"></span>
                                     <span class="px-2 py-0.5 rounded bg-red-100 text-red-900 font-mono font-bold text-xs" x-text="comboPreview.penalty + ' Penalty'"></span>
                                 </div>
-                                <button type="button" @click="saveCustomCombo()" class="btn-rol-primary text-xs px-3 py-1 font-bold shadow-xs cursor-pointer">
+                                <button type="button" @click="saveCustomCombo()" class="btn-rol-primary text-xs px-3 py-1 font-bold shadow-sm cursor-pointer">
                                     💾 Save &amp; Add to Combat Matrix
                                 </button>
                             </div>
@@ -248,7 +248,7 @@
                     </h5>
 
                     <template x-for="combo in (combatMatrixState.customCombos || [])" :key="combo.id">
-                        <div class="p-2.5 bg-white border border-slate-200 rounded-lg flex items-center justify-between gap-3 shadow-2xs">
+                        <div class="p-2.5 bg-white border border-slate-200 rounded-lg flex items-center justify-between gap-3 shadow-sm">
                             <div class="space-y-0.5">
                                 <div class="flex items-center gap-2">
                                     <span class="font-bold text-slate-900 font-serif text-xs" x-text="'⚔️ ' + combo.name"></span>
@@ -273,7 +273,7 @@
         <!-- Modal Footer -->
         <div class="px-6 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between rounded-b-xl shrink-0">
             <span class="text-[11px] text-slate-500 font-serif">Configured routines appear in your sheet's Combat Matrix.</span>
-            <button type="button" @click="showCombatMatrixModal = false" class="btn-rol-primary text-xs px-4 py-1.5 font-bold shadow-xs cursor-pointer">
+            <button type="button" @click="showCombatMatrixModal = false" class="btn-rol-primary text-xs px-4 py-1.5 font-bold shadow-sm cursor-pointer">
                 ✓ Done
             </button>
         </div>

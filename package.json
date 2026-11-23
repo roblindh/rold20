@@ -1,0 +1,12 @@
+{
+  "name": "rold20",
+  "private": true,
+  "description": "RoL d20 Role-Playing System web application frontend build scripts",
+  "scripts": {
+    "build:css": "tailwindcss -i resources/css/app.css -o public/styles/tailwind.min.css --minify",
+    "watch:css": "tailwindcss -i resources/css/app.css -o public/styles/tailwind.min.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.19"
+  }
+}

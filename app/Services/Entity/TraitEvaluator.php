@@ -131,7 +131,7 @@ class TraitEvaluator
     /**
      * Simple safe arithmetic expression parser.
      */
-    protected static function calculateMath(string $math): float
+    public static function calculateMath(string $math): float
     {
         $math = trim($math);
         if ($math === '') {
@@ -153,16 +153,19 @@ class TraitEvaluator
             return 0.0;
         }
 
-        // Handle unary + and -
+        // Handle unary + and - directly on the immediately following operand (preserves precedence e.g. 6 / -2 = -3)
         $cleanTokens = [];
         $expectOperand = true;
+        $pendingSign = 1.0;
         foreach ($rawTokens as $t) {
             if ($expectOperand) {
-                if ($t === '+' || $t === '-') {
-                    $cleanTokens[] = ($t === '-') ? -1.0 : 1.0;
-                    $cleanTokens[] = '*';
+                if ($t === '+') {
+                    continue;
+                } elseif ($t === '-') {
+                    $pendingSign *= -1.0;
                 } else {
-                    $cleanTokens[] = (float)$t;
+                    $cleanTokens[] = $pendingSign * (float)$t;
+                    $pendingSign = 1.0;
                     $expectOperand = false;
                 }
             } else {
@@ -465,17 +468,21 @@ class TraitEvaluator
                 break;
 
             case 'Armor':
-                if (isset($params['DR']) && is_numeric($params['DR'])) {
-                    $engine->addModifier('DR', (float)$params['DR'], 'arm', $sourceName);
+                $armorType = $modType !== 'Nil' ? $modType : 'arm';
+                $drVal = $params['DR'] ?? $params['Dr'] ?? $params['dr'] ?? null;
+                $decVal = $params['DeC'] ?? $params['Dec'] ?? $params['dec'] ?? $params['DEC'] ?? null;
+                $ecVal = $params['EC'] ?? $params['Ec'] ?? $params['ec'] ?? null;
+                if ($drVal !== null && is_numeric($drVal)) {
+                    $engine->addModifier('DR', (float)$drVal, $armorType, $sourceName);
                 }
-                if (isset($params['DeC']) && is_numeric($params['DeC'])) {
-                    $engine->addModifier('DeC', (float)$params['DeC'], 'arm', $sourceName);
+                if ($decVal !== null && is_numeric($decVal)) {
+                    $engine->addModifier('DeC', (float)$decVal, $armorType, $sourceName);
                 }
-                if (isset($params['EC']) && is_numeric($params['EC'])) {
-                    $engine->addModifier('EC', (float)$params['EC'], 'arm', $sourceName);
+                if ($ecVal !== null && is_numeric($ecVal)) {
+                    $engine->addModifier('EC', (float)$ecVal, $armorType, $sourceName);
                 }
                 if (isset($params['ParMod']) && is_numeric($params['ParMod'])) {
-                    $engine->addModifier('Par', (float)$params['ParMod'], 'arm', $sourceName);
+                    $engine->addModifier('Par', (float)$params['ParMod'], $armorType, $sourceName);
                 }
                 break;
 
@@ -667,28 +674,12 @@ class TraitEvaluator
                 break;
 
             case 'Defense':
-                if (str_ends_with(strtolower($qual), 'res')) {
-                    $engine->addModifier($qual, $numVal, $modType, $sourceName);
-                } elseif (strcasecmp($qual, 'CritRes') === 0) {
+                if (strcasecmp($qual, 'CritRes') === 0) {
                     $engine->addModifier('CritRes', $numVal, $modType, $sourceName);
+                } elseif (str_ends_with(strtolower($qual), 'res')) {
+                    $engine->addModifier($qual, $numVal, $modType, $sourceName);
                 } else {
                     $engine->addModifier('Defense_' . $qual, $numVal > 0 ? $numVal : 1, $modType, $sourceName);
-                }
-                break;
-
-            case 'Armor':
-                $armorType = $modType !== 'Nil' ? $modType : 'armor';
-                $drVal = $params['DR'] ?? $params['Dr'] ?? $params['dr'] ?? null;
-                $decVal = $params['DeC'] ?? $params['Dec'] ?? $params['dec'] ?? $params['DEC'] ?? null;
-                $ecVal = $params['EC'] ?? $params['Ec'] ?? $params['ec'] ?? null;
-                if ($drVal !== null && is_numeric($drVal)) {
-                    $engine->addModifier('DR', (float)$drVal, $armorType, $sourceName);
-                }
-                if ($decVal !== null && is_numeric($decVal)) {
-                    $engine->addModifier('DeC', (float)$decVal, $armorType, $sourceName);
-                }
-                if ($ecVal !== null && is_numeric($ecVal)) {
-                    $engine->addModifier('EC', (float)$ecVal, $armorType, $sourceName);
                 }
                 break;
         }

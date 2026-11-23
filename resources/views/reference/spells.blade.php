@@ -2,8 +2,8 @@
 
 @section('content')
 <div class="space-y-6" x-data="{
-    search: '{{ request('search', '') }}',
-    skill: '{{ request('skill', '') }}',
+    search: @js(request('search', '')),
+    skill: @js(request('skill', '')),
     loading: false,
     async applyFilters() {
         this.loading = true;
@@ -56,7 +56,7 @@
             <div class="font-bold text-sm text-stone-900 flex items-center gap-1.5 font-serif">
                 <span>✨</span> Spellcasting Mechanics &amp; Power Learning
             </div>
-            <a href="{{ route('reference.spells.by-skill') }}" class="text-amber-900 hover:text-amber-700 font-semibold underline flex items-center gap-1">
+            <a href="{{ route('reference.spells.by-skill', [], false) }}" class="text-amber-900 hover:text-amber-700 font-semibold underline flex items-center gap-1">
                 View Spells Organized by Skill &rarr;
             </a>
         </div>
@@ -64,15 +64,15 @@
             Spellcasting in RoL d20 is skill-based and point-driven (Power Points / PP):
         </p>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
-            <div class="parchment-inset p-3 rounded-lg shadow-xs">
+            <div class="parchment-inset p-3 rounded-lg shadow-sm">
                 <span class="font-bold text-amber-950 block mb-1">Spell Learning</span>
                 <span class="text-stone-700 leading-relaxed"><strong>Arcane:</strong> 1 new spell/rank (max 2/rank). <strong>Divine:</strong> 2 new spells/rank (unlimited library). <strong>Psionic:</strong> 1 power per 2 skill ranks (max 1/rank).</span>
             </div>
-            <div class="parchment-inset p-3 rounded-lg shadow-xs">
+            <div class="parchment-inset p-3 rounded-lg shadow-sm">
                 <span class="font-bold text-amber-950 block mb-1">Power Points (PP)</span>
                 <span class="text-stone-700 leading-relaxed">Spells cost PP to manifest. Casters can augment spells with additional PP to increase damage, area, duration, or eliminate verbal/somatic components.</span>
             </div>
-            <div class="parchment-inset p-3 rounded-lg shadow-xs">
+            <div class="parchment-inset p-3 rounded-lg shadow-sm">
                 <span class="font-bold text-amber-950 block mb-1">Casting Checks</span>
                 <span class="text-stone-700 leading-relaxed">Casting requires a skill check ((d20! or "take 10") + Skill + Ability Mod). Outstanding failures cause fizzles, while wild magic zones risk magical surges.</span>
             </div>
@@ -83,30 +83,32 @@
     <div class="parchment-inset p-3 sm:p-4 rounded-xl flex flex-col sm:flex-row gap-3 sm:gap-4 items-stretch sm:items-center justify-between">
         <div class="w-full sm:w-72 md:w-80">
             <div class="relative">
-                <input type="text" x-model="search" @input.debounce.300ms="applyFilters()" placeholder="Live search spell name, effect..."
+                <input type="search" aria-label="Search spells and powers" enterkeyhint="search" x-model="search" @input.debounce.300ms="applyFilters()" placeholder="Live search spell name, effect..."
                        class="w-full pl-9 pr-3 py-2 bg-amber-50/70 border border-amber-900/30 rounded-lg text-sm text-stone-900 placeholder-stone-400 focus:outline-none focus:border-amber-600 focus:ring-1 focus:ring-amber-600">
-                <span class="absolute left-3 top-2.5 text-stone-500 text-sm">🔍</span>
+                <span class="absolute left-3 top-2.5 text-stone-500 text-sm" aria-hidden="true">🔍</span>
             </div>
         </div>
 
         <div class="flex items-center gap-2 sm:gap-3 w-full sm:w-auto">
-            <select x-model="skill" @change="applyFilters()" class="w-full sm:w-auto bg-amber-50/70 border border-amber-900/30 rounded-lg px-3 py-2 text-sm text-stone-900 focus:outline-none focus:border-amber-600">
+            <select aria-label="Filter by associated skill" x-model="skill" @change="applyFilters()" class="w-full sm:w-auto bg-amber-50/70 border border-amber-900/30 rounded-lg px-3 py-2 text-sm text-stone-900 focus:outline-none focus:border-amber-600">
                 <option value="">All Disciplines / Traditions</option>
                 <option value="Arcane">Arcane</option>
                 <option value="Divine">Divine</option>
                 <option value="Psi">Psionic</option>
             </select>
 
-            <button @click="search = ''; skill = ''; applyFilters();" class="btn-rol-secondary text-xs py-1.5 px-3 shrink-0">Reset</button>
+            <button type="button" @click="search = ''; skill = ''; applyFilters();" class="btn-rol-secondary text-xs py-1.5 px-3 shrink-0">Reset</button>
         </div>
     </div>
 
     <!-- Table Container -->
-    <div id="spells-table-container" class="relative">
-        <div x-show="loading" class="absolute inset-0 bg-stone-900/20 backdrop-blur-xs flex items-center justify-center z-20 rounded-lg">
+    <div class="relative">
+        <div x-show="loading" x-cloak class="absolute inset-0 bg-stone-900/20 backdrop-blur-sm flex items-center justify-center z-20 rounded-lg">
             <span class="bg-slate-900 text-amber-300 font-semibold text-xs px-3 py-1.5 rounded shadow-lg border border-amber-500/50 animate-pulse">Loading spells...</span>
         </div>
-        @include('reference.partials.spells_table')
+        <div id="spells-table-container">
+            @include('reference.partials.spells_table')
+        </div>
     </div>
 </div>
 @endsection

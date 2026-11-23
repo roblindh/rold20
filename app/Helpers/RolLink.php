@@ -24,27 +24,37 @@ class RolLink
     public static function reference(string $type, string $name, ?string $label = null): string
     {
         $label = $label ?? $name;
-        $url = route("reference.$type.show", ['name' => urlencode($name)], false);
+        $url = route("reference.$type.show", ['name' => $name], false);
         return '<a class="ref-link text-amber-700 hover:text-amber-900 font-semibold underline" data-ref-type="' . e($type) . '" data-ref-name="' . e($name) . '" href="' . e($url) . '">' . e($label) . '</a>';
     }
 
     /**
-     * Auto-detect and transform standard rule & spell terms in text to links
+     * Auto-detect and transform standard rule & spell terms in text to links (skipping HTML tags/attributes)
      */
     public static function autoLink(string $html): string
     {
-        // Replace common tags like [Su, MR, AoO] with styled badges
-        $html = preg_replace_callback('/\[([A-Za-z0-9_,\s\-\/]+)\]/', function ($m) {
-            $badges = explode(',', $m[1]);
-            $out = [];
-            foreach ($badges as $b) {
-                $b = trim($b);
-                $out[] = '<span class="inline-block bg-slate-100 text-slate-700 text-xs px-1.5 py-0.5 rounded border border-slate-300 font-mono">' . e($b) . '</span>';
-            }
-            return implode(' ', $out);
-        }, $html);
+        // Split HTML into tags and text segments so we never corrupt tag attributes like name="items[0]"
+        $parts = preg_split('/(<[^>]*>)/s', $html, -1, PREG_SPLIT_DELIM_CAPTURE);
+        if (!is_array($parts)) {
+            return $html;
+        }
 
-        return $html;
+        foreach ($parts as $i => $part) {
+            if ($part === '' || str_starts_with($part, '<')) {
+                continue;
+            }
+            $parts[$i] = preg_replace_callback('/\[([A-Za-z0-9_,\s\-\/]+)\]/', function ($m) {
+                $badges = explode(',', $m[1]);
+                $out = [];
+                foreach ($badges as $b) {
+                    $b = trim($b);
+                    $out[] = '<span class="inline-block bg-slate-100 text-slate-700 text-xs px-1.5 py-0.5 rounded border border-slate-300 font-mono">' . e($b) . '</span>';
+                }
+                return implode(' ', $out);
+            }, $part);
+        }
+
+        return implode('', $parts);
     }
 
     /**

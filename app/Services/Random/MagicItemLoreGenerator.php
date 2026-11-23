@@ -39,7 +39,7 @@ class MagicItemLoreGenerator
                     ->select(
                         'ref_items.*',
                         'ref_itemsubtypes.Name as SubtypeName',
-                        'ref_itemsubtypes.ItemType as CategoryID'
+                        'ref_itemsubtypes.Type as CategoryID'
                     )
                     ->where('ref_items.ID', $itemId)
                     ->first();
@@ -86,7 +86,7 @@ class MagicItemLoreGenerator
             $mIds = array_filter(array_map(fn($m) => is_array($m) ? (int)($m['id'] ?? 0) : (int)$m, $params['mundane_mods']));
             if (!empty($mIds)) {
                 try {
-                    $names = DB::table('ref_itemmods')->whereIn('ID', $mIds)->pluck('Name')->all();
+                    $names = DB::table('ref_itemmodsmundane')->whereIn('ID', $mIds)->pluck('Description')->all();
                     $modNames = array_merge($modNames, $names);
                 } catch (\Throwable $e) {
                 }
@@ -96,7 +96,7 @@ class MagicItemLoreGenerator
             $mgIds = array_filter(array_map(fn($m) => is_array($m) ? (int)($m['mod_id'] ?? $m['id'] ?? 0) : (int)$m, $params['magic_mods']));
             if (!empty($mgIds)) {
                 try {
-                    $names = DB::table('ref_magicmods')->whereIn('ID', $mgIds)->pluck('Name')->all();
+                    $names = DB::table('ref_itemmodsmagic')->whereIn('ID', $mgIds)->pluck('Description')->all();
                     $modNames = array_merge($modNames, $names);
                 } catch (\Throwable $e) {
                 }
@@ -203,7 +203,7 @@ class MagicItemLoreGenerator
             'weapon_blunt' => self::pick([
                 'The heavy striking head is sculpted into six reinforced flanges around a central core, mounted atop a leather-wrapped haft with a wrist-loop at the pommel.',
                 'Cast and hammer-finished with geometric striking faces and brazen collar bands, the weapon feels remarkably lively in the hand despite its crushing mass.',
-                'Its head is shaped like a stylized clenched fist or咆 roaring beast, seamlessly fitted to a fluted shaft with brass reinforcing rings.',
+                'Its head is shaped like a stylized clenched fist or roaring beast, seamlessly fitted to a fluted shaft with brass reinforcing rings.',
                 'Constructed with a dense, symmetrical striking crown inlaid with contrasting metal ribs, paired with a deeply knurled grip that prevents slipping in battle.',
             ]),
             'weapon_ranged' => self::pick([
@@ -213,7 +213,7 @@ class MagicItemLoreGenerator
                 'The weapon\'s frame is sleek and weather-sealed, adorned with carved wind-motifs along the limbs and balanced to eliminate vibration upon release.',
             ]),
             'armor_heavy' => self::pick([
-                'Articulated lames of overlapping plate are joined by internal leather leathers and sliding rivets, with fluted ridges engineered to deflect blows away from vital joints.',
+                'Articulated lames of overlapping plate are joined by internal leather straps and sliding rivets, with fluted ridges engineered to deflect blows away from vital joints.',
                 'The cuirass features a pronounced central tapul ridge and acid-etched borders along the pauldrons, gorget, and vambraces, backed by quilted velvet padding.',
                 'Every plate is contoured with high-relief embossing on the breastplate and couters, fastened by heavy brass buckles and silent oiled hinges.',
                 'Crafted in a stern, fortress-like silhouette with high besagews and interlocking faulds, its surface bears a satin-burnished finish that resists corrosion.',
@@ -233,7 +233,7 @@ class MagicItemLoreGenerator
             'shield' => self::pick([
                 'The shield\'s face is slightly convex to glance off heavy strikes, reinforced by a riveted rim and a central boss embossed with a striking heraldic emblem.',
                 'Built with a laminated core and a bevel-edged metallic border, the interior features a padded forearm trough and adjustable leather enarmes.',
-                'Its front face bears deeply chased reliefs framing a raised umbo, while the rim isscarred with tiny, honorable nicks that attest to its resilience.',
+                'Its front face bears deeply chased reliefs framing a raised umbo, while the rim is scarred with tiny, honorable nicks that attest to its resilience.',
                 'Engineered with a graceful heater or teardrop profile, its surface is lacquered against the elements and braced on the reverse with cross-hatched iron straps.',
             ]),
             'ring' => self::pick([
@@ -375,7 +375,7 @@ class MagicItemLoreGenerator
         $matLower = strtolower($ctx['material_name'] ?? '');
 
         // 1. Creation / Origin
-        if (str_contains($matLower, 'mithral') || str_contains($matLower, 'elven') || in_array($arch, ['weapon_ranged', 'ring', 'implement'], true) && random_int(0, 1) === 1) {
+        if (str_contains($matLower, 'mithral') || str_contains($matLower, 'mithril') || str_contains($matLower, 'elven') || in_array($arch, ['weapon_ranged', 'ring', 'implement'], true) && random_int(0, 1) === 1) {
             $origin = self::pick([
                 'Wrought in a secluded elven spire during a conjunction of the twin moons, where spellsingers wove protective canticles into the material as it cooled.',
                 'Commissioned by an elven star-warden from the master artificers of the Silver Marches to serve as a badge of office and frontier defense.',

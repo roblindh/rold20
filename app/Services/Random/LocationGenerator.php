@@ -99,13 +99,14 @@ class LocationGenerator
             "{$patron2['full_name']} (Quiet elven herbalist sipping tea in the corner booth)"
         ];
 
-        $sensory = "Sights & Smells: Heavy oak furniture, glowing hearth flames, the aroma of {$food}, and fresh pine sawdust on the floor.";
+        $foodClean = rtrim($food, '.');
+        $sensory = "Sights & Smells: Heavy oak furniture, glowing hearth flames, the aroma of {$foodClean}, and fresh pine sawdust on the floor.";
 
         return [
             'name' => $name,
             'location_type' => 'tavern',
             'summary' => "{$name}: A lively tavern known for its {$drink}.",
-            'description' => "{$atmosphere}\n\n• Innkeeper: {$keeperDesc}\n• House Specialty: {$drink} paired with {$food}.",
+            'description' => "{$atmosphere}\n\n• Innkeeper: {$keeperDesc}\n• House Specialty: {$drink} paired with {$foodClean}.",
             'sensory_details' => $sensory,
             'notable_npcs' => [
                 ['name' => $keeper['full_name'], 'role' => 'Innkeeper', 'notes' => 'Knows most town gossip and local bounties.'],

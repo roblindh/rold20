@@ -22,7 +22,7 @@
             </div>
             <button @click="rollTreasure()" :disabled="loading" class="btn-rol-primary text-xs sm:text-sm py-1.5 px-3.5 shadow-sm shrink-0">
                 <span x-show="!loading">🎲 Roll Hoard</span>
-                <span x-show="loading" class="animate-spin">⏳</span>
+                <span x-show="loading" class="animate-pulse">⏳</span>
                 <span x-show="loading">Rolling...</span>
             </button>
         </div>
@@ -30,8 +30,8 @@
 
     <!-- Results Display -->
     <div class="relative min-h-[300px]">
-        <div x-show="loading" class="absolute inset-0 bg-white/70 backdrop-blur-xs flex flex-col items-center justify-center z-10 rounded-2xl gap-2" style="display: none;">
-            <div class="text-2xl animate-spin">🎲</div>
+        <div x-show="loading" class="absolute inset-0 bg-white/70 backdrop-blur-sm flex flex-col items-center justify-center z-10 rounded-2xl gap-2" style="display: none;">
+            <div class="text-2xl animate-pulse">🎲</div>
             <span class="text-amber-900 font-bold animate-pulse text-sm">Rolling treasure hoard...</span>
         </div>
         <div id="treasureResultContainer"></div>
@@ -110,7 +110,7 @@ function treasureGeneratorApp() {
                 this.toastMsg = data.message;
                 setTimeout(() => this.toastMsg = null, 4000);
             } catch(e) {
-                alert(e.message);
+                window.rolToast(e.message, 'error');
             } finally {
                 this.savingItemIdx = null;
             }
@@ -147,7 +147,7 @@ function treasureGeneratorApp() {
                 this.toastMsg = data.message;
                 setTimeout(() => this.toastMsg = null, 4000);
             } catch(e) {
-                alert(e.message);
+                window.rolToast(e.message, 'error');
             } finally {
                 this.savingItemIdx = null;
             }
@@ -272,7 +272,7 @@ function hoardDistributor(config) {
 
         async executeDistribution() {
             if (this.partyCount === 0 && !this.selectedCampaign) {
-                alert('Please select at least one party member or a campaign vault to receive loot.');
+                window.rolToast('Please select at least one party member or a campaign vault to receive loot.', 'warning');
                 return;
             }
             this.distributing = true;
@@ -317,7 +317,7 @@ function hoardDistributor(config) {
                 this.distributed = true;
                 this.distributionMessage = data.message;
             } catch (err) {
-                alert('Distribution error: ' + err.message);
+                window.rolToast('Distribution error: ' + err.message, 'error');
             } finally {
                 this.distributing = false;
             }

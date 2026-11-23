@@ -12,3 +12,13 @@ phpunit.xml
 .env.*
 rold20.sln
 dbdump
+legacy
+scratch
+Playtest
+images
+application.data
+composer.phar
+database/*.sqlite
+database/*.sqlite-journal
+database/*.sqlite-wal
+database/*.sqlite-shm

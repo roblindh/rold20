@@ -1,5 +1,5 @@
 <!-- Level Up Modal -->
-<div x-show="showLevelUpModal" style="display: none; z-index: 9999;" class="fixed inset-0 z-[9999] overflow-y-auto bg-slate-900/75 backdrop-blur-sm min-h-full flex items-start sm:items-center justify-center p-2 sm:p-4 pt-4 sm:pt-8" @keydown.escape.window="showLevelUpModal = false">
+<div x-show="showLevelUpModal" role="dialog" aria-modal="true" aria-label="Level Up Character" style="display: none; z-index: 9999;" class="fixed inset-0 z-[9999] overflow-y-auto bg-slate-900/75 backdrop-blur-sm min-h-full flex items-start sm:items-center justify-center p-2 sm:p-4 pt-4 sm:pt-8" @keydown.escape.window="showLevelUpModal = false">
     <div class="bg-white rounded-xl shadow-2xl max-w-3xl w-full border border-slate-200 overflow-hidden relative z-[10000] max-h-[92vh] flex flex-col my-auto" @click.outside="showLevelUpModal = false">
         <!-- Header -->
         <div class="px-6 py-4 flex items-center justify-between border-b border-slate-700 rounded-t-xl shrink-0" style="background-color: #3a4f63; color: #ffffff;">
@@ -19,16 +19,16 @@
             <!-- Step Tabs Header -->
             <div class="flex items-center justify-between border-b border-slate-200 pb-3">
                 <div class="flex items-center gap-2 flex-wrap">
-                    <button type="button" @click="lvlStep = 1" :class="lvlStep === 1 ? 'bg-indigo-700 text-white font-bold shadow-xs border border-indigo-800' : 'bg-slate-100 text-slate-800 hover:bg-slate-200 border border-slate-300 font-semibold'" class="px-3 py-1.5 rounded-lg text-xs transition cursor-pointer">
+                    <button type="button" @click="lvlStep = 1" :class="lvlStep === 1 ? 'bg-indigo-700 text-white font-bold shadow-sm border border-indigo-800' : 'bg-slate-100 text-slate-800 hover:bg-slate-200 border border-slate-300 font-semibold'" class="px-3 py-1.5 rounded-lg text-xs transition cursor-pointer">
                         1. Class Selection
                     </button>
-                    <button type="button" @click="lvlStep = 2" :class="lvlStep === 2 ? 'bg-indigo-700 text-white font-bold shadow-xs border border-indigo-800' : 'bg-slate-100 text-slate-800 hover:bg-slate-200 border border-slate-300 font-semibold'" class="px-3 py-1.5 rounded-lg text-xs transition cursor-pointer">
+                    <button type="button" @click="lvlStep = 2" :class="lvlStep === 2 ? 'bg-indigo-700 text-white font-bold shadow-sm border border-indigo-800' : 'bg-slate-100 text-slate-800 hover:bg-slate-200 border border-slate-300 font-semibold'" class="px-3 py-1.5 rounded-lg text-xs transition cursor-pointer">
                         2. Improvements (<span x-text="lvlData.remainingIp"></span> IP left)
                     </button>
-                    <button type="button" @click="lvlStep = 3" :class="lvlStep === 3 ? 'bg-indigo-700 text-white font-bold shadow-xs border border-indigo-800' : 'bg-slate-100 text-slate-800 hover:bg-slate-200 border border-slate-300 font-semibold'" class="px-3 py-1.5 rounded-lg text-xs transition cursor-pointer">
+                    <button type="button" @click="lvlStep = 3" :class="lvlStep === 3 ? 'bg-indigo-700 text-white font-bold shadow-sm border border-indigo-800' : 'bg-slate-100 text-slate-800 hover:bg-slate-200 border border-slate-300 font-semibold'" class="px-3 py-1.5 rounded-lg text-xs transition cursor-pointer">
                         3. Skill Points (<span x-text="lvlData.remainingSp"></span> SP left)
                     </button>
-                    <button type="button" @click="lvlStep = 4" :class="lvlStep === 4 ? 'bg-indigo-700 text-white font-bold shadow-xs border border-indigo-800' : 'bg-slate-100 text-slate-800 hover:bg-slate-200 border border-slate-300 font-semibold'" class="px-3 py-1.5 rounded-lg text-xs transition cursor-pointer">
+                    <button type="button" @click="lvlStep = 4" :class="lvlStep === 4 ? 'bg-indigo-700 text-white font-bold shadow-sm border border-indigo-800' : 'bg-slate-100 text-slate-800 hover:bg-slate-200 border border-slate-300 font-semibold'" class="px-3 py-1.5 rounded-lg text-xs transition cursor-pointer">
                         4. Spells (Optional)
                     </button>
                 </div>
@@ -50,12 +50,12 @@
                             $cnt = count(array_keys($classIdsList, $cls->ID));
                         @endphp
                         <label :class="lvlData.selectedClassId == {{ $cls->ID }} ? 'border-indigo-600 bg-indigo-50/70 ring-2 ring-indigo-400' : 'border-slate-200 bg-white hover:border-slate-300'"
-                               class="border rounded-lg px-3 py-2 cursor-pointer flex items-center justify-between gap-2 transition text-xs shadow-2xs">
+                               class="border rounded-lg px-3 py-2 cursor-pointer flex items-center justify-between gap-2 transition text-xs shadow-sm">
                             <div class="flex items-center gap-2 min-w-0">
                                 <input type="radio" name="class_id" value="{{ $cls->ID }}" x-model.number="lvlData.selectedClassId" @change="onLvlClassChanged({{ $cls->ID }}, {{ (int)($cls->SkillPtsPerLevel ?? 2) }})" class="text-indigo-600 focus:ring-indigo-500 shrink-0">
                                 <span class="font-bold text-xs sm:text-sm text-slate-900 truncate">{{ $cls->Name }}</span>
                                 @if($isCurrent)
-                                    <span class="text-[10px] bg-amber-100 text-amber-900 font-bold px-1.5 py-0.2 rounded border border-amber-300 shrink-0">
+                                    <span class="text-[10px] bg-amber-100 text-amber-900 font-bold px-1.5 py-0.5 rounded border border-amber-300 shrink-0">
                                         Lvl {{ $cnt }}
                                     </span>
                                 @endif
@@ -89,7 +89,7 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-80 overflow-y-auto pr-1 text-xs">
                     @foreach($improvements as $imp)
-                        <div class="bg-white border border-slate-200 p-2.5 rounded-lg flex items-center justify-between gap-2 shadow-2xs">
+                        <div class="bg-white border border-slate-200 p-2.5 rounded-lg flex items-center justify-between gap-2 shadow-sm">
                             <div>
                                 <span class="font-bold text-slate-800 block">{{ $imp->Description ?? $imp->Trait ?? $imp->Name ?? 'Trait' }}</span>
                                 <span class="text-[10px] text-slate-500">{{ $imp->IPCost ?? $imp->Cost ?? 1 }} IP per rank</span>
@@ -132,7 +132,7 @@
                                 <button type="button" @click="if (lvlCopyFromLevel) { copyLvlSkillAllocations(lvlCopyFromLevel); }"
                                         :disabled="!lvlCopyFromLevel"
                                         style="background-color: #3b82f6; color: #ffffff;"
-                                        class="px-2.5 py-1 font-bold text-xs rounded-lg transition cursor-pointer disabled:opacity-40 flex items-center gap-1 shadow-2xs">
+                                        class="px-2.5 py-1 font-bold text-xs rounded-lg transition cursor-pointer disabled:opacity-40 flex items-center gap-1 shadow-sm">
                                     <span>Copy</span>
                                 </button>
                             </div>
@@ -160,13 +160,13 @@
 
                 <div class="space-y-2 max-h-80 overflow-y-auto pr-1">
                     <template x-for="s in availableClassSkills" :key="s.ID">
-                        <div class="bg-white border border-slate-200 p-2.5 rounded-lg flex items-center justify-between gap-2 text-xs shadow-2xs"
+                        <div class="bg-white border border-slate-200 p-2.5 rounded-lg flex items-center justify-between gap-2 text-xs shadow-sm"
                              :class="!s.PrereqPassed ? 'opacity-75 border-dashed bg-slate-50' : ''">
                             <div class="min-w-0 flex-1">
                                 <div class="flex items-center gap-1 flex-wrap">
                                     <span class="font-bold text-slate-800" x-text="s.Name"></span>
                                     <template x-if="s.IsPrestige">
-                                        <span class="text-[8px] bg-purple-100 text-purple-800 px-1 py-0.2 rounded font-bold">PRESTIGE</span>
+                                        <span class="text-[8px] bg-purple-100 text-purple-800 px-1 py-0.5 rounded font-bold">PRESTIGE</span>
                                     </template>
                                     <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded ml-1"
                                           :class="s.AccessType === 'Primary' ? 'bg-emerald-100 text-emerald-900 border border-emerald-300' : 'bg-slate-100 text-slate-700 border border-slate-300'"
@@ -214,10 +214,10 @@
                 </div>
 
                 <!-- Spell Learning Capacity Strip (Consistent with Learn Spells Modal) -->
-                <div class="bg-slate-100/90 border border-slate-200 rounded-xl p-2.5 shadow-2xs">
+                <div class="bg-slate-100/90 border border-slate-200 rounded-xl p-2.5 shadow-sm">
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
                         <!-- Arcane Spells -->
-                        <div class="bg-white rounded-lg border border-indigo-300/80 px-2.5 py-1.5 shadow-2xs flex items-center justify-between gap-2"
+                        <div class="bg-white rounded-lg border border-indigo-300/80 px-2.5 py-1.5 shadow-sm flex items-center justify-between gap-2"
                              :class="spellSummary.arcane.ranks > 0 ? 'ring-1 ring-indigo-400 bg-indigo-50/20' : 'opacity-85'">
                             <div class="flex items-center gap-1.5 min-w-0">
                                 <span class="text-base">🔮</span>
@@ -236,7 +236,7 @@
                         </div>
 
                         <!-- Divine Spells -->
-                        <div class="bg-white rounded-lg border border-amber-300/80 px-2.5 py-1.5 shadow-2xs flex items-center justify-between gap-2"
+                        <div class="bg-white rounded-lg border border-amber-300/80 px-2.5 py-1.5 shadow-sm flex items-center justify-between gap-2"
                              :class="spellSummary.divine.ranks > 0 ? 'ring-1 ring-amber-400 bg-amber-50/20' : 'opacity-85'">
                             <div class="flex items-center gap-1.5 min-w-0">
                                 <span class="text-base">✝️</span>
@@ -255,7 +255,7 @@
                         </div>
 
                         <!-- Psionic Powers -->
-                        <div class="bg-white rounded-lg border border-teal-300/80 px-2.5 py-1.5 shadow-2xs flex items-center justify-between gap-2"
+                        <div class="bg-white rounded-lg border border-teal-300/80 px-2.5 py-1.5 shadow-sm flex items-center justify-between gap-2"
                              :class="spellSummary.psionic.ranks > 0 ? 'ring-1 ring-teal-400 bg-teal-50/20' : 'opacity-85'">
                             <div class="flex items-center gap-1.5 min-w-0">
                                 <span class="text-base">🧠</span>
@@ -277,7 +277,7 @@
 
                 <div class="space-y-2.5 max-h-80 overflow-y-auto pr-1 text-xs">
                     <template x-for="sp in filteredLvlSpells" :key="sp.ID">
-                        <div class="bg-white border rounded-xl p-3 space-y-2 shadow-2xs transition"
+                        <div class="bg-white border rounded-xl p-3 space-y-2 shadow-sm transition"
                              :class="isLvlSpellActive(sp.ID) ? 'border-indigo-400 bg-indigo-50/30' : 'border-slate-200 hover:border-slate-300'">
                             <div class="flex items-start justify-between gap-2">
                                 <div class="flex items-start gap-2 min-w-0 flex-1">

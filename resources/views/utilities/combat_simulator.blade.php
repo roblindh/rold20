@@ -19,7 +19,7 @@
             </button>
             <button type="button" @click="runSimulation()" :disabled="simulating || sideA.loading || sideB.loading" class="btn-rol-primary text-xs sm:text-sm py-1.5 px-3.5 flex items-center gap-2 shadow-md">
                 <span x-show="!simulating">⚔️</span>
-                <span x-show="simulating" class="animate-spin text-sm">⏳</span>
+                <span x-show="simulating" class="animate-pulse text-sm">⏳</span>
                 <span x-text="simulating ? 'Simulating...' : 'Run Simulation (' + iterations + ' Runs)'"></span>
             </button>
         </div>
@@ -68,7 +68,7 @@
                             <label class="block text-[11px] font-bold text-stone-700 uppercase tracking-wider">Race</label>
                             <span class="text-[10px] text-stone-500 font-medium">Base RL: <strong x-text="getSelectedRaceBaseRL('sideA')"></strong></span>
                         </div>
-                        <select x-model.number="sideA.race_id" @change="onRaceChange('sideA')" class="w-full text-xs font-medium rounded-md border border-stone-300 bg-white py-1 px-2 shadow-xs focus:ring-2 focus:ring-blue-500 truncate">
+                        <select x-model.number="sideA.race_id" @change="onRaceChange('sideA')" class="w-full text-xs font-medium rounded-md border border-stone-300 bg-white py-1 px-2 shadow-sm focus:ring-2 focus:ring-blue-500 truncate">
                             @foreach($races as $r)
                                 <option value="{{ $r['id'] }}" {{ ($defaultA['race_id'] ?? 1) == $r['id'] ? 'selected' : '' }}>
                                     {{ $r['name'] }} (RL {{ $r['base_rl'] }})
@@ -91,7 +91,7 @@
                         <div class="flex items-center justify-between text-xs">
                             <label class="block text-[11px] font-bold text-stone-700 uppercase tracking-wider">Class Configuration</label>
                         </div>
-                        <select x-model.number="sideA.class_config_id" @change="onClassConfigChange('sideA')" class="w-full text-xs font-medium rounded-md border border-stone-300 bg-white py-1 px-2 shadow-xs focus:ring-2 focus:ring-blue-500 truncate">
+                        <select x-model.number="sideA.class_config_id" @change="onClassConfigChange('sideA')" class="w-full text-xs font-medium rounded-md border border-stone-300 bg-white py-1 px-2 shadow-sm focus:ring-2 focus:ring-blue-500 truncate">
                             @foreach($classConfigs as $cc)
                                 <option value="{{ $cc['id'] }}" {{ ($defaultA['class_config_id'] ?? 0) == $cc['id'] ? 'selected' : '' }}>
                                     {{ $cc['name'] }}
@@ -131,11 +131,11 @@
                 <div class="space-y-1">
                     <div class="flex items-center justify-between text-xs">
                         <label class="block text-[11px] font-bold text-stone-700 uppercase tracking-wider">Routine</label>
-                        <span class="text-[10px] text-blue-700 font-semibold bg-blue-100/70 border border-blue-200 px-1.5 py-0.2 rounded">
+                        <span class="text-[10px] text-blue-700 font-semibold bg-blue-100/70 border border-blue-200 px-1.5 py-0.5 rounded">
                             AP: <span class="font-bold" x-text="sideA.combatant ? sideA.combatant.total_ap : (10 + (sideA.race_level + sideA.class_level))"></span>
                         </span>
                     </div>
-                    <select x-model="sideA.attack_id" class="w-full text-xs font-medium rounded-md border border-stone-300 bg-white py-1 px-2 shadow-xs focus:ring-2 focus:ring-blue-500 truncate">
+                    <select x-model="sideA.attack_id" class="w-full text-xs font-medium rounded-md border border-stone-300 bg-white py-1 px-2 shadow-sm focus:ring-2 focus:ring-blue-500 truncate">
                         <template x-for="routine in (sideA.combatant ? sideA.combatant.attack_routines : [])" :key="routine.id">
                             <option :value="routine.id" x-text="'[' + routine.category.toUpperCase() + '] ' + routine.name + ' • ' + routine.summary"></option>
                         </template>
@@ -194,7 +194,7 @@
                             <label class="block text-[11px] font-bold text-stone-700 uppercase tracking-wider">Race</label>
                             <span class="text-[10px] text-stone-500 font-medium">Base RL: <strong x-text="getSelectedRaceBaseRL('sideB')"></strong></span>
                         </div>
-                        <select x-model.number="sideB.race_id" @change="onRaceChange('sideB')" class="w-full text-xs font-medium rounded-md border border-stone-300 bg-white py-1 px-2 shadow-xs focus:ring-2 focus:ring-rose-500 truncate">
+                        <select x-model.number="sideB.race_id" @change="onRaceChange('sideB')" class="w-full text-xs font-medium rounded-md border border-stone-300 bg-white py-1 px-2 shadow-sm focus:ring-2 focus:ring-rose-500 truncate">
                             @foreach($races as $r)
                                 <option value="{{ $r['id'] }}" {{ ($defaultB['race_id'] ?? 1) == $r['id'] ? 'selected' : '' }}>
                                     {{ $r['name'] }} (RL {{ $r['base_rl'] }})
@@ -217,7 +217,7 @@
                         <div class="flex items-center justify-between text-xs">
                             <label class="block text-[11px] font-bold text-stone-700 uppercase tracking-wider">Class Configuration</label>
                         </div>
-                        <select x-model.number="sideB.class_config_id" @change="onClassConfigChange('sideB')" class="w-full text-xs font-medium rounded-md border border-stone-300 bg-white py-1 px-2 shadow-xs focus:ring-2 focus:ring-rose-500 truncate">
+                        <select x-model.number="sideB.class_config_id" @change="onClassConfigChange('sideB')" class="w-full text-xs font-medium rounded-md border border-stone-300 bg-white py-1 px-2 shadow-sm focus:ring-2 focus:ring-rose-500 truncate">
                             @foreach($classConfigs as $cc)
                                 <option value="{{ $cc['id'] }}" {{ ($defaultB['class_config_id'] ?? 0) == $cc['id'] ? 'selected' : '' }}>
                                     {{ $cc['name'] }}
@@ -257,11 +257,11 @@
                 <div class="space-y-1">
                     <div class="flex items-center justify-between text-xs">
                         <label class="block text-[11px] font-bold text-stone-700 uppercase tracking-wider">Routine</label>
-                        <span class="text-[10px] text-rose-700 font-semibold bg-rose-100/70 border border-rose-200 px-1.5 py-0.2 rounded">
+                        <span class="text-[10px] text-rose-700 font-semibold bg-rose-100/70 border border-rose-200 px-1.5 py-0.5 rounded">
                             AP: <span class="font-bold" x-text="sideB.combatant ? sideB.combatant.total_ap : (10 + (sideB.race_level + sideB.class_level))"></span>
                         </span>
                     </div>
-                    <select x-model="sideB.attack_id" class="w-full text-xs font-medium rounded-md border border-stone-300 bg-white py-1 px-2 shadow-xs focus:ring-2 focus:ring-rose-500 truncate">
+                    <select x-model="sideB.attack_id" class="w-full text-xs font-medium rounded-md border border-stone-300 bg-white py-1 px-2 shadow-sm focus:ring-2 focus:ring-rose-500 truncate">
                         <template x-for="routine in (sideB.combatant ? sideB.combatant.attack_routines : [])" :key="routine.id">
                             <option :value="routine.id" x-text="'[' + routine.category.toUpperCase() + '] ' + routine.name + ' • ' + routine.summary"></option>
                         </template>
@@ -292,14 +292,14 @@
     </div>
 
     <!-- Center Control Bar: Iterations & Execution -->
-    <div class="bg-stone-100 border border-stone-300 rounded-xl p-2.5 sm:px-4 sm:py-2.5 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-xs">
+    <div class="bg-stone-100 border border-stone-300 rounded-xl p-2.5 sm:px-4 sm:py-2.5 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-sm">
         <div class="flex items-center gap-2.5 w-full sm:w-auto">
             <span class="text-xs font-bold text-stone-700 uppercase tracking-wider shrink-0">Runs:</span>
             <div class="flex items-center gap-1 flex-wrap">
                 <template x-for="n in [100, 500, 1000, 2500, 5000]" :key="n">
                     <button type="button" 
                             @click="iterations = n" 
-                            :class="iterations === n ? 'bg-amber-800 text-white font-bold shadow-xs' : 'bg-white text-stone-700 border border-stone-300 hover:bg-stone-50'"
+                            :class="iterations === n ? 'bg-amber-800 text-white font-bold shadow-sm' : 'bg-white text-stone-700 border border-stone-300 hover:bg-stone-50'"
                             class="px-2 py-0.5 text-xs rounded-md transition" 
                             x-text="n >= 1000 ? (n/1000) + 'k' : n">
                     </button>
@@ -312,7 +312,7 @@
                 :disabled="simulating || sideA.loading || sideB.loading" 
                 class="btn-rol-primary w-full sm:w-auto text-xs sm:text-sm py-1.5 px-5 flex items-center justify-center gap-2 shadow-sm">
             <span x-show="!simulating">⚔️</span>
-            <span x-show="simulating" class="animate-spin text-sm">⏳</span>
+            <span x-show="simulating" class="animate-pulse text-sm">⏳</span>
             <span x-text="simulating ? 'Simulating Combat...' : 'Run ' + iterations + ' Battles'"></span>
         </button>
     </div>
@@ -371,7 +371,7 @@
                             <span>🛡️</span>
                             <span x-text="results ? results.combatant_a.name : 'Side A'"></span>
                         </div>
-                        <span class="bg-blue-600 text-white font-extrabold text-xs px-2.5 py-1 rounded-full shadow-2xs" style="background-color: #1d4ed8; color: #ffffff;">
+                        <span class="bg-blue-600 text-white font-extrabold text-xs px-2.5 py-1 rounded-full shadow-sm" style="background-color: #1d4ed8; color: #ffffff;">
                             <span x-text="results ? results.win_rate_a + '% Win Rate' : ''"></span>
                         </span>
                     </div>
@@ -380,7 +380,7 @@
                         <span class="text-xs font-bold text-stone-700 uppercase tracking-wider block">Winner Status on Victory:</span>
                         
                         <!-- Remaining Stats on Single Line -->
-                        <div class="flex items-center justify-between text-xs bg-white/90 border border-blue-200 rounded-md px-2.5 py-1 shadow-2xs">
+                        <div class="flex items-center justify-between text-xs bg-white/90 border border-blue-200 rounded-md px-2.5 py-1 shadow-sm">
                             <span title="Remaining Hit Points">
                                 <strong class="text-red-700">HP:</strong>
                                 <span class="font-black text-red-950" x-text="(results ? results.winner_a_status.hp_avg : 0) + ' / ' + (results ? results.winner_a_status.hp_max : 0)"></span>
@@ -410,7 +410,7 @@
                             <span>👹</span>
                             <span x-text="results ? results.combatant_b.name : 'Side B'"></span>
                         </div>
-                        <span class="bg-rose-600 text-white font-extrabold text-xs px-2.5 py-1 rounded-full shadow-2xs" style="background-color: #be123c; color: #ffffff;">
+                        <span class="bg-rose-600 text-white font-extrabold text-xs px-2.5 py-1 rounded-full shadow-sm" style="background-color: #be123c; color: #ffffff;">
                             <span x-text="results ? results.win_rate_b + '% Win Rate' : ''"></span>
                         </span>
                     </div>
@@ -419,7 +419,7 @@
                         <span class="text-xs font-bold text-stone-700 uppercase tracking-wider block">Winner Status on Victory:</span>
                         
                         <!-- Remaining Stats on Single Line -->
-                        <div class="flex items-center justify-between text-xs bg-white/90 border border-rose-200 rounded-md px-2.5 py-1 shadow-2xs">
+                        <div class="flex items-center justify-between text-xs bg-white/90 border border-rose-200 rounded-md px-2.5 py-1 shadow-sm">
                             <span title="Remaining Hit Points">
                                 <strong class="text-red-700">HP:</strong>
                                 <span class="font-black text-red-950" x-text="(results ? results.winner_b_status.hp_avg : 0) + ' / ' + (results ? results.winner_b_status.hp_max : 0)"></span>

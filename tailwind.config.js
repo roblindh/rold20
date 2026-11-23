@@ -8,6 +8,9 @@ module.exports = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        display: ['Cinzel', 'Georgia', 'serif'],
+      },
       colors: {
         primary: '#4f46e5',
         secondary: '#d97706',

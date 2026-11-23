@@ -3,49 +3,49 @@
 @section('content')
 <div class="space-y-6">
     <!-- View Switcher -->
-    <div class="flex items-center gap-2 border-b border-slate-200 pb-3">
-        <a href="{{ route('reference.creatures', [], false) }}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-bold transition bg-slate-100 hover:bg-slate-200 text-slate-700">
+    <div class="flex items-center gap-2 border-b border-amber-900/20 pb-3">
+        <a href="{{ route('reference.creatures', [], false) }}" class="btn-rol-secondary text-xs py-1.5 px-3">
             <span>🔍 Search View</span>
         </a>
-        <a href="{{ route('reference.creatures.list', [], false) }}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-bold transition bg-amber-800 text-white shadow-sm" style="background-color: #8b1a1a;">
+        <span class="btn-rol-primary text-xs py-1.5 px-3 cursor-default">
             <span>📋 Complete List &amp; Stat Blocks</span>
-        </a>
+        </span>
     </div>
 
     <!-- Page Header -->
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-4">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-amber-900/20 pb-4">
         <div>
-            <h1 class="text-2xl font-bold text-slate-900 flex items-center gap-2">
-                <span>🐲</span> Bestiary & Races - List
+            <h1 class="text-2xl font-bold flex items-center gap-2">
+                <span>🐲</span> Bestiary &amp; Races - List
             </h1>
-            <p class="text-slate-600 text-sm mt-1">Complete catalogue of monsters, beasts, aberrations, and character races with exhaustive stat cards and descriptions.</p>
+            <p class="text-stone-700 text-sm mt-1">Complete catalogue of monsters, beasts, aberrations, and character races with exhaustive stat cards and descriptions.</p>
         </div>
     </div>
 
     <!-- Ruleset Explanatory Guide -->
-    <div class="bg-indigo-50/50 border border-indigo-200 rounded-xl p-5 text-xs text-indigo-950 space-y-2 shadow-2xs">
-        <div class="font-bold text-sm text-indigo-900 flex items-center gap-1.5">
-            <span>🐲</span> Bestiary & Monster Stat Block Guide
+    <div class="parchment-card p-5 text-xs space-y-3">
+        <div class="font-bold text-sm text-stone-900 flex items-center gap-1.5 font-serif">
+            <span>🐲</span> Bestiary &amp; Monster Stat Block Guide
         </div>
-        <p class="leading-relaxed text-slate-700">
+        <p class="leading-relaxed text-stone-700">
             Creature entries define physical characteristics, combat capabilities, and racial statistics:
         </p>
         <div class="grid grid-cols-1 md:grid-cols-4 gap-3 pt-1">
-            <div class="bg-white p-3 rounded-lg border border-indigo-100 shadow-2xs">
-                <span class="font-bold text-slate-900 block mb-0.5">Racial Level (RL)</span>
-                <span class="text-slate-600">Base level of an adult member of the species. Playable character races typically have RL 0, while monsters have innate hit dice.</span>
+            <div class="parchment-inset p-3 rounded-lg shadow-sm">
+                <span class="font-bold text-amber-950 block mb-1">Racial Level (RL)</span>
+                <span class="text-stone-700 leading-relaxed">Base level of an adult member of the species. Playable character races typically have RL 0, while monsters have innate hit dice.</span>
             </div>
-            <div class="bg-white p-3 rounded-lg border border-indigo-100 shadow-2xs">
-                <span class="font-bold text-slate-900 block mb-0.5">Hit Points (HP & SP)</span>
-                <span class="text-slate-600">Health Points determine physical survivability, while Stamina Points (SP) represent fatigue reserves and fatigue recovery.</span>
+            <div class="parchment-inset p-3 rounded-lg shadow-sm">
+                <span class="font-bold text-amber-950 block mb-1">Hit Points (HP &amp; SP)</span>
+                <span class="text-stone-700 leading-relaxed">Health Points determine physical survivability, while Stamina Points (SP) represent fatigue reserves and fatigue recovery.</span>
             </div>
-            <div class="bg-white p-3 rounded-lg border border-indigo-100 shadow-2xs">
-                <span class="font-bold text-slate-900 block mb-0.5">Defense Class (DeC)</span>
-                <span class="text-slate-600">Includes Active Defense (DeCa) and Passive Defense (DeCp), along with critical hit resistance and Fort/Ref/Will.</span>
+            <div class="parchment-inset p-3 rounded-lg shadow-sm">
+                <span class="font-bold text-amber-950 block mb-1">Defense Class (DeC)</span>
+                <span class="text-stone-700 leading-relaxed">Includes Active Defense (DeCa) and Passive Defense (DeCp), along with critical hit resistance and Fort/Ref/Will.</span>
             </div>
-            <div class="bg-white p-3 rounded-lg border border-indigo-100 shadow-2xs">
-                <span class="font-bold text-slate-900 block mb-0.5">Stat Blocks</span>
-                <span class="text-slate-600">Click <strong>Stat Block</strong> to generate full calculated sheets for common variant roles (e.g. Guard, Soldier, Archer, Shaman).</span>
+            <div class="parchment-inset p-3 rounded-lg shadow-sm">
+                <span class="font-bold text-amber-950 block mb-1">Stat Blocks</span>
+                <span class="text-stone-700 leading-relaxed">Click <strong>Stat Block</strong> to generate full calculated sheets for common variant roles (e.g. Guard, Soldier, Archer, Shaman).</span>
             </div>
         </div>
     </div>

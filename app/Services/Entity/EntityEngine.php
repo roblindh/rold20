@@ -387,7 +387,7 @@ class EntityEngine
                 if (empty(self::$subtypesCache)) self::$subtypesCache = $appData['creaturesubtypes'] ?? [];
                 if (empty(self::$socialClassesCache)) self::$socialClassesCache = $appData['socialclasses'] ?? [];
                 if (empty(self::$wealthClassesCache)) self::$wealthClassesCache = $appData['wealthclasses'] ?? [];
-                if (empty($actionsCache)) self::$actionsCache = $appData['actions'] ?? [];
+                if (empty(self::$actionsCache)) self::$actionsCache = $appData['actions'] ?? [];
                 if (empty(self::$naturalAttacksCache)) self::$naturalAttacksCache = isset($appData['naturalattacks']) ? array_column($appData['naturalattacks'], null, 'Name') : [];
                 if (empty(self::$mundaneModsCache)) self::$mundaneModsCache = $appData['itemmodsmundane'] ?? [];
                 if (empty(self::$magicModsCache)) self::$magicModsCache = $appData['itemmodsmagic'] ?? [];
@@ -434,6 +434,7 @@ class EntityEngine
         self::$mundaneModsCache = $appData['itemmodsmundane'] ?? [];
         self::$magicModsCache = $appData['itemmodsmagic'] ?? [];
         self::$gendersCache = $appData['genders'] ?? [];
+        self::ensureRulesInitialized();
     }
 
     /**
@@ -1031,7 +1032,14 @@ class EntityEngine
             foreach ($rawPossessions as $pIdx => $pItem) {
                 $pItem = EquipmentManager::enrichItemWithRefData($pItem);
                 $refItem = $pItem['ref_data'] ?? [];
-                $refId = (int)($pItem['item_id'] ?? $pItem['ref_id'] ?? (is_numeric($pItem['ID'] ?? null) ? $pItem['ID'] : 0) ?? (is_numeric($pItem['id'] ?? null) ? $pItem['id'] : 0) ?? $refItem['ID'] ?? 0);
+                $refId = (int)(
+                    $pItem['item_id']
+                    ?? $pItem['ref_id']
+                    ?? (is_numeric($pItem['ID'] ?? null) ? $pItem['ID'] : null)
+                    ?? (is_numeric($pItem['id'] ?? null) ? $pItem['id'] : null)
+                    ?? $refItem['ID']
+                    ?? 0
+                );
                 $uId = $pItem['uid'] ?? $pItem['id'] ?? $pItem['ID'] ?? ($refId > 0 ? "item_{$refId}_{$pIdx}" : "item_{$pIdx}");
                 $itemType = (int)($pItem['item_type'] ?? $pItem['ItemTypeID'] ?? $refItem['ItemTypeID'] ?? $refItem['Type'] ?? 1);
                 $itemSubtype = (int)($pItem['subtype'] ?? $pItem['Subtype'] ?? $refItem['Subtype'] ?? 0);
@@ -1055,7 +1063,7 @@ class EntityEngine
                     }
                 }
 
-                $equipmentManager->addItem(array_merge($pItem, [
+                $enrichedItem = array_merge($pItem, [
                     'id' => $uId,
                     'uid' => $uId,
                     'ref_id' => $refId,
@@ -1079,7 +1087,9 @@ class EntityEngine
                     'custom_traits' => $pItem['custom_traits'] ?? '',
                     'size' => $pItem['size'] ?? null,
                     'dmg_dice' => $pItem['dmg_dice'] ?? 0,
-                ]));
+                ]);
+                $enrichedItem['resolved_traits'] = EquipmentManager::resolveItemTraits($enrichedItem);
+                $equipmentManager->addItem($enrichedItem);
             }
         }
 
@@ -1094,7 +1104,7 @@ class EntityEngine
                 default => 'owner',
             };
 
-            $itemTraits = EquipmentManager::resolveItemTraits($pItem);
+            $itemTraits = $pItem['resolved_traits'] ?? EquipmentManager::resolveItemTraits($pItem);
             if (!empty($itemTraits)) {
                 $parsed = TraitEvaluator::parse($itemTraits);
                 TraitEvaluator::applyTraitsToEngine($parsed, $modifierEngine, $context, $pItem['name'] ?? 'Equipment', $scope);
@@ -1164,7 +1174,7 @@ class EntityEngine
                 continue;
             }
 
-            $traits = TraitEvaluator::parse(EquipmentManager::resolveItemTraits($item));
+            $traits = TraitEvaluator::parse($item['resolved_traits'] ?? EquipmentManager::resolveItemTraits($item));
             $itemECRed = 0;
             foreach ($traits as $tr) {
                 if ($tr['type'] === 'Armor') {
@@ -1365,7 +1375,7 @@ class EntityEngine
                 continue;
             }
             $ref = $it['ref_data'] ?? [];
-            $traits = TraitEvaluator::parse(EquipmentManager::resolveItemTraits($it));
+            $traits = TraitEvaluator::parse($it['resolved_traits'] ?? EquipmentManager::resolveItemTraits($it));
             $inherentPar = 0;
             $weapQual = '';
             $isWieldedCombatItem = false;
@@ -1433,7 +1443,7 @@ class EntityEngine
                 continue;
             }
             $ref = $it['ref_data'] ?? [];
-            $traits = TraitEvaluator::parse(EquipmentManager::resolveItemTraits($it));
+            $traits = TraitEvaluator::parse($it['resolved_traits'] ?? EquipmentManager::resolveItemTraits($it));
             foreach ($traits as $tr) {
                 if ($tr['type'] === 'Armor' && !empty($tr['params']['Qual'])) {
                     $armEval = self::evaluateArmorSkillsForQual($tr['params']['Qual'], $effectiveSkillRanks, $context);
@@ -1699,7 +1709,7 @@ class EntityEngine
 
         foreach ($equippedWeapons as $wId => $wItem) {
             $wRef = $wItem['ref_data'] ?? [];
-            $traits = TraitEvaluator::parse(EquipmentManager::resolveItemTraits($wItem));
+            $traits = TraitEvaluator::parse($wItem['resolved_traits'] ?? EquipmentManager::resolveItemTraits($wItem));
 
             $dmgTraitStr = '';
             $dblWeapDmgStr = '';
@@ -2150,7 +2160,7 @@ class EntityEngine
                 $refData = $posItem['ref_data'] ?? [];
                 $sub = (int)($refData['Subtype'] ?? $posItem['Subtype'] ?? $posItem['subtype'] ?? 0);
                 $desc = (string)($refData['Description'] ?? '');
-                $traitsStr = EquipmentManager::resolveItemTraits($posItem);
+                $traitsStr = $posItem['resolved_traits'] ?? EquipmentManager::resolveItemTraits($posItem);
 
                 if ($sub === 17 || preg_match('/replaces?\s+(natural\s+)?(leg|foot)/i', $desc)) {
                     if ($equippedFootwear === null && (str_contains($traitsStr, 'Weapon {') || str_contains($traitsStr, 'Weapon{') || !empty($refData['Traits']))) {
@@ -2705,7 +2715,7 @@ class EntityEngine
         foreach ($charPossessions as $pos) {
             $loc = $pos['locations'][$config ?? 0] ?? $pos['location'] ?? EquipmentManager::LOCATION_STOWED;
             if ($loc === EquipmentManager::LOCATION_EQUIPPED) {
-                $traitsStr = EquipmentManager::resolveItemTraits($pos);
+                $traitsStr = $pos['resolved_traits'] ?? EquipmentManager::resolveItemTraits($pos);
                 $pTraits = TraitEvaluator::parse($traitsStr);
                 foreach ($pTraits as $pt) {
                     if ($pt['type'] === 'Implement' || $pt['type'] === 'Focus') {
@@ -2878,6 +2888,7 @@ class EntityEngine
         $resolvedSpells = [];
         $rawSpells = is_object($e) ? ($e->Spells ?? $e->KnownSpells ?? null) : ($e['Spells'] ?? $e['KnownSpells'] ?? null);
         if (!empty($rawSpells)) {
+            $spellIdsToLoad = [];
             if (is_array($rawSpells)) {
                 if (isset($rawSpells[0]) && is_array($rawSpells[0])) {
                     $resolvedSpells = $rawSpells;
@@ -2885,19 +2896,7 @@ class EntityEngine
                     foreach ($rawSpells as $k => $v) {
                         $sId = is_numeric($k) && !is_numeric($v) ? (int)$k : (int)$v;
                         if ($sId > 0) {
-                            $spRow = DB::table('ref_spells')->where('ID', $sId)->first();
-                            if ($spRow) {
-                                $resolvedSpells[] = [
-                                    'id' => (int)$spRow->ID,
-                                    'name' => $spRow->Name,
-                                    'cost' => $spRow->Cost,
-                                    'skills' => $spRow->Skills,
-                                    'descriptors' => $spRow->Descriptors,
-                                    'range' => $spRow->Range,
-                                    'duration' => $spRow->Duration,
-                                    'frequency' => (int)($spRow->Frequency ?? 5),
-                                ];
-                            }
+                            $spellIdsToLoad[] = $sId;
                         }
                     }
                 }
@@ -2907,20 +2906,28 @@ class EntityEngine
                     foreach ($decoded as $k => $v) {
                         $sId = is_numeric($k) && !is_numeric($v) ? (int)$k : (int)$v;
                         if ($sId > 0) {
-                            $spRow = DB::table('ref_spells')->where('ID', $sId)->first();
-                            if ($spRow) {
-                                $resolvedSpells[] = [
-                                    'id' => (int)$spRow->ID,
-                                    'name' => $spRow->Name,
-                                    'cost' => $spRow->Cost,
-                                    'skills' => $spRow->Skills,
-                                    'descriptors' => $spRow->Descriptors,
-                                    'range' => $spRow->Range,
-                                    'duration' => $spRow->Duration,
-                                    'frequency' => (int)($spRow->Frequency ?? 5),
-                                ];
-                            }
+                            $spellIdsToLoad[] = $sId;
                         }
+                    }
+                }
+            }
+
+            if (!empty($spellIdsToLoad)) {
+                $uniqueIds = array_values(array_unique($spellIdsToLoad));
+                $spRows = DB::table('ref_spells')->whereIn('ID', $uniqueIds)->get()->keyBy('ID');
+                foreach ($spellIdsToLoad as $sId) {
+                    $spRow = $spRows[$sId] ?? null;
+                    if ($spRow) {
+                        $resolvedSpells[] = [
+                            'id' => (int)$spRow->ID,
+                            'name' => $spRow->Name,
+                            'cost' => $spRow->Cost,
+                            'skills' => $spRow->Skills,
+                            'descriptors' => $spRow->Descriptors,
+                            'range' => $spRow->Range,
+                            'duration' => $spRow->Duration,
+                            'frequency' => (int)($spRow->Frequency ?? 5),
+                        ];
                     }
                 }
             }
@@ -2941,7 +2948,7 @@ class EntityEngine
                 'is_shapechanged' => $isShapechanged,
                 'shape_grade' => $shapeGrade,
                 'race_name' => $race['Name'] ?? 'Humanoid',
-                'race_name_informal' => $race['NameInformal'] ?: ($race['Name'] ?? 'Humanoid'),
+                'race_name_informal' => !empty($race['NameInformal']) ? $race['NameInformal'] : ($race['Name'] ?? 'Humanoid'),
                 'creature_subtype_name' => $subtype['Name'] ?? 'Humanoid',
                 'template_ids' => $templateIds,
                 'template_names_informal' => !empty($templateIds) ? collect($templateIds)->map(fn($tId) => self::$templatesCache[$tId]['NameInformal'] ?? self::$templatesCache[$tId]['Name'] ?? "Template #$tId")->join(', ') : 'None',
@@ -3882,7 +3889,7 @@ class EntityEngine
             return \ModifyDie($dieStr, $steps);
         }
 
-        $idx = strpos($dieStr, 'd');
+        $idx = stripos($dieStr, 'd');
         $n = $idx <= 0 ? 1 : (int) substr($dieStr, 0, $idx);
         $d = (int) substr($dieStr, $idx + 1);
 
@@ -4683,7 +4690,7 @@ class EntityEngine
 
         // Default brief format
         $desc = (string)$qual;
-        if ($typeParam && $typeParam !== 'nil') {
+        if ($typeParam && strtolower((string)$typeParam) !== 'nil') {
             $desc .= " ({$typeParam})";
         }
         if ($val !== '' && $val !== null) {
@@ -4699,12 +4706,14 @@ class EntityEngine
     public static function calculateHitProbNormal(float $attMod, float $dec, float $critRange = 0.0): float
     {
         if ($dec <= $attMod) {
-            return (1.0 + $attMod - $dec) / 400.0 + (18.0 - max($critRange, $attMod - $dec)) / 20.0;
+            $raw = (1.0 + $attMod - $dec) / 400.0 + (18.0 - max($critRange, $attMod - $dec)) / 20.0;
+        } elseif ($dec <= $attMod + 20.0) {
+            $raw = max(0.0, ((19.0 - $critRange) + $attMod - $dec)) / 20.0 + (1.0 + $critRange) * (-1.0 - $attMod + $dec) / 400.0;
+        } else {
+            $raw = (1.0 + $critRange) * (40.0 + $attMod - $dec) / 400.0;
         }
-        if ($dec <= $attMod + 20.0) {
-            return max(0.0, ((19.0 - $critRange) + $attMod - $dec)) / 20.0 + (1.0 + $critRange) * (-1.0 - $attMod + $dec) / 400.0;
-        }
-        return (1.0 + $critRange) * (40.0 + $attMod - $dec) / 400.0;
+        $crit = self::calculateHitProbCrit($attMod, $dec, $critRange);
+        return max(0.0, min(1.0 - $crit, $raw));
     }
 
     /**
@@ -4713,12 +4722,13 @@ class EntityEngine
     public static function calculateHitProbCrit(float $attMod, float $dec, float $critRange = 0.0): float
     {
         if ($dec <= $attMod) {
-            return (1.0 + max($critRange, $attMod - $dec)) / 20.0;
+            $raw = (1.0 + max($critRange, $attMod - $dec)) / 20.0;
+        } elseif ($dec <= $attMod + 20.0) {
+            $raw = (1.0 + $critRange) * (21.0 + $attMod - $dec) / 400.0;
+        } else {
+            $raw = 0.0;
         }
-        if ($dec <= $attMod + 20.0) {
-            return (1.0 + $critRange) * (21.0 + $attMod - $dec) / 400.0;
-        }
-        return 0.0;
+        return max(0.0, min(1.0, $raw));
     }
 
     /**
@@ -4731,15 +4741,15 @@ class EntityEngine
         foreach ($weapons as $w) {
             $sizeDiff = (int)($w['size_diff'] ?? $w['size_offset'] ?? 0);
             $attSpd = (int)($w['att_spd_mod'] ?? $w['att_spd'] ?? 0);
-            $ap += max(5, 8 + $creatureSize + $sizeDiff) - $attSpd;
+            $ap += max(4, max(5, 8 + $creatureSize + $sizeDiff) - $attSpd);
         }
-        $discount = match ($numWeaps) {
-            2 => -2,
-            3 => -4,
-            4 => -6,
-            5 => -9,
-            6 => -12,
-            7 => -16,
+        $discount = match (true) {
+            $numWeaps === 2 => -2,
+            $numWeaps === 3 => -4,
+            $numWeaps === 4 => -6,
+            $numWeaps === 5 => -9,
+            $numWeaps === 6 => -12,
+            $numWeaps >= 7 => -16,
             default => 0,
         };
         return max(4, $ap + $discount);
@@ -4763,8 +4773,16 @@ class EntityEngine
         if (!empty($weapons)) {
             $w0 = $weapons[0];
             if (count($weapons) === 1) {
-                // Single weapon wielded: check if versatile/2H
-                $is2H = !empty($w0['badges']['2H']) || (isset($w0['slot']) && $w0['slot'] === 'two_hand') || empty($w0['badges']['Shield']);
+                // Single weapon wielded: check if two-handed or versatile (size >= creature size, or Hand-and-a-Half, or two_hand slot)
+                $badges = is_array($w0['badges'] ?? null) ? $w0['badges'] : [];
+                $w0Size = (int)($w0['size'] ?? ($currentSizeId - 1));
+                $isShieldItem = str_contains(strtolower((string)($w0['name'] ?? '')), 'shield') || in_array('Shield', $badges, true);
+                $is2H = !$isShieldItem && (
+                    in_array('2H', $badges, true)
+                    || in_array('Hand-and-a-Half', $badges, true)
+                    || (isset($w0['slot']) && $w0['slot'] === 'two_hand')
+                    || (empty($w0['is_ranged']) && $w0Size >= $currentSizeId)
+                );
                 $wAtt = $is2H ? (float)$w0['two_handed']['attack_bonus'] : (float)$w0['one_handed']['attack_bonus'];
                 $wDmg = $is2H ? (float)$w0['two_handed']['avg_damage'] : (float)$w0['one_handed']['avg_damage'];
                 $critRng = (float)max(0, 20 - (int)($w0['crit_range'] ?? 20));
@@ -5249,7 +5267,8 @@ class EntityEngine
         $possessions = [];
 
         if ($equipMode === 'level' && $primaryClassConfigId > 0) {
-            $loadout = \App\Services\ItemGeneration\EquipmentBlueprintService::generateLoadout($lvl, $primaryClassConfigId, true);
+            $equipLevel = max(1, count($classIds) + $racialLvl);
+            $loadout = \App\Services\ItemGeneration\EquipmentBlueprintService::generateLoadout($equipLevel, $primaryClassConfigId, true);
             foreach ($loadout['items'] ?? [] as $it) {
                 $refId = (int)($it['item_id'] ?? $it['ref_id'] ?? 0);
                 if ($refId === 0 && isset($it['entity']) && is_object($it['entity'])) {
@@ -5681,7 +5700,10 @@ class EntityEngine
 
         $classStr = '';
         if (!empty($rawEntity['Classes'])) {
-            $classCounts = array_count_values($rawEntity['Classes']);
+            $parsedClasses = is_array($rawEntity['Classes'])
+                ? array_values(array_filter(array_map('intval', $rawEntity['Classes'])))
+                : self::parseClassIds($rawEntity['Classes']);
+            $classCounts = array_count_values($parsedClasses);
             $cParts = [];
             foreach (self::$classesCache ?? [] as $clsId => $clsRow) {
                 if (isset($classCounts[$clsId])) {
@@ -5986,8 +6008,8 @@ class EntityEngine
         $spdParts[] = (string)($sp['ground'] ?? 0);
         if (($sp['fly'] ?? 0) > 0) $spdParts[] = "Fly " . $sp['fly'];
         if (($sp['swim'] ?? 0) > 0) $spdParts[] = "Swim " . $sp['swim'];
-        if (($sp['burrow'] ?? 0) > 0) $spdParts[] = "Burrow " . $sp['burrow'];
-        if (($sp['climb'] ?? 0) > 0) $spdParts[] = "Climb " . $sp['climb'];
+        if (($sp['burrow'] ?? $sp['burrow_mult'] ?? 0) > 0) $spdParts[] = "Burrow " . ($sp['burrow'] ?? $sp['burrow_mult']);
+        if (($sp['climb'] ?? $sp['climb_mult'] ?? 0) > 0) $spdParts[] = "Climb " . ($sp['climb'] ?? $sp['climb_mult']);
         $spdStr = implode(', ', $spdParts);
 
         $skillLevels = $calc['skills'] ?? $calc['skill_ranks'] ?? [];

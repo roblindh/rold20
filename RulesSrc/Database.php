@@ -153,13 +153,20 @@ class Database
      */
     public function execute($query, $params = [])
     {
+        if ($this->pdo === null && class_exists('\Illuminate\Support\Facades\DB')) {
+            try {
+                $this->pdo = \Illuminate\Support\Facades\DB::connection()->getPdo();
+            } catch (\Throwable $e) {
+                // Ignore if Laravel DB is not bootstrapped
+            }
+        }
         try {
             $stmt = $this->pdo->prepare($query);
             $stmt->execute($params);
             $this->lastStatement = $stmt;
             return $stmt->rowCount();
         } catch (PDOException $e) {
-            throw new Exception("Execute error: " . $e->getMessage() . "\nQuery: " . $query);
+            throw new Exception("Execute error: " . $e->getMessage());
         }
     }
 

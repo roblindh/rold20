@@ -17,7 +17,7 @@
 
 <h3 id="CombatSequence">Encounter Sequence</h3>
 <p>
-    An encounter begins as soon as one or more participating groups become aware of another party (or both become mutually aware). Initial encounter distance is determined by terrain, lighting, line of sight, and <a href="/rules/skills#Perception">Perception</a> checks.
+    An encounter begins as soon as one or more participating groups become aware of another party (or both become mutually aware). Initial encounter distance is determined by terrain, lighting, line of sight, and <a href="/reference/skills/Perception">Perception</a> checks.
 </p>
 <p>
     When tactical timekeeping and action ordering become necessary, all combatants roll for <a href="#Initiative">Initiative</a>, and the encounter proceeds round by round according to this sequence:

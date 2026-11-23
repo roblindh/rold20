@@ -60,7 +60,7 @@
 </div>
 
 <p>
-    Weapons deal damage to the target's Hit Points (HP) or Stamina Points (SP), as listed in the <a href="/reference/items">Equipment Compendium</a> or creature statistics. An attacker may choose to convert lethal damage (HP) to non-lethal fatigue damage (SP), or vice versa, at a <strong>-4 attack penalty</strong>. Converting lethal damage to SP also converts the damage type to <strong>Blunt (B)</strong>.
+    Weapons deal damage to the target's Hit Points (HP) or Stamina Points (SP), as listed in the <a href="/reference/equipment">Equipment Compendium</a> or creature statistics. An attacker may choose to convert lethal damage (HP) to non-lethal fatigue damage (SP), or vice versa, at a <strong>-4 attack penalty</strong>. Converting lethal damage to SP also converts the damage type to <strong>Blunt (B)</strong>.
 </p>
 <ul class="space-y-1.5 my-2">
     <li><strong>Strength Modifier:</strong> Strength modifies the damage of melee weapons, thrown weapons, and heavy composite bows. Wielding a weapon with two hands increases the applied Strength modifier by <strong>+2</strong>. A Strength bonus cannot exceed the maximum possible roll on the weapon's base damage dice (for example, a dagger with base 1d4 damage can receive at most a +4 Strength modifier; a greatsword with base 2d6 damage can receive up to +12).</li>

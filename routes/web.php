@@ -11,10 +11,10 @@ use App\Http\Controllers\AuthController;
 
 // Authentication Routes
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
-Route::post('/login', [AuthController::class, 'login']);
+Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:15,1');
 Route::get('/register', [AuthController::class, 'showRegisterForm'])->name('register');
-Route::post('/register', [AuthController::class, 'register']);
-Route::match(['get', 'post'], '/logout', [AuthController::class, 'logout'])->name('logout');
+Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:10,1');
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 // Home redirect / intro
 Route::get('/', [RulesController::class, 'intro'])->name('home');
@@ -77,7 +77,7 @@ Route::prefix('reference')->name('reference.')->group(function () {
     Route::get('/poisons', fn() => redirect('/reference/other?type=3'));
     Route::get('/diseases', fn() => redirect('/reference/other?type=4'));
     Route::get('/drugs', fn() => redirect('/reference/other?type=6'));
-    Route::get('/organizations', [ReferenceController::class, 'other']);
+    Route::get('/organizations', fn() => redirect('/reference/other?type=org'));
 });
 
 // Generator & Management Utilities
@@ -91,40 +91,40 @@ Route::prefix('utilities')->name('utilities.')->group(function () {
     Route::post('/character-generator/calculate-preview', [UtilityController::class, 'calculatePreview'])->name('chargen.preview');
     Route::post('/chargen/preview', [UtilityController::class, 'calculatePreview']);
 
-    Route::get('/character-viewer/{id?}', [UtilityController::class, 'characterViewer'])->name('charview');
-    Route::get('/charview/{id?}', [UtilityController::class, 'characterViewer']);
-    Route::post('/character-viewer/{id}/level-up', [UtilityController::class, 'levelUpCharacter'])->name('charview.levelup');
-    Route::post('/charview/{id}/level-up', [UtilityController::class, 'levelUpCharacter']);
-    Route::post('/character-viewer/{id}/modify-profile', [UtilityController::class, 'modifyCharacterProfile'])->name('charview.modify');
-    Route::post('/charview/{id}/modify-profile', [UtilityController::class, 'modifyCharacterProfile']);
-    Route::post('/character-viewer/{id}/trade', [UtilityController::class, 'tradePartyAssets'])->name('charview.trade');
-    Route::post('/charview/{id}/trade', [UtilityController::class, 'tradePartyAssets']);
-    Route::post('/character-viewer/{id}/buy-items', [UtilityController::class, 'buyCharacterItems'])->name('charview.buy-items');
-    Route::post('/charview/{id}/buy-items', [UtilityController::class, 'buyCharacterItems']);
-    Route::post('/character-viewer/{id}/sell-items', [UtilityController::class, 'sellCharacterItems'])->name('charview.sell-items');
-    Route::post('/charview/{id}/sell-items', [UtilityController::class, 'sellCharacterItems']);
+    Route::get('/character-viewer/{id?}', [UtilityController::class, 'characterViewer'])->whereNumber('id')->name('charview');
+    Route::get('/charview/{id?}', [UtilityController::class, 'characterViewer'])->whereNumber('id');
+    Route::post('/character-viewer/{id}/level-up', [UtilityController::class, 'levelUpCharacter'])->whereNumber('id')->name('charview.levelup');
+    Route::post('/charview/{id}/level-up', [UtilityController::class, 'levelUpCharacter'])->whereNumber('id');
+    Route::post('/character-viewer/{id}/modify-profile', [UtilityController::class, 'modifyCharacterProfile'])->whereNumber('id')->name('charview.modify');
+    Route::post('/charview/{id}/modify-profile', [UtilityController::class, 'modifyCharacterProfile'])->whereNumber('id');
+    Route::post('/character-viewer/{id}/trade', [UtilityController::class, 'tradePartyAssets'])->whereNumber('id')->name('charview.trade');
+    Route::post('/charview/{id}/trade', [UtilityController::class, 'tradePartyAssets'])->whereNumber('id');
+    Route::post('/character-viewer/{id}/buy-items', [UtilityController::class, 'buyCharacterItems'])->whereNumber('id')->name('charview.buy-items');
+    Route::post('/charview/{id}/buy-items', [UtilityController::class, 'buyCharacterItems'])->whereNumber('id');
+    Route::post('/character-viewer/{id}/sell-items', [UtilityController::class, 'sellCharacterItems'])->whereNumber('id')->name('charview.sell-items');
+    Route::post('/charview/{id}/sell-items', [UtilityController::class, 'sellCharacterItems'])->whereNumber('id');
     Route::post('/character-viewer/preview-commission-item', [UtilityController::class, 'previewCommissionItem'])->name('charview.preview-commission-item');
     Route::post('/charview/preview-commission-item', [UtilityController::class, 'previewCommissionItem']);
-    Route::post('/character-viewer/{id}/equipment/placement', [UtilityController::class, 'updateEquipmentPlacement'])->name('charview.equipment.placement');
-    Route::post('/charview/{id}/equipment/placement', [UtilityController::class, 'updateEquipmentPlacement']);
-    Route::post('/character-viewer/{id}/manage-equipment', [UtilityController::class, 'manageCharacterEquipment'])->name('charview.manage-equipment');
-    Route::post('/charview/{id}/manage-equipment', [UtilityController::class, 'manageCharacterEquipment']);
-    Route::post('/character-viewer/{id}/learn-spells', [UtilityController::class, 'learnCharacterSpells'])->name('charview.learn-spells');
-    Route::post('/charview/{id}/learn-spells', [UtilityController::class, 'learnCharacterSpells']);
-    Route::post('/character-viewer/{id}/generate-portraits', [UtilityController::class, 'generateCharacterPortraits'])->name('charview.generate-portraits');
-    Route::post('/charview/{id}/generate-portraits', [UtilityController::class, 'generateCharacterPortraits']);
-    Route::post('/character-viewer/{id}/save-portrait', [UtilityController::class, 'saveCharacterPortrait'])->name('charview.save-portrait');
-    Route::post('/charview/{id}/save-portrait', [UtilityController::class, 'saveCharacterPortrait']);
-    Route::post('/character-viewer/{id}/upload-portrait', [UtilityController::class, 'uploadCharacterPortrait'])->name('charview.upload-portrait');
-    Route::post('/charview/{id}/upload-portrait', [UtilityController::class, 'uploadCharacterPortrait']);
-    Route::post('/character-viewer/{id}/save-portrait-url', [UtilityController::class, 'saveCharacterPortraitUrl'])->name('charview.save-portrait-url');
-    Route::post('/charview/{id}/save-portrait-url', [UtilityController::class, 'saveCharacterPortraitUrl']);
-    Route::post('/character-viewer/{id}/companions/call', [UtilityController::class, 'callCompanion'])->name('charview.companions.call');
-    Route::post('/charview/{id}/companions/call', [UtilityController::class, 'callCompanion']);
-    Route::post('/character-viewer/{id}/companions/dismiss', [UtilityController::class, 'dismissCompanion'])->name('charview.companions.dismiss');
-    Route::post('/charview/{id}/companions/dismiss', [UtilityController::class, 'dismissCompanion']);
-    Route::post('/character-viewer/{id}/companions/preview', [UtilityController::class, 'previewCompanion'])->name('charview.companions.preview');
-    Route::post('/charview/{id}/companions/preview', [UtilityController::class, 'previewCompanion']);
+    Route::post('/character-viewer/{id}/equipment/placement', [UtilityController::class, 'updateEquipmentPlacement'])->whereNumber('id')->name('charview.equipment.placement');
+    Route::post('/charview/{id}/equipment/placement', [UtilityController::class, 'updateEquipmentPlacement'])->whereNumber('id');
+    Route::post('/character-viewer/{id}/manage-equipment', [UtilityController::class, 'manageCharacterEquipment'])->whereNumber('id')->name('charview.manage-equipment');
+    Route::post('/charview/{id}/manage-equipment', [UtilityController::class, 'manageCharacterEquipment'])->whereNumber('id');
+    Route::post('/character-viewer/{id}/learn-spells', [UtilityController::class, 'learnCharacterSpells'])->whereNumber('id')->name('charview.learn-spells');
+    Route::post('/charview/{id}/learn-spells', [UtilityController::class, 'learnCharacterSpells'])->whereNumber('id');
+    Route::post('/character-viewer/{id}/generate-portraits', [UtilityController::class, 'generateCharacterPortraits'])->whereNumber('id')->middleware('throttle:10,1')->name('charview.generate-portraits');
+    Route::post('/charview/{id}/generate-portraits', [UtilityController::class, 'generateCharacterPortraits'])->whereNumber('id')->middleware('throttle:10,1');
+    Route::post('/character-viewer/{id}/save-portrait', [UtilityController::class, 'saveCharacterPortrait'])->whereNumber('id')->name('charview.save-portrait');
+    Route::post('/charview/{id}/save-portrait', [UtilityController::class, 'saveCharacterPortrait'])->whereNumber('id');
+    Route::post('/character-viewer/{id}/upload-portrait', [UtilityController::class, 'uploadCharacterPortrait'])->whereNumber('id')->name('charview.upload-portrait');
+    Route::post('/charview/{id}/upload-portrait', [UtilityController::class, 'uploadCharacterPortrait'])->whereNumber('id');
+    Route::post('/character-viewer/{id}/save-portrait-url', [UtilityController::class, 'saveCharacterPortraitUrl'])->whereNumber('id')->name('charview.save-portrait-url');
+    Route::post('/charview/{id}/save-portrait-url', [UtilityController::class, 'saveCharacterPortraitUrl'])->whereNumber('id');
+    Route::post('/character-viewer/{id}/companions/call', [UtilityController::class, 'callCompanion'])->whereNumber('id')->name('charview.companions.call');
+    Route::post('/charview/{id}/companions/call', [UtilityController::class, 'callCompanion'])->whereNumber('id');
+    Route::post('/character-viewer/{id}/companions/dismiss', [UtilityController::class, 'dismissCompanion'])->whereNumber('id')->name('charview.companions.dismiss');
+    Route::post('/charview/{id}/companions/dismiss', [UtilityController::class, 'dismissCompanion'])->whereNumber('id');
+    Route::post('/character-viewer/{id}/companions/preview', [UtilityController::class, 'previewCompanion'])->whereNumber('id')->name('charview.companions.preview');
+    Route::post('/charview/{id}/companions/preview', [UtilityController::class, 'previewCompanion'])->whereNumber('id');
 
     Route::get('/npc-generator', [UtilityController::class, 'npcGenerator'])->name('npcgen');
     Route::get('/npcgen', [UtilityController::class, 'npcGenerator']);
@@ -172,28 +172,28 @@ Route::prefix('utilities')->name('utilities.')->group(function () {
 
     Route::get('/campaign', [UtilityController::class, 'campaign'])->name('campaign');
     Route::post('/campaign/create', [UtilityController::class, 'createCampaign'])->name('campaign.create');
-    Route::post('/campaign/{id}/update', [UtilityController::class, 'updateCampaign'])->name('campaign.update');
-    Route::post('/campaign/{id}/update-party-location', [UtilityController::class, 'updatePartyLocation'])->name('campaign.update-party-location');
-    Route::post('/campaign/{id}/delete', [UtilityController::class, 'deleteCampaign'])->name('campaign.delete');
-    Route::post('/campaign/{id}/add-character', [UtilityController::class, 'addCharacterToCampaign'])->name('campaign.add-character');
-    Route::post('/campaign/{id}/remove-character', [UtilityController::class, 'removeCharacterFromCampaign'])->name('campaign.remove-character');
-    Route::post('/campaign/{id}/vault/remove', [UtilityController::class, 'removeVaultItemFromCampaign'])->name('campaign.vault.remove');
-    Route::post('/campaign/{id}/vault/sell', [UtilityController::class, 'sellVaultItems'])->name('campaign.vault.sell');
-    Route::post('/campaign/{id}/award', [UtilityController::class, 'awardCampaign'])->name('campaign.award');
+    Route::post('/campaign/{id}/update', [UtilityController::class, 'updateCampaign'])->whereNumber('id')->name('campaign.update');
+    Route::post('/campaign/{id}/update-party-location', [UtilityController::class, 'updatePartyLocation'])->whereNumber('id')->name('campaign.update-party-location');
+    Route::post('/campaign/{id}/delete', [UtilityController::class, 'deleteCampaign'])->whereNumber('id')->name('campaign.delete');
+    Route::post('/campaign/{id}/add-character', [UtilityController::class, 'addCharacterToCampaign'])->whereNumber('id')->name('campaign.add-character');
+    Route::post('/campaign/{id}/remove-character', [UtilityController::class, 'removeCharacterFromCampaign'])->whereNumber('id')->name('campaign.remove-character');
+    Route::post('/campaign/{id}/vault/remove', [UtilityController::class, 'removeVaultItemFromCampaign'])->whereNumber('id')->name('campaign.vault.remove');
+    Route::post('/campaign/{id}/vault/sell', [UtilityController::class, 'sellVaultItems'])->whereNumber('id')->name('campaign.vault.sell');
+    Route::post('/campaign/{id}/award', [UtilityController::class, 'awardCampaign'])->whereNumber('id')->name('campaign.award');
 
     // Campaign Hierarchy CRUD endpoints
-    Route::get('/campaign/{id}/hierarchy', [UtilityController::class, 'getCampaignHierarchyData'])->name('campaign.hierarchy');
-    Route::post('/campaign/{id}/adventures/create', [UtilityController::class, 'createCampaignAdventure'])->name('campaign.adventures.create');
-    Route::post('/campaign/{id}/adventures/{advId}/update', [UtilityController::class, 'updateCampaignAdventure'])->name('campaign.adventures.update');
-    Route::post('/campaign/{id}/adventures/{advId}/delete', [UtilityController::class, 'deleteCampaignAdventure'])->name('campaign.adventures.delete');
+    Route::get('/campaign/{id}/hierarchy', [UtilityController::class, 'getCampaignHierarchyData'])->whereNumber('id')->name('campaign.hierarchy');
+    Route::post('/campaign/{id}/adventures/create', [UtilityController::class, 'createCampaignAdventure'])->whereNumber('id')->name('campaign.adventures.create');
+    Route::post('/campaign/{id}/adventures/{advId}/update', [UtilityController::class, 'updateCampaignAdventure'])->whereNumber(['id', 'advId'])->name('campaign.adventures.update');
+    Route::post('/campaign/{id}/adventures/{advId}/delete', [UtilityController::class, 'deleteCampaignAdventure'])->whereNumber(['id', 'advId'])->name('campaign.adventures.delete');
     
-    Route::post('/campaign/{id}/encounters/create', [UtilityController::class, 'createCampaignEncounter'])->name('campaign.encounters.create');
-    Route::post('/campaign/{id}/encounters/{encId}/update', [UtilityController::class, 'updateCampaignEncounter'])->name('campaign.encounters.update');
-    Route::post('/campaign/{id}/encounters/{encId}/delete', [UtilityController::class, 'deleteCampaignEncounter'])->name('campaign.encounters.delete');
+    Route::post('/campaign/{id}/encounters/create', [UtilityController::class, 'createCampaignEncounter'])->whereNumber('id')->name('campaign.encounters.create');
+    Route::post('/campaign/{id}/encounters/{encId}/update', [UtilityController::class, 'updateCampaignEncounter'])->whereNumber(['id', 'encId'])->name('campaign.encounters.update');
+    Route::post('/campaign/{id}/encounters/{encId}/delete', [UtilityController::class, 'deleteCampaignEncounter'])->whereNumber(['id', 'encId'])->name('campaign.encounters.delete');
 
-    Route::post('/campaign/{id}/locations/create', [UtilityController::class, 'createCampaignLocation'])->name('campaign.locations.create');
-    Route::post('/campaign/{id}/locations/{locId}/update', [UtilityController::class, 'updateCampaignLocation'])->name('campaign.locations.update');
-    Route::post('/campaign/{id}/locations/{locId}/delete', [UtilityController::class, 'deleteCampaignLocation'])->name('campaign.locations.delete');
+    Route::post('/campaign/{id}/locations/create', [UtilityController::class, 'createCampaignLocation'])->whereNumber('id')->name('campaign.locations.create');
+    Route::post('/campaign/{id}/locations/{locId}/update', [UtilityController::class, 'updateCampaignLocation'])->whereNumber(['id', 'locId'])->name('campaign.locations.update');
+    Route::post('/campaign/{id}/locations/{locId}/delete', [UtilityController::class, 'deleteCampaignLocation'])->whereNumber(['id', 'locId'])->name('campaign.locations.delete');
 
     // Procedural Generator endpoints
     Route::post('/generator/name', [UtilityController::class, 'generateProceduralName'])->name('generator.name');
@@ -232,15 +232,11 @@ Route::post('/treasure-generator/roll', [UtilityController::class, 'rollTreasure
 Route::post('/treasuregen/roll', [UtilityController::class, 'rollTreasure']);
 Route::post('/treasure-generator/distribute', [UtilityController::class, 'distributeHoardLoot']);
 Route::post('/treasuregen/distribute', [UtilityController::class, 'distributeHoardLoot']);
-Route::post('/campaign/{id}/update-party-location', [UtilityController::class, 'updatePartyLocation']);
-Route::post('/campaign/{id}/update', [UtilityController::class, 'updateCampaign']);
+Route::post('/campaign/{id}/update-party-location', [UtilityController::class, 'updatePartyLocation'])->whereNumber('id');
+Route::post('/campaign/{id}/update', [UtilityController::class, 'updateCampaign'])->whereNumber('id');
 
 // Search endpoints
 Route::get('/search', [SearchController::class, 'search'])->name('search');
-Route::get('/api/search/suggestions', [SearchController::class, 'suggestions'])->name('api.search.suggestions');
-
-// Expression Calculator endpoint for interactive dice roller footer
-Route::post('/api/calculator/evaluate', [UtilityController::class, 'evaluateExpression'])->name('api.calculator.evaluate');
 
 // Balance Analysis utility
 Route::get('/analysis', [AnalysisController::class, 'index'])->name('analysis');
@@ -250,7 +246,7 @@ Route::get('/analysis/graph-data', [AnalysisController::class, 'getGraphDataAjax
 Route::get('/utilities/combat-simulator', [CombatSimulatorController::class, 'index'])->name('utilities.combat_simulator');
 Route::get('/combat-simulator', [CombatSimulatorController::class, 'index']);
 Route::post('/utilities/combat-simulator/entity-info', [CombatSimulatorController::class, 'getEntityInfo'])->name('utilities.combat_simulator.entity_info');
-Route::post('/utilities/combat-simulator/simulate', [CombatSimulatorController::class, 'simulate'])->name('utilities.combat_simulator.simulate');
+Route::post('/utilities/combat-simulator/simulate', [CombatSimulatorController::class, 'simulate'])->middleware('throttle:30,1')->name('utilities.combat_simulator.simulate');
 
 // Legacy AJAX script endpoints
 Route::get('/scripts/getstatblock.php', [ReferenceController::class, 'creatureStatBlockLegacy']);
@@ -296,6 +292,11 @@ foreach ($legacyRedirects as $oldUrl => $newUrl) {
 
 // Administrative Maintenance Route to clear compiled views and config cache inside Docker container
 Route::get('/clear-cache', function () {
+    $user = \Illuminate\Support\Facades\Auth::user();
+    if (!app()->environment('local', 'testing') && (!$user || !$user->isGM())) {
+        abort(403, 'Unauthorized: GM privileges required to clear application cache.');
+    }
+
     try {
         \Illuminate\Support\Facades\Artisan::call('config:clear');
         \Illuminate\Support\Facades\Artisan::call('view:clear');

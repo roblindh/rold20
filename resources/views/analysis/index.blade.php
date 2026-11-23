@@ -351,35 +351,35 @@ function analysisApp() {
     <!-- 5 Top Summary Metric Cards -->
     <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
         <!-- 1. Target Combat Length -->
-        <div class="bg-white border border-slate-200 rounded-xl p-3 sm:p-3.5 shadow-2xs">
+        <div class="bg-white border border-slate-200 rounded-xl p-3 sm:p-3.5 shadow-sm">
             <div class="text-[10px] sm:text-[11px] uppercase font-bold text-slate-500 tracking-wider">Target Combat Length</div>
             <div class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">3 – 5 rounds</div>
             <p class="text-[11px] text-slate-500 mt-0.5 leading-snug">1v1 between opponents of same level.</p>
         </div>
 
         <!-- 2. Damage / AP (Level 1-5) -->
-        <div class="bg-white border border-slate-200 rounded-xl p-3 sm:p-3.5 shadow-2xs">
+        <div class="bg-white border border-slate-200 rounded-xl p-3 sm:p-3.5 shadow-sm">
             <div class="text-[10px] sm:text-[11px] uppercase font-bold text-slate-500 tracking-wider">Damage / AP (level 1-5)</div>
             <div class="text-lg sm:text-xl font-extrabold text-indigo-600 mt-0.5">1.5 – 2.5 <span class="text-xs font-semibold text-indigo-500">HP/AP</span></div>
             <p class="text-[11px] text-slate-500 mt-0.5 leading-snug">Baseline single-target attack.</p>
         </div>
 
         <!-- 3. Damage / AP (Level 6-10) -->
-        <div class="bg-white border border-slate-200 rounded-xl p-3 sm:p-3.5 shadow-2xs">
+        <div class="bg-white border border-slate-200 rounded-xl p-3 sm:p-3.5 shadow-sm">
             <div class="text-[10px] sm:text-[11px] uppercase font-bold text-slate-500 tracking-wider">Damage / AP (level 6-10)</div>
             <div class="text-lg sm:text-xl font-extrabold text-blue-600 mt-0.5">2.5 – 3 <span class="text-xs font-semibold text-blue-500">HP/AP</span></div>
             <p class="text-[11px] text-slate-500 mt-0.5 leading-snug">Baseline single-target attack.</p>
         </div>
 
         <!-- 4. Damage / AP (Level 11-20) -->
-        <div class="bg-white border border-slate-200 rounded-xl p-3 sm:p-3.5 shadow-2xs">
+        <div class="bg-white border border-slate-200 rounded-xl p-3 sm:p-3.5 shadow-sm">
             <div class="text-[10px] sm:text-[11px] uppercase font-bold text-slate-500 tracking-wider">Damage / AP (level 11-20)</div>
             <div class="text-lg sm:text-xl font-extrabold text-purple-600 mt-0.5">3 – 3.5 <span class="text-xs font-semibold text-purple-500">HP/AP</span></div>
             <p class="text-[11px] text-slate-500 mt-0.5 leading-snug">Baseline single-target attack.</p>
         </div>
 
         <!-- 5. Average Hit Chance -->
-        <div class="bg-white border border-slate-200 rounded-xl p-3 sm:p-3.5 shadow-2xs col-span-2 sm:col-span-1 lg:col-span-1">
+        <div class="bg-white border border-slate-200 rounded-xl p-3 sm:p-3.5 shadow-sm col-span-2 sm:col-span-1 lg:col-span-1">
             <div class="text-[10px] sm:text-[11px] uppercase font-bold text-slate-500 tracking-wider">Average Hit Chance</div>
             <div class="text-lg sm:text-xl font-extrabold text-emerald-600 mt-0.5">55% – 65%</div>
             <p class="text-[11px] text-slate-500 mt-0.5 leading-snug">Typical opponents of same level.</p>
@@ -388,31 +388,31 @@ function analysisApp() {
 
     <!-- Navigation Tabs -->
     <div class="flex flex-wrap gap-1.5 border-b border-slate-200 pb-2 text-xs font-semibold">
-        <button @click="tab = 'discussion'" :class="tab === 'discussion' ? 'bg-indigo-600 text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'" class="px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 cursor-pointer">
+        <button @click="tab = 'discussion'" :class="tab === 'discussion' ? 'bg-indigo-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'" class="px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 cursor-pointer">
             <span>📜</span> Balancing Discussion & End Goals
         </button>
-        <button @click="tab = 'classes'" :class="tab === 'classes' ? 'bg-indigo-600 text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'" class="px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 cursor-pointer">
+        <button @click="tab = 'classes'" :class="tab === 'classes' ? 'bg-indigo-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'" class="px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 cursor-pointer">
             <span>🛡️</span> Class Comparison
         </button>
-        <button @click="tab = 'creatures'" :class="tab === 'creatures' ? 'bg-indigo-600 text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'" class="px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 cursor-pointer">
+        <button @click="tab = 'creatures'" :class="tab === 'creatures' ? 'bg-indigo-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'" class="px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 cursor-pointer">
             <span>👹</span> Creature Comparison
         </button>
-        <button @click="tab = 'weapons'" :class="tab === 'weapons' ? 'bg-indigo-600 text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'" class="px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 cursor-pointer">
+        <button @click="tab = 'weapons'" :class="tab === 'weapons' ? 'bg-indigo-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'" class="px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 cursor-pointer">
             <span>⚔️</span> Weapon DPR & DPAP
         </button>
-        <button @click="tab = 'weapongraph'" :class="tab === 'weapongraph' ? 'bg-indigo-600 text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'" class="px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 cursor-pointer">
+        <button @click="tab = 'weapongraph'" :class="tab === 'weapongraph' ? 'bg-indigo-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'" class="px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 cursor-pointer">
             <span>📈</span> Weapon DPR Graph
         </button>
-        <button @click="tab = 'spellcost'" :class="tab === 'spellcost' ? 'bg-indigo-600 text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'" class="px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 cursor-pointer">
+        <button @click="tab = 'spellcost'" :class="tab === 'spellcost' ? 'bg-indigo-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'" class="px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 cursor-pointer">
             <span>🔮</span> Spell Cost
         </button>
-        <button @click="tab = 'spelldpr'" :class="tab === 'spelldpr' ? 'bg-indigo-600 text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'" class="px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 cursor-pointer">
+        <button @click="tab = 'spelldpr'" :class="tab === 'spelldpr' ? 'bg-indigo-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'" class="px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 cursor-pointer">
             <span>✨</span> Spell DPR
         </button>
-        <button @click="tab = 'otherspells'" :class="tab === 'otherspells' ? 'bg-indigo-600 text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'" class="px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 cursor-pointer">
+        <button @click="tab = 'otherspells'" :class="tab === 'otherspells' ? 'bg-indigo-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'" class="px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 cursor-pointer">
             <span>⚡</span> Other Spell Balancing
         </button>
-        <button @click="tab = 'math'" :class="tab === 'math' ? 'bg-indigo-600 text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'" class="px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 cursor-pointer">
+        <button @click="tab = 'math'" :class="tab === 'math' ? 'bg-indigo-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'" class="px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 cursor-pointer">
             <span>📐</span> Design Math
         </button>
     </div>
@@ -421,7 +421,7 @@ function analysisApp() {
     <!-- TAB 1: Balancing Discussion and End Goals -->
     <!-- ========================================================================= -->
     <div x-show="tab === 'discussion'" class="space-y-5">
-        <div class="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 shadow-2xs space-y-4 leading-relaxed text-slate-800 text-sm">
+        <div class="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 shadow-sm space-y-4 leading-relaxed text-slate-800 text-sm">
             <h2 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-2 flex items-center gap-2">
                 <span>🎯</span> Balancing Philosophy & Target Benchmarks
             </h2>
@@ -519,7 +519,7 @@ function analysisApp() {
     <!-- TAB 2: Class Comparison -->
     <!-- ========================================================================= -->
     <div x-show="tab === 'classes'" class="space-y-4">
-        <div class="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 shadow-2xs space-y-4">
+        <div class="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 shadow-sm space-y-4">
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-100 pb-3">
                 <div>
                     <h2 class="text-lg font-bold text-slate-900">Standard Human Class Progression Benchmarks</h2>
@@ -530,11 +530,11 @@ function analysisApp() {
                     <!-- Equipment Mode Toggle -->
                     <div class="inline-flex bg-slate-100 p-1 rounded-lg border border-slate-200">
                         <a href="?tab=classes&class_lvl={{ $classLvl ?? 1 }}&equip_mode=basic"
-                           class="px-2.5 py-1 text-xs font-bold rounded-md transition {{ ($equipMode ?? 'basic') === 'basic' ? 'bg-indigo-600 text-white shadow-2xs' : 'text-slate-700 hover:text-slate-900' }}">
+                           class="px-2.5 py-1 text-xs font-bold rounded-md transition {{ ($equipMode ?? 'basic') === 'basic' ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-700 hover:text-slate-900' }}">
                             🛡️ Basic Gear (Baseline)
                         </a>
                         <a href="?tab=classes&class_lvl={{ $classLvl ?? 1 }}&equip_mode=level"
-                           class="px-2.5 py-1 text-xs font-bold rounded-md transition {{ ($equipMode ?? 'basic') === 'level' ? 'bg-indigo-600 text-white shadow-2xs' : 'text-slate-700 hover:text-slate-900' }}">
+                           class="px-2.5 py-1 text-xs font-bold rounded-md transition {{ ($equipMode ?? 'basic') === 'level' ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-700 hover:text-slate-900' }}">
                             ✨ Level-Appropriate (Wealth & Magic)
                         </a>
                     </div>
@@ -544,7 +544,7 @@ function analysisApp() {
                         <span class="text-xs font-bold text-slate-600 mr-1">Level:</span>
                         @foreach([1, 6, 11, 16, 21, 26] as $lvl)
                             <a href="?tab=classes&class_lvl={{ $lvl }}&equip_mode={{ $equipMode ?? 'basic' }}" 
-                               class="px-3 py-1.5 text-xs rounded-lg font-bold transition {{ ($classLvl ?? 1) === $lvl ? 'bg-indigo-600 text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }}">
+                               class="px-3 py-1.5 text-xs rounded-lg font-bold transition {{ ($classLvl ?? 1) === $lvl ? 'bg-indigo-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }}">
                                 Lvl {{ $lvl }}
                             </a>
                         @endforeach
@@ -602,7 +602,7 @@ function analysisApp() {
     <!-- TAB 3: Creature Comparison -->
     <!-- ========================================================================= -->
     <div x-show="tab === 'creatures'" class="space-y-4">
-        <div class="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 shadow-2xs space-y-4">
+        <div class="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 shadow-sm space-y-4">
             <div class="border-b border-slate-100 pb-3">
                 <h2 class="text-lg font-bold text-slate-900">Creature & Monster Benchmarks</h2>
                 <p class="text-xs text-slate-500">Calculated characteristics for 34 average specimens across challenge levels (CL) and sizes without magical equipment or buff spells.</p>
@@ -656,7 +656,7 @@ function analysisApp() {
     <!-- TAB 4: Weapon DPR & DPAP -->
     <!-- ========================================================================= -->
     <div x-show="tab === 'weapons'" class="space-y-4">
-        <div class="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 shadow-2xs space-y-4">
+        <div class="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 shadow-sm space-y-4">
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-100 pb-3">
                 <div>
                     <h2 class="text-lg font-bold text-slate-900">Weapon Combat Damage Analysis</h2>
@@ -667,11 +667,11 @@ function analysisApp() {
                     <!-- Equipment Mode Toggle -->
                     <div class="inline-flex bg-slate-100 p-1 rounded-lg border border-slate-200">
                         <a href="?tab=weapons&weapon_lvl={{ $weaponLvl ?? 1 }}&equip_mode=basic"
-                           class="px-2.5 py-1 text-xs font-bold rounded-md transition {{ ($equipMode ?? 'basic') === 'basic' ? 'bg-indigo-600 text-white shadow-2xs' : 'text-slate-700 hover:text-slate-900' }}">
+                           class="px-2.5 py-1 text-xs font-bold rounded-md transition {{ ($equipMode ?? 'basic') === 'basic' ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-700 hover:text-slate-900' }}">
                             🛡️ Basic Gear
                         </a>
                         <a href="?tab=weapons&weapon_lvl={{ $weaponLvl ?? 1 }}&equip_mode=level"
-                           class="px-2.5 py-1 text-xs font-bold rounded-md transition {{ ($equipMode ?? 'basic') === 'level' ? 'bg-indigo-600 text-white shadow-2xs' : 'text-slate-700 hover:text-slate-900' }}">
+                           class="px-2.5 py-1 text-xs font-bold rounded-md transition {{ ($equipMode ?? 'basic') === 'level' ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-700 hover:text-slate-900' }}">
                             ✨ Level-Appropriate
                         </a>
                     </div>
@@ -679,12 +679,12 @@ function analysisApp() {
                     <!-- Mode Toggle (DPR vs DPAP) -->
                     <div class="inline-flex bg-slate-100 p-1 rounded-lg border border-slate-200">
                         <button type="button" @click="weaponMode = 'dpr'"
-                                :class="weaponMode === 'dpr' ? 'bg-indigo-600 text-white shadow-2xs' : 'text-slate-700 hover:text-slate-900'"
+                                :class="weaponMode === 'dpr' ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-700 hover:text-slate-900'"
                                 class="px-2.5 py-1 text-xs font-bold rounded-md transition cursor-pointer">
                             ⚔️ DPR (per Round)
                         </button>
                         <button type="button" @click="weaponMode = 'dpap'"
-                                :class="weaponMode === 'dpap' ? 'bg-indigo-600 text-white shadow-2xs' : 'text-slate-700 hover:text-slate-900'"
+                                :class="weaponMode === 'dpap' ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-700 hover:text-slate-900'"
                                 class="px-2.5 py-1 text-xs font-bold rounded-md transition cursor-pointer">
                             ⚡ DPAP (per AP)
                         </button>
@@ -695,7 +695,7 @@ function analysisApp() {
                         <span class="text-xs font-bold text-slate-600">Level:</span>
                         @foreach([1, 6, 11, 16, 21, 26] as $lvl)
                             <a href="?tab=weapons&weapon_lvl={{ $lvl }}&equip_mode={{ $equipMode ?? 'basic' }}" 
-                               class="px-2.5 py-1 text-xs rounded-lg font-bold transition {{ ($weaponLvl ?? 1) === $lvl ? 'bg-indigo-600 text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }}">
+                               class="px-2.5 py-1 text-xs rounded-lg font-bold transition {{ ($weaponLvl ?? 1) === $lvl ? 'bg-indigo-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }}">
                                 Lvl {{ $lvl }}
                             </a>
                         @endforeach
@@ -806,7 +806,7 @@ function analysisApp() {
     <!-- TAB 5: Weapon DPR Graph (Levels 1–30) -->
     <!-- ========================================================================= -->
     <div x-show="tab === 'weapongraph'" class="space-y-4">
-        <div class="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 shadow-2xs space-y-4">
+        <div class="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 shadow-sm space-y-4">
             <!-- Header & Mode Controls -->
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-100 pb-3">
                 <div>
@@ -822,11 +822,11 @@ function analysisApp() {
                     <!-- Equipment Mode Toggle -->
                     <div class="inline-flex bg-slate-100 p-1 rounded-lg border border-slate-200">
                         <a href="?tab=weapongraph&weapon_lvl={{ $weaponLvl ?? 1 }}&equip_mode=basic"
-                           class="px-2.5 py-1 text-xs font-bold rounded-md transition {{ ($equipMode ?? 'basic') === 'basic' ? 'bg-indigo-600 text-white shadow-2xs' : 'text-slate-700 hover:text-slate-900' }}">
+                           class="px-2.5 py-1 text-xs font-bold rounded-md transition {{ ($equipMode ?? 'basic') === 'basic' ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-700 hover:text-slate-900' }}">
                             🛡️ Basic Gear
                         </a>
                         <a href="?tab=weapongraph&weapon_lvl={{ $weaponLvl ?? 1 }}&equip_mode=level"
-                           class="px-2.5 py-1 text-xs font-bold rounded-md transition {{ ($equipMode ?? 'basic') === 'level' ? 'bg-indigo-600 text-white shadow-2xs' : 'text-slate-700 hover:text-slate-900' }}">
+                           class="px-2.5 py-1 text-xs font-bold rounded-md transition {{ ($equipMode ?? 'basic') === 'level' ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-700 hover:text-slate-900' }}">
                             ✨ Level-Appropriate
                         </a>
                     </div>
@@ -903,7 +903,7 @@ function analysisApp() {
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2 pt-1 max-h-[160px] overflow-y-auto pr-1">
                     <template x-for="b in (graphMeta.builds || [])" :key="b.id">
                         <label class="flex items-center gap-2 p-1.5 rounded-lg border text-xs cursor-pointer transition select-none"
-                               :class="isBuildSelected(b.id) ? 'bg-white border-slate-300 shadow-2xs' : 'bg-slate-100/60 border-slate-200 text-slate-400 opacity-70'">
+                               :class="isBuildSelected(b.id) ? 'bg-white border-slate-300 shadow-sm' : 'bg-slate-100/60 border-slate-200 text-slate-400 opacity-70'">
                             <input type="checkbox" 
                                    :value="b.id" 
                                    :checked="isBuildSelected(b.id)"
@@ -918,7 +918,7 @@ function analysisApp() {
             </div>
 
             <!-- Chart.js Graph Canvas Container with WIP Loading Overlay -->
-            <div class="bg-white rounded-xl border border-slate-200 p-3 sm:p-4 shadow-2xs relative">
+            <div class="bg-white rounded-xl border border-slate-200 p-3 sm:p-4 shadow-sm relative">
                 <!-- Work-In-Progress Loading Spinner -->
                 <div x-show="graphLoading"
                      x-transition:enter="transition ease-out duration-200"
@@ -927,7 +927,7 @@ function analysisApp() {
                      x-transition:leave="transition ease-in duration-150"
                      x-transition:leave-start="opacity-100"
                      x-transition:leave-end="opacity-0"
-                     class="absolute inset-0 bg-white/85 backdrop-blur-xs flex flex-col items-center justify-center z-20 rounded-xl">
+                     class="absolute inset-0 bg-white/85 backdrop-blur-sm flex flex-col items-center justify-center z-20 rounded-xl">
                     <div class="inline-block animate-spin rounded-full h-9 w-9 border-3 border-indigo-600 border-t-transparent mb-2"></div>
                     <div class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
                         <span>⚔️</span> Simulating DPR Across Levels 1–30...
@@ -941,7 +941,7 @@ function analysisApp() {
             </div>
 
             <!-- Expandable Numerical Data Table -->
-            <div class="border border-slate-200 rounded-xl overflow-hidden bg-white shadow-2xs">
+            <div class="border border-slate-200 rounded-xl overflow-hidden bg-white shadow-sm">
                 <button type="button" @click="showDataTable = !showDataTable" 
                         class="w-full px-4 py-2.5 bg-slate-50 hover:bg-slate-100 text-left text-xs font-bold text-slate-700 flex items-center justify-between transition cursor-pointer">
                     <span class="flex items-center gap-2">
@@ -1006,7 +1006,7 @@ function analysisApp() {
     <!-- TAB 6: Spell Cost -->
     <!-- ========================================================================= -->
     <div x-show="tab === 'spellcost'" class="space-y-4">
-        <div class="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 shadow-2xs space-y-4">
+        <div class="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 shadow-sm space-y-4">
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-100 pb-3">
                 <div>
                     <h2 class="text-lg font-bold text-slate-900">Power Point (PP) Cost Comparison</h2>
@@ -1017,11 +1017,11 @@ function analysisApp() {
                     <!-- Equipment Mode Toggle -->
                     <div class="inline-flex bg-slate-100 p-1 rounded-lg border border-slate-200">
                         <a href="?tab=spellcost&spell_lvl={{ $spellLvl ?? 1 }}&equip_mode=basic"
-                           class="px-2.5 py-1 text-xs font-bold rounded-md transition {{ ($equipMode ?? 'basic') === 'basic' ? 'bg-indigo-600 text-white shadow-2xs' : 'text-slate-700 hover:text-slate-900' }}">
+                           class="px-2.5 py-1 text-xs font-bold rounded-md transition {{ ($equipMode ?? 'basic') === 'basic' ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-700 hover:text-slate-900' }}">
                             🛡️ Basic Gear
                         </a>
                         <a href="?tab=spellcost&spell_lvl={{ $spellLvl ?? 1 }}&equip_mode=level"
-                           class="px-2.5 py-1 text-xs font-bold rounded-md transition {{ ($equipMode ?? 'basic') === 'level' ? 'bg-indigo-600 text-white shadow-2xs' : 'text-slate-700 hover:text-slate-900' }}">
+                           class="px-2.5 py-1 text-xs font-bold rounded-md transition {{ ($equipMode ?? 'basic') === 'level' ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-700 hover:text-slate-900' }}">
                             ✨ Level-Appropriate
                         </a>
                     </div>
@@ -1031,7 +1031,7 @@ function analysisApp() {
                         <span class="text-xs font-bold text-slate-600 mr-1">Level:</span>
                         @foreach([1, 6, 11, 16, 21, 26] as $lvl)
                             <a href="?tab=spellcost&spell_lvl={{ $lvl }}&equip_mode={{ $equipMode ?? 'basic' }}" 
-                               class="px-3 py-1.5 text-xs rounded-lg font-bold transition {{ ($spellLvl ?? 1) === $lvl ? 'bg-indigo-600 text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }}">
+                               class="px-3 py-1.5 text-xs rounded-lg font-bold transition {{ ($spellLvl ?? 1) === $lvl ? 'bg-indigo-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }}">
                                 Lvl {{ $lvl }}
                             </a>
                         @endforeach
@@ -1082,7 +1082,7 @@ function analysisApp() {
     <!-- ========================================================================= -->
     <div x-show="tab === 'spelldpr'" class="space-y-6">
         <!-- 1. Single-Target Instantaneous -->
-        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-2xs space-y-3">
+        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-3">
             <h3 class="font-bold text-slate-900 text-sm flex items-center gap-2 border-b border-slate-100 pb-2">
                 <span>🎯</span> DPR of Single-Target Instantaneous Effects (against Defense 20)
             </h3>
@@ -1117,7 +1117,7 @@ function analysisApp() {
         </div>
 
         <!-- 2. Single-Target Ongoing -->
-        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-2xs space-y-3">
+        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-3">
             <h3 class="font-bold text-slate-900 text-sm flex items-center gap-2 border-b border-slate-100 pb-2">
                 <span>⏳</span> DPR of Single-Target Ongoing Effects (against Defense 20, 3 Rounds)
             </h3>
@@ -1152,7 +1152,7 @@ function analysisApp() {
         </div>
 
         <!-- 3. Multi-Target Instantaneous -->
-        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-2xs space-y-3">
+        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-3">
             <h3 class="font-bold text-slate-900 text-sm flex items-center gap-2 border-b border-slate-100 pb-2">
                 <span>💥</span> DPR per Target of Multi-Target Instantaneous Effects (against Defense 20)
             </h3>
@@ -1187,7 +1187,7 @@ function analysisApp() {
         </div>
 
         <!-- 4. Multi-Target Ongoing -->
-        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-2xs space-y-3">
+        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-3">
             <h3 class="font-bold text-slate-900 text-sm flex items-center gap-2 border-b border-slate-100 pb-2">
                 <span>🌊</span> DPR per Target of Multi-Target Ongoing Effects (against Defense 20, 3 Rounds)
             </h3>
@@ -1260,7 +1260,7 @@ function analysisApp() {
         @endphp
 
         @foreach($subTables as $key => $st)
-            <div x-show="subSpellTab === '{{ $key }}'" class="bg-white border border-slate-200 rounded-xl p-5 shadow-2xs space-y-3">
+            <div x-show="subSpellTab === '{{ $key }}'" class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-3">
                 <h3 class="font-bold text-slate-900 text-sm flex items-center gap-2 border-b border-slate-100 pb-2">
                     <span>✨</span> {{ $st['title'] }}
                 </h3>
@@ -1318,7 +1318,7 @@ function analysisApp() {
     <!-- TAB 8: Design Math -->
     <!-- ========================================================================= -->
     <div x-show="tab === 'math'" class="space-y-4">
-        <div class="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 shadow-2xs space-y-5">
+        <div class="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 shadow-sm space-y-5">
             <div class="border-b border-slate-100 pb-3">
                 <h2 class="text-lg font-bold text-slate-900">Core Mathematical Architecture & Formulas</h2>
                 <p class="text-xs text-slate-500">Mathematical models governing attack checks, defenses, critical calculations, and action economy scaling.</p>

@@ -110,7 +110,7 @@
             <a href="/rules/core#RaceChars">Colossal size (C)</a><br/>
             <a href="/rules/combat#CombatMods">Combat modifiers</a><br/>
             <a href="/rules/combat#CombatReactions">Combat reactions</a><br/>
-            <a href="/rules/engagement#CombatSequence">Combat sequence</a><br/>
+            <a href="/rules/encounters#CombatSequence">Combat sequence</a><br/>
             <a href="/rules/combat#CombatSkills">Combat skills</a><br/>
             <a href="/rules/core#Compelled">Compelled condition</a><br/>
             <a href="/rules/combat#CombatMods">Concealment</a><br/>
@@ -178,11 +178,11 @@
             <a href="/rules/environment#Multiverse">Elemental planes</a><br/>
             <a href="/reference/creatures?type=Elemental">Elementals</a><br/>
             <a href="/rules/core#Timing">Encounter (enc)</a><br/>
-            <a href="/rules/engagement#EncounterCreation">Encounter creation</a><br/>
-            <a href="/rules/engagement#Experience">Encounter experience</a><br/>
-            <a href="/rules/engagement#Engagement">Encounter Level (EL)</a><br/>
-            <a href="/rules/engagement#CombatSequence">Encounter sequence</a><br/>
-            <a href="/rules/engagement#Engagement">Encounters</a><br/>
+            <a href="/rules/encounters#EncounterCreation">Encounter creation</a><br/>
+            <a href="/rules/encounters#Experience">Encounter experience</a><br/>
+            <a href="/rules/encounters#Engagement">Encounter Level (EL)</a><br/>
+            <a href="/rules/encounters#CombatSequence">Encounter sequence</a><br/>
+            <a href="/rules/encounters#Engagement">Encounters</a><br/>
             <a href="/rules/core#EquipmentChars">Encumbrance Class (EC)</a><br/>
             <a href="/rules/core#EncumbrancePen">Encumbrance Penalty (EP)</a><br/>
             <a href="/rules/combat#DamageTypes">Energy damage</a><br/>
@@ -251,8 +251,8 @@
             <a href="/rules/core#Incorporeality">Incorporeality</a><br/>
             <a href="/rules/culture#Influence">Influence</a><br/>
             <a href="/rules/core#Influence">Influence (Infl)</a><br/>
-            <a href="/rules/engagement#Initiative">Initiative</a><br/>
-            <a href="/rules/engagement#Initiative">Initiative check</a><br/>
+            <a href="/rules/encounters#Initiative">Initiative</a><br/>
+            <a href="/rules/encounters#Initiative">Initiative check</a><br/>
             <a href="/rules/core#OtherChars">Initiative modifier (Init)</a><br/>
             <a href="/rules/core#Injury">Injured condition</a><br/>
             <a href="/rules/core#Injury">Injury</a><br/>
@@ -262,14 +262,14 @@
             <a href="/rules/core#AbilityScores">Intelligence (Int)</a><br/>
             <a href="/rules/magic#MagicItems">Intelligent magic items</a><br/>
             <a href="/rules/core#Invisibility">Invisibility</a><br/>
-            <a href="/reference/equipment#MundaneMods">Item modifications</a><br/>
+            <a href="/reference/equipment/list#MundaneMods">Item modifications</a><br/>
             <h4 id="letter-J">J</h4>
-            <a href="/rules/engagement#Initiative">Joining ongoing encounters</a><br/>
+            <a href="/rules/encounters#Initiative">Joining ongoing encounters</a><br/>
             <a href="/rules/culture#Entertainment">Jousting & The Lists</a><br/>
             <h4 id="letter-K">K</h4>
             <a href="/rules/culture#Civilization">Kingdoms and Empires</a><br/>
             <a href="/rules/culture#FamilyAndClan">Kinship loyalty & clan</a><br/>
-            <a href="/rules/engagement#SocialRewards">Knighthood & noble titles</a><br/>
+            <a href="/rules/encounters#SocialRewards">Knighthood & noble titles</a><br/>
             <h4 id="letter-L">L</h4>
             <a href="/rules/culture#Civilization">Land ownership</a><br/>
             <a href="/rules/core#RaceChars">Large size (L)</a><br/>
@@ -297,7 +297,7 @@
             <a href="/rules/core#Mastered">Mastered condition</a><br/>
             <a href="/rules/core#Implements">Material implement</a><br/>
             <a href="/rules/environment#Multiverse">Material plane</a><br/>
-            <a href="/reference/equipment#Materials">Materials</a><br/>
+            <a href="/reference/equipment/list#Materials">Materials</a><br/>
             <a href="/rules/core#Mathematics">Mathematics</a><br/>
             <a href="/rules/core#RaceChars">Medium size (M)</a><br/>
             <a href="/rules/combat#AttackTypes">Melee attacks</a><br/>
@@ -322,7 +322,7 @@
             <a href="/rules/core#Nauseated">Nauseated condition</a><br/>
             <a href="/rules/core#DefenseScores">Non-DeC Defenses (NDD)</a><br/>
             <a href="/rules/combat#DamageTypes">Non-lethal damage / subdual</a><br/>
-            <a href="/rules/engagement#NPC">Non-Player Character (NPC)</a><br/>
+            <a href="/rules/encounters#NPC">Non-Player Character (NPC)</a><br/>
         </td>
         <td>
             <h4 id="letter-O">O</h4>
@@ -375,11 +375,11 @@
             <a href="/rules/combat#PsychicDmg">Psychic damage</a><br/>
             <h4 id="letter-Q">Q</h4>
             <a href="/rules/culture#Deities">Quasi-Deities & Demigods</a><br/>
-            <a href="/rules/engagement#Experience">Quest experience & milestones</a><br/>
+            <a href="/rules/encounters#Experience">Quest experience & milestones</a><br/>
             <h4 id="letter-R">R</h4>
             <a href="/rules/core#LevelChars">Racial Level (RL)</a><br/>
             <a href="/rules/core#Range">Range</a><br/>
-            <a href="/rules/engagement#Reactions">Reactions</a><br/>
+            <a href="/rules/encounters#Reactions">Reactions</a><br/>
             <a href="/rules/combat#CombatReactions">Readied actions</a><br/>
             <a href="/rules/core#Recovery">Recovery</a><br/>
             <a href="/rules/core#DefenseScores">Reflex defense (Ref)</a><br/>
@@ -407,7 +407,7 @@
             <a href="/rules/culture#Trading">Silver pieces (sp)</a><br/>
             <a href="/rules/core#SizeAlteration">Size alteration</a><br/>
             <a href="/rules/core#RaceChars">Size categories (Sz)</a><br/>
-            <a href="/reference/skills#SkillList">Skill access</a><br/>
+            <a href="/reference/skills/list#SkillList">Skill access</a><br/>
             <a href="/rules/core#SkillActions">Skill actions</a><br/>
             <a href="/rules/core#SkillBenefits">Skill benefits</a><br/>
             <a href="/rules/core#Actions">Skill checks</a><br/>
@@ -419,7 +419,7 @@
             <a href="/rules/core#RaceChars">Small size (S)</a><br/>
             <a href="/rules/culture#SocialClass">Social class</a><br/>
             <a href="/rules/core#SocialScores">Social Class (SC)</a><br/>
-            <a href="/rules/engagement#SocialRewards">Social Rewards</a><br/>
+            <a href="/rules/encounters#SocialRewards">Social Rewards</a><br/>
             <a href="/rules/core#SocialScores">Social scores</a><br/>
             <a href="/rules/core#Implements">Somatic implement</a><br/>
             <a href="/rules/magic#Undeath">Souls</a><br/>
@@ -446,7 +446,7 @@
             <a href="/rules/magic#SupernaturalAffinity">Supernatural affinity</a><br/>
             <a href="/rules/combat#AttackTypes">Supernatural attacks</a><br/>
             <a href="/rules/combat#AttackTypes">Supernatural damage</a><br/>
-            <a href="/rules/engagement#Surprise">Surprise</a><br/>
+            <a href="/rules/encounters#Surprise">Surprise</a><br/>
             <a href="/rules/core#Swarm">Swarm trait</a><br/>
             <a href="/rules/core#SynergyBonus">Synergy bonus</a><br/>
             <h4 id="letter-T">T</h4>
@@ -473,7 +473,7 @@
             <a href="/rules/culture#Trading">Trade fairs</a><br/>
             <a href="/rules/culture#Trading">Trading & economy</a><br/>
             <a href="/rules/environment#Traps">Traps</a><br/>
-            <a href="/rules/engagement#Treasure">Treasure</a><br/>
+            <a href="/rules/encounters#Treasure">Treasure</a><br/>
             <a href="/rules/core#Tremorsense">Tremorsense</a><br/>
             <a href="/rules/core#Troop">Troop trait</a><br/>
             <a href="/rules/core#Truesight">Truesight</a><br/>
@@ -502,7 +502,7 @@
             <a href="/rules/magic#Metaphysics">Wild Magic Zones</a><br/>
             <a href="/rules/core#DefenseScores">Will defense (Will)</a><br/>
             <a href="/rules/core#AbilityScores">Wisdom (Wis)</a><br/>
-            <a href="/rules/engagement#Experience">Work experience</a><br/>
+            <a href="/rules/encounters#Experience">Work experience</a><br/>
             <h4 id="letter-X">X</h4>
             <a href="/rules/core#XRayVision">X-Ray vision</a><br/>
             <a href="/rules/core#LevelChars">XP (Experience Points)</a><br/>
@@ -652,12 +652,12 @@
                 </a>
             </li>
             <li>
-                <a href="/rules/engagement#InitiativeAP" class="text-amber-950 hover:text-amber-700 font-medium hover:underline flex items-center gap-1.5">
+                <a href="/rules/encounters#InitiativeAP" class="text-amber-950 hover:text-amber-700 font-medium hover:underline flex items-center gap-1.5">
                     <span class="text-amber-600 text-xs">&#9656;</span> Initiative-Modified AP
                 </a>
             </li>
             <li>
-                <a href="/rules/engagement#Escalation" class="text-amber-950 hover:text-amber-700 font-medium hover:underline flex items-center gap-1.5">
+                <a href="/rules/encounters#Escalation" class="text-amber-950 hover:text-amber-700 font-medium hover:underline flex items-center gap-1.5">
                     <span class="text-amber-600 text-xs">&#9656;</span> Escalated Combat
                 </a>
             </li>
@@ -671,12 +671,12 @@
         </h4>
         <ul class="space-y-1.5 text-sm list-none p-0 m-0">
             <li>
-                <a href="/rules/engagement#FasterAdvancement" class="text-amber-950 hover:text-amber-700 font-medium hover:underline flex items-center gap-1.5">
+                <a href="/rules/encounters#FasterAdvancement" class="text-amber-950 hover:text-amber-700 font-medium hover:underline flex items-center gap-1.5">
                     <span class="text-amber-600 text-xs">&#9656;</span> Faster Character Advancement
                 </a>
             </li>
             <li>
-                <a href="/rules/engagement#SlowerAdvancement" class="text-amber-950 hover:text-amber-700 font-medium hover:underline flex items-center gap-1.5">
+                <a href="/rules/encounters#SlowerAdvancement" class="text-amber-950 hover:text-amber-700 font-medium hover:underline flex items-center gap-1.5">
                     <span class="text-amber-600 text-xs">&#9656;</span> Slower Character Advancement
                 </a>
             </li>

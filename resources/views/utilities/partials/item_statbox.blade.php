@@ -1,4 +1,4 @@
-<div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden space-y-4">
+<div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden space-y-4" x-data="{ copiedCfg: false, copiedStats: false, copiedMd: false }">
     <!-- Stat Box Header & Action Bar -->
     <div class="bg-slate-900 border-b border-amber-500/40 text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-2.5">
@@ -8,7 +8,7 @@
                 <span class="text-xs text-slate-400">Power Level: <strong class="text-amber-200">{{ $pl ?? 0 }}</strong> | Value: <strong class="text-amber-300">{{ number_format($value ?? 0, ($value ?? 0) == floor($value ?? 0) ? 0 : 1) }} sp</strong></span>
             </div>
         </div>
-        <div class="flex items-center gap-2" x-data="{ copiedCfg: false, copiedStats: false, copiedMd: false }">
+        <div class="flex items-center gap-2">
             @php
                 $mdExport = "### " . ($name ?? 'Generated Item') . "\n"
                     . "- **Value:** " . number_format($value ?? 0, ($value ?? 0) == floor($value ?? 0) ? 0 : 1) . " sp\n"
@@ -21,7 +21,7 @@
             @endphp
             <button type="button" 
                     @click="
-                        navigator.clipboard.writeText({{ json_encode($mdExport) }});
+                        window.rolCopyText({{ json_encode($mdExport) }});
                         copiedMd = true;
                         setTimeout(() => copiedMd = false, 2000);
                     "
@@ -35,7 +35,7 @@
                         if ($refs.itemSummaryText) {
                             const tmp = document.createElement('div');
                             tmp.innerHTML = $refs.itemSummaryText.innerHTML;
-                            navigator.clipboard.writeText(tmp.textContent || tmp.innerText || '');
+                            window.rolCopyText(tmp.textContent || tmp.innerText || '');
                             copiedStats = true;
                             setTimeout(() => copiedStats = false, 2000);
                         }
@@ -47,7 +47,7 @@
             </button>
             <button type="button" 
                     @click="
-                        navigator.clipboard.writeText({{ json_encode($configString ?? '') }});
+                        window.rolCopyText({{ json_encode($configString ?? '') }});
                         copiedCfg = true;
                         setTimeout(() => copiedCfg = false, 2000);
                     "

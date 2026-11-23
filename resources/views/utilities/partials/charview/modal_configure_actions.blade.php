@@ -1,5 +1,5 @@
 <!-- Configure Common Actions Modal -->
-<div x-show="showConfigureActionsModal" style="display: none; z-index: 9999;" class="fixed inset-0 z-[9999] overflow-y-auto bg-slate-900/80 backdrop-blur-sm min-h-full flex items-start sm:items-center justify-center p-2 sm:p-4 pt-4 sm:pt-8" @keydown.escape.window="showConfigureActionsModal = false">
+<div x-show="showConfigureActionsModal" role="dialog" aria-modal="true" aria-label="Configure Actions" style="display: none; z-index: 9999;" class="fixed inset-0 z-[9999] overflow-y-auto bg-slate-900/80 backdrop-blur-sm min-h-full flex items-start sm:items-center justify-center p-2 sm:p-4 pt-4 sm:pt-8" @keydown.escape.window="showConfigureActionsModal = false">
     <div class="bg-white rounded-xl shadow-2xl max-w-3xl w-full border border-slate-200 overflow-hidden relative z-[10000] my-auto flex flex-col max-h-[92vh] text-left" @click.outside="showConfigureActionsModal = false"
              x-data="{
                  modalSearch: '',
@@ -44,7 +44,7 @@
                     <!-- Search Input -->
                     <div class="relative flex-1">
                         <input type="text" x-model="modalSearch" placeholder="Search actions by name, check, or tag..."
-                               class="w-full text-xs px-3 py-1.5 pl-8 rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500 font-sans text-slate-800 shadow-xs">
+                               class="w-full text-xs px-3 py-1.5 pl-8 rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500 font-sans text-slate-800 shadow-sm">
                         <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">🔍</span>
                         <button type="button" x-show="modalSearch" @click="modalSearch = ''" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700">&times;</button>
                     </div>
@@ -52,15 +52,15 @@
                     <!-- Batch Actions -->
                     <div class="flex items-center gap-1.5 shrink-0">
                         <button type="button" @click="selectAllActions()"
-                                class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-semibold transition cursor-pointer shadow-xs">
+                                class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-semibold transition cursor-pointer shadow-sm">
                             Select All
                         </button>
                         <button type="button" @click="deselectAllActions()"
-                                class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-semibold transition cursor-pointer shadow-xs">
+                                class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-semibold transition cursor-pointer shadow-sm">
                             Deselect All
                         </button>
                         <button type="button" @click="resetActionsToDefault()"
-                                class="px-2.5 py-1.5 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 font-semibold transition cursor-pointer shadow-xs"
+                                class="px-2.5 py-1.5 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 font-semibold transition cursor-pointer shadow-sm"
                                 title="Reset to showing all accessible actions">
                             Reset Default
                         </button>
@@ -72,27 +72,27 @@
                     <div class="flex flex-wrap items-center gap-1">
                         <button type="button" @click="modalFilter = 'all'"
                                 class="px-2 py-0.5 rounded text-[11px] font-medium transition cursor-pointer"
-                                :class="modalFilter === 'all' ? 'bg-amber-800 text-white font-bold shadow-xs' : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-300'">
+                                :class="modalFilter === 'all' ? 'bg-amber-800 text-white font-bold shadow-sm' : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-300'">
                             All
                         </button>
                         <button type="button" @click="modalFilter = 'combat'"
                                 class="px-2 py-0.5 rounded text-[11px] font-medium transition cursor-pointer"
-                                :class="modalFilter === 'combat' ? 'bg-amber-800 text-white font-bold shadow-xs' : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-300'">
+                                :class="modalFilter === 'combat' ? 'bg-amber-800 text-white font-bold shadow-sm' : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-300'">
                             ⚔️ Combat
                         </button>
                         <button type="button" @click="modalFilter = 'move'"
                                 class="px-2 py-0.5 rounded text-[11px] font-medium transition cursor-pointer"
-                                :class="modalFilter === 'move' ? 'bg-amber-800 text-white font-bold shadow-xs' : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-300'">
+                                :class="modalFilter === 'move' ? 'bg-amber-800 text-white font-bold shadow-sm' : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-300'">
                             🏃 Movement
                         </button>
                         <button type="button" @click="modalFilter = 'magic'"
                                 class="px-2 py-0.5 rounded text-[11px] font-medium transition cursor-pointer"
-                                :class="modalFilter === 'magic' ? 'bg-amber-800 text-white font-bold shadow-xs' : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-300'">
+                                :class="modalFilter === 'magic' ? 'bg-amber-800 text-white font-bold shadow-sm' : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-300'">
                             ✨ Supernatural
                         </button>
                         <button type="button" @click="modalFilter = 'untrained'"
                                 class="px-2 py-0.5 rounded text-[11px] font-medium transition cursor-pointer"
-                                :class="modalFilter === 'untrained' ? 'bg-amber-800 text-white font-bold shadow-xs' : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-300'">
+                                :class="modalFilter === 'untrained' ? 'bg-amber-800 text-white font-bold shadow-sm' : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-300'">
                             Untrained Only
                         </button>
                     </div>
@@ -129,7 +129,7 @@
                                 <div class="flex items-center gap-1.5 flex-wrap">
                                     <span class="font-bold text-sm font-serif text-slate-900" x-text="act.Name"></span>
                                     <template x-if="act.Descriptors">
-                                        <span class="text-[10px] px-1.5 py-0.2 rounded font-mono bg-slate-100 text-slate-700 border border-slate-200" x-text="act.Descriptors"></span>
+                                        <span class="text-[10px] px-1.5 py-0.5 rounded font-mono bg-slate-100 text-slate-700 border border-slate-200" x-text="act.Descriptors"></span>
                                     </template>
                                 </div>
 
@@ -174,7 +174,7 @@
                     Changes take effect on your character sheet immediately and are saved to this browser.
                 </span>
                 <button type="button" @click="showConfigureActionsModal = false"
-                        class="px-4 py-1.5 rounded-lg bg-amber-800 hover:bg-amber-900 text-white font-bold text-xs shadow-xs transition cursor-pointer">
+                        class="px-4 py-1.5 rounded-lg bg-amber-800 hover:bg-amber-900 text-white font-bold text-xs shadow-sm transition cursor-pointer">
                     Done
                 </button>
             </div>

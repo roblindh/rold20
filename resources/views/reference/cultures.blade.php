@@ -2,7 +2,7 @@
 
 @section('content')
 <div class="space-y-6" x-data="{
-    search: '{{ request('search', '') }}',
+    search: @js(request('search', '')),
     loading: false,
     async applyFilters() {
         this.loading = true;
@@ -54,15 +54,15 @@
             A character's culture defines their homeland traditions, language proficiencies, and starting skill advantages:
         </p>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
-            <div class="parchment-inset p-3 rounded-lg shadow-xs">
+            <div class="parchment-inset p-3 rounded-lg shadow-sm">
                 <span class="font-bold text-amber-950 block mb-1">Bonus Skill Points</span>
                 <span class="text-stone-700 leading-relaxed">Characters receive cultural skill points at 1st level to allocate into their culture's favored disciplines (e.g. Navigation, Crafting, Riding).</span>
             </div>
-            <div class="parchment-inset p-3 rounded-lg shadow-xs">
+            <div class="parchment-inset p-3 rounded-lg shadow-sm">
                 <span class="font-bold text-amber-950 block mb-1">Languages</span>
                 <span class="text-stone-700 leading-relaxed">Every culture grants automated fluency in its native tongue(s) and standard regional trade dialects.</span>
             </div>
-            <div class="parchment-inset p-3 rounded-lg shadow-xs">
+            <div class="parchment-inset p-3 rounded-lg shadow-sm">
                 <span class="font-bold text-amber-950 block mb-1">Cultural Traits</span>
                 <span class="text-stone-700 leading-relaxed">Environmental adaptation, weapon familiarity, or social customs granted automatically to members raised within that civilization.</span>
             </div>
@@ -73,21 +73,23 @@
     <div class="parchment-inset p-3 sm:p-4 rounded-xl flex flex-col sm:flex-row gap-3 sm:gap-4 items-stretch sm:items-center justify-between">
         <div class="w-full sm:w-72 md:w-80">
             <div class="relative">
-                <input type="text" x-model="search" @input.debounce.300ms="applyFilters()" placeholder="Live search culture name..."
+                <input type="search" aria-label="Search cultures" enterkeyhint="search" x-model="search" @input.debounce.300ms="applyFilters()" placeholder="Live search culture name..."
                        class="w-full pl-9 pr-3 py-2 bg-amber-50/70 border border-amber-900/30 rounded-lg text-sm text-stone-900 placeholder-stone-400 focus:outline-none focus:border-amber-600 focus:ring-1 focus:ring-amber-600">
                 <span class="absolute left-3 top-2.5 text-stone-500 text-sm">🔍</span>
             </div>
         </div>
 
-        <button @click="search = ''; applyFilters();" class="btn-rol-secondary text-xs py-1.5 px-3 shrink-0 self-start sm:self-auto">Reset</button>
+        <button type="button" @click="search = ''; applyFilters();" class="btn-rol-secondary text-xs py-1.5 px-3 shrink-0 self-start sm:self-auto">Reset</button>
     </div>
 
     <!-- Table Container -->
-    <div id="cultures-table-container" class="relative">
-        <div x-show="loading" class="absolute inset-0 bg-stone-900/20 backdrop-blur-xs flex items-center justify-center z-20 rounded-lg">
+    <div class="relative">
+        <div x-show="loading" x-cloak class="absolute inset-0 bg-stone-900/20 backdrop-blur-sm flex items-center justify-center z-20 rounded-lg">
             <span class="bg-slate-900 text-amber-300 font-semibold text-xs px-3 py-1.5 rounded shadow-lg border border-amber-500/50 animate-pulse">Loading cultures...</span>
         </div>
-        @include('reference.partials.cultures_table')
+        <div id="cultures-table-container">
+            @include('reference.partials.cultures_table')
+        </div>
     </div>
 </div>
 @endsection

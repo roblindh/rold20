@@ -47,7 +47,7 @@ class RulesCacheService
             'naturalattacks' => ['table' => 'ref_naturalattacks', 'key' => 'ID'],
             'prereqs' => ['table' => 'ref_prerequisites', 'key' => 'ID'],
             'sizecats' => ['table' => 'ref_sizes', 'key' => 'ID'],
-            'skillaccess' => ['table' => 'ref_skillaccess', 'key' => 'SkillID'],
+            'skillaccess' => ['table' => 'ref_skillaccess', 'key' => null],
             'skillbenefits' => ['table' => 'ref_skillbenefits', 'key' => 'ID'],
             'skills' => ['table' => 'ref_skills', 'key' => 'ID'],
             'specializations' => ['table' => 'ref_skillspecializations', 'key' => 'ID'],
@@ -81,7 +81,7 @@ class RulesCacheService
                 })->toArray();
                 $appData[$groupKey] = [];
                 foreach ($rows as $row) {
-                    if (isset($row[$keyCol])) {
+                    if ($keyCol !== null && isset($row[$keyCol])) {
                         $appData[$groupKey][$row[$keyCol]] = $row;
                     } else {
                         $appData[$groupKey][] = $row;
@@ -92,15 +92,32 @@ class RulesCacheService
             }
         }
 
+        // Enrich cached items with ItemTypeID and SubtypeName so offline fallback matches DB join shape
+        if (!empty($appData['items']) && !empty($appData['itemsubtypes'])) {
+            foreach ($appData['items'] as $id => &$it) {
+                $st = $it['Subtype'] ?? null;
+                if ($st !== null && isset($appData['itemsubtypes'][$st])) {
+                    $it['ItemTypeID'] = $appData['itemsubtypes'][$st]['Type'] ?? null;
+                    $it['SubtypeName'] = $appData['itemsubtypes'][$st]['Name'] ?? null;
+                }
+            }
+            unset($it);
+        }
+
         $appData['initialized'] = true;
 
         $cacheDir = storage_path('framework/cache');
         if (!is_dir($cacheDir)) {
-            @mkdir($cacheDir, 0777, true);
+            @mkdir($cacheDir, 0755, true);
         }
         $cacheFile = $cacheDir . '/app_data.php';
+        $tmpFile = $cacheFile . '.' . getmypid() . '.' . uniqid('', true) . '.tmp';
         $content = "<?php\n// Auto-generated application cache\nreturn " . var_export($appData, true) . ";\n";
-        file_put_contents($cacheFile, $content);
+        file_put_contents($tmpFile, $content, LOCK_EX);
+        @rename($tmpFile, $cacheFile);
+        if (function_exists('opcache_invalidate')) {
+            @opcache_invalidate($cacheFile, true);
+        }
 
         // Also update $GLOBALS['_APP'] if defined
         if (isset($GLOBALS['_APP'])) {

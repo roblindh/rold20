@@ -120,9 +120,9 @@ class CurrencyService
         }
 
         if (!$optimal) {
-            $wholeSp = (int)floor($sp);
-            $fractionSp = $sp - $wholeSp;
-            $cp = (int)round($fractionSp * 10);
+            $copperUnits = (int)round($sp * 10);
+            $wholeSp = intdiv($copperUnits, 10);
+            $cp = $copperUnits % 10;
             return ['cp' => $cp, 'sp' => $wholeSp, 'gp' => 0, 'pp' => 0];
         }
 

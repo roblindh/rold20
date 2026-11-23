@@ -59,7 +59,7 @@
             @endforeach
         </div>
         <div class="w-full bg-amber-950/20 h-2 rounded-full mt-3 overflow-hidden border border-amber-900/20">
-            <div class="bg-amber-600 h-full transition-all duration-300 shadow-xs" style="width: 11.11%;" :style="'width: ' + ((step / 9) * 100) + '%'"></div>
+            <div class="bg-amber-600 h-full transition-all duration-300 shadow-sm" style="width: 11.11%;" :style="'width: ' + ((step / 9) * 100) + '%'"></div>
         </div>
     </div>
 
@@ -95,7 +95,7 @@
             </div>
 
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-slate-700">
-                <div class="bg-white p-2.5 rounded-lg border border-indigo-100 shadow-2xs">
+                <div class="bg-white p-2.5 rounded-lg border border-indigo-100 shadow-sm">
                     <span class="text-[10px] font-bold text-slate-500 uppercase block">Starting XP / Level</span>
                     <span class="font-bold text-slate-900 text-sm">
                         <span x-text="Number(character.StartingXP).toLocaleString()"></span> XP
@@ -103,21 +103,21 @@
                     </span>
                 </div>
 
-                <div class="bg-white p-2.5 rounded-lg border border-indigo-100 shadow-2xs">
+                <div class="bg-white p-2.5 rounded-lg border border-indigo-100 shadow-sm">
                     <span class="text-[10px] font-bold text-slate-500 uppercase block">Suitability Tier</span>
                     <span class="font-bold text-slate-900 text-sm">
                         Level <span x-text="character.SuitabilityLevel"></span>
                     </span>
                 </div>
 
-                <div class="bg-white p-2.5 rounded-lg border border-indigo-100 shadow-2xs">
+                <div class="bg-white p-2.5 rounded-lg border border-indigo-100 shadow-sm">
                     <span class="text-[10px] font-bold text-slate-500 uppercase block">Ability Gen Method</span>
                     <span class="font-bold text-slate-900 text-xs truncate block" 
                           x-text="currentMethodObj.MethodName || 'Method ' + character.AbilityGenMethod">
                     </span>
                 </div>
 
-                <div class="bg-white p-2.5 rounded-lg border border-indigo-100 shadow-2xs">
+                <div class="bg-white p-2.5 rounded-lg border border-indigo-100 shadow-sm">
                     <span class="text-[10px] font-bold text-slate-500 uppercase block">Optional Rules</span>
                     <span class="font-bold text-slate-900 text-xs truncate block" x-text="character.OptionalRules || 'None'"></span>
                 </div>
@@ -229,7 +229,7 @@
                         <template x-if="methodType === 'B'">
                             <button type="button" @click="decAbility('{{ $attr }}')"
                                     :disabled="!canDecAbility('{{ $attr }}')"
-                                    :class="canDecAbility('{{ $attr }}') ? 'hover:bg-slate-100 text-slate-800 cursor-pointer shadow-2xs' : 'opacity-40 cursor-not-allowed text-slate-400'"
+                                    :class="canDecAbility('{{ $attr }}') ? 'hover:bg-slate-100 text-slate-800 cursor-pointer shadow-sm' : 'opacity-40 cursor-not-allowed text-slate-400'"
                                     class="min-w-[32px] w-8 h-8 rounded bg-white border border-slate-300 font-bold text-sm transition flex items-center justify-center">-</button>
                         </template>
 
@@ -238,7 +238,7 @@
                         <template x-if="methodType === 'B'">
                             <button type="button" @click="incAbility('{{ $attr }}')"
                                     :disabled="!canIncAbility('{{ $attr }}')"
-                                    :class="canIncAbility('{{ $attr }}') ? 'hover:bg-slate-100 text-slate-800 cursor-pointer shadow-2xs' : 'opacity-40 cursor-not-allowed text-slate-400'"
+                                    :class="canIncAbility('{{ $attr }}') ? 'hover:bg-slate-100 text-slate-800 cursor-pointer shadow-sm' : 'opacity-40 cursor-not-allowed text-slate-400'"
                                     class="min-w-[32px] w-8 h-8 rounded bg-white border border-slate-300 font-bold text-sm transition flex items-center justify-center">+</button>
                         </template>
                     </div>
@@ -286,16 +286,16 @@
             
             <div class="flex flex-wrap items-center gap-3">
                 <!-- Gender Selector -->
-                <div class="flex items-center gap-1.5 bg-amber-50/80 border border-amber-900/20 px-2.5 py-1 rounded-xl shadow-2xs">
+                <div class="flex items-center gap-1.5 bg-amber-50/80 border border-amber-900/20 px-2.5 py-1 rounded-xl shadow-sm">
                     <span class="text-[11px] font-bold text-amber-950 uppercase tracking-wide mr-1">Gender:</span>
-                    <div class="inline-flex rounded-lg border border-amber-900/20 p-0.5 bg-white shadow-2xs">
+                    <div class="inline-flex rounded-lg border border-amber-900/20 p-0.5 bg-white shadow-sm">
                         <button type="button" @click="character.Gender = 'Male'; rollRandomPhysicalAttributes();"
-                                :class="character.Gender === 'Male' ? 'bg-amber-600 text-white font-bold shadow-xs' : 'text-slate-700 hover:text-slate-900 hover:bg-amber-50'"
+                                :class="character.Gender === 'Male' ? 'bg-amber-600 text-white font-bold shadow-sm' : 'text-slate-700 hover:text-slate-900 hover:bg-amber-50'"
                                 class="px-3 py-0.5 text-xs rounded-md transition flex items-center gap-1 cursor-pointer">
                             <span>♂</span> <span>Male</span>
                         </button>
                         <button type="button" @click="character.Gender = 'Female'; rollRandomPhysicalAttributes();"
-                                :class="character.Gender === 'Female' ? 'bg-amber-600 text-white font-bold shadow-xs' : 'text-slate-700 hover:text-slate-900 hover:bg-amber-50'"
+                                :class="character.Gender === 'Female' ? 'bg-amber-600 text-white font-bold shadow-sm' : 'text-slate-700 hover:text-slate-900 hover:bg-amber-50'"
                                 class="px-3 py-0.5 text-xs rounded-md transition flex items-center gap-1 cursor-pointer">
                             <span>♀</span> <span>Female</span>
                         </button>
@@ -327,7 +327,7 @@
                 </div>
 
                 <!-- Selected Race Info Box with Size Category & Traits -->
-                <div class="p-4 bg-white border border-amber-900/15 rounded-xl shadow-xs space-y-3" x-data="{ r: {} }" x-effect="r = getSelectedRace()">
+                <div class="p-4 bg-white border border-amber-900/15 rounded-xl shadow-sm space-y-3" x-data="{ r: {} }" x-effect="r = getSelectedRace()">
                     <div class="font-bold text-slate-900 text-sm flex items-center justify-between border-b border-slate-100 pb-2">
                         <span class="font-serif text-base" x-text="r.Name || 'Race'"></span>
                         <div class="flex items-center gap-1.5 text-[11px] font-mono">
@@ -371,7 +371,7 @@
                             <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">Racial Traits &amp; Bonuses</span>
                             <div class="flex flex-wrap gap-1.5">
                                 <template x-for="(tr, idx) in formatTraitsSummary(r.RacialTraits || r.Traits)" :key="idx">
-                                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border shadow-2xs"
+                                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border shadow-sm"
                                           :class="{
                                               'bg-amber-50 text-amber-900 border-amber-300': tr.color === 'amber',
                                               'bg-indigo-50 text-indigo-900 border-indigo-300': tr.color === 'indigo',
@@ -472,7 +472,7 @@
                 </div>
 
                 <!-- Selected Culture Info Box -->
-                <div class="p-4 bg-white border border-amber-900/15 rounded-xl shadow-xs space-y-2.5" x-data="{ c: {} }" x-effect="c = getSelectedCulture()">
+                <div class="p-4 bg-white border border-amber-900/15 rounded-xl shadow-sm space-y-2.5" x-data="{ c: {} }" x-effect="c = getSelectedCulture()">
                     <div class="font-bold text-amber-950 text-sm flex items-center justify-between border-b border-amber-900/10 pb-2">
                         <span class="flex items-center gap-1.5 font-serif text-base">
                             <span>🏛️</span>
@@ -488,7 +488,7 @@
                             <span class="text-[10px] font-bold text-amber-900 uppercase tracking-wider block">Cultural Traits &amp; Bonuses</span>
                             <div class="flex flex-wrap gap-1.5">
                                 <template x-for="(tr, idx) in formatTraitsSummary(c.Traits || c.RacialTraits)" :key="idx">
-                                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border shadow-2xs"
+                                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border shadow-sm"
                                           :class="{
                                               'bg-amber-50 text-amber-900 border-amber-300': tr.color === 'amber',
                                               'bg-indigo-50 text-indigo-900 border-indigo-300': tr.color === 'indigo',
@@ -519,21 +519,21 @@
                 </div>
 
                 <!-- Level Allocation Breakdown Card -->
-                <div class="p-4 bg-indigo-50/70 border border-indigo-200/80 rounded-xl text-xs space-y-2.5 shadow-2xs">
+                <div class="p-4 bg-indigo-50/70 border border-indigo-200/80 rounded-xl text-xs space-y-2.5 shadow-sm">
                     <div class="font-bold text-indigo-950 flex items-center justify-between">
                         <span class="font-serif text-sm">📊 Character Level Allocation</span>
                         <span class="font-mono text-xs bg-indigo-200/80 text-indigo-900 px-2 py-0.5 rounded font-bold">Total Level: <span x-text="character.Level"></span></span>
                     </div>
                     <div class="gap-2.5 text-center font-mono text-[11px] pt-1 border-t border-indigo-200/60" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));">
-                        <div class="bg-white p-2.5 rounded-lg border border-indigo-100 shadow-2xs">
+                        <div class="bg-white p-2.5 rounded-lg border border-indigo-100 shadow-sm">
                             <span class="text-[10px] text-slate-500 uppercase font-sans font-bold block">Racial (RL)</span>
                             <span class="font-bold text-slate-900 text-base" x-text="totalRL"></span>
                         </div>
-                        <div class="bg-white p-2.5 rounded-lg border border-indigo-100 shadow-2xs">
+                        <div class="bg-white p-2.5 rounded-lg border border-indigo-100 shadow-sm">
                             <span class="text-[10px] text-slate-500 uppercase font-sans font-bold block">Effective (EL)</span>
                             <span class="font-bold text-slate-900 text-base" x-text="totalEL"></span>
                         </div>
-                        <div class="bg-white p-2.5 rounded-lg border border-indigo-100 shadow-2xs">
+                        <div class="bg-white p-2.5 rounded-lg border border-indigo-100 shadow-sm">
                             <span class="text-[10px] text-slate-500 uppercase font-sans font-bold block">Class Levels</span>
                             <span class="font-bold text-emerald-700 text-base" x-text="remainingClassLevels"></span>
                         </div>
@@ -589,7 +589,7 @@
         </div>
 
         <!-- Compact Live Ability Scores Bar (Single Line Side-by-Side) -->
-        <div class="bg-indigo-50/90 border border-indigo-200 rounded-xl px-3 py-2 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 shadow-2xs">
+        <div class="bg-indigo-50/90 border border-indigo-200 rounded-xl px-3 py-2 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 shadow-sm">
             <div class="flex items-center gap-1.5 text-xs font-bold text-indigo-950 shrink-0">
                 <span>⚡</span>
                 <span class="text-[11px] uppercase tracking-wide">Current Scores:</span>
@@ -603,7 +603,7 @@
                     { name: 'Wisdom', short: 'WIS' },
                     { name: 'Charisma', short: 'CHA' }
                 ]" :key="attr.name">
-                    <div class="bg-white border border-indigo-200/80 rounded-lg px-2 py-1 flex items-center justify-center gap-1 text-center shadow-2xs">
+                    <div class="bg-white border border-indigo-200/80 rounded-lg px-2 py-1 flex items-center justify-center gap-1 text-center shadow-sm">
                         <span class="text-[10px] font-bold text-slate-500 font-mono" x-text="attr.short"></span>
                         <span class="text-xs font-black text-slate-900 font-mono" x-text="getFinalAbility(attr.name)"></span>
                         <span class="text-[10px] font-bold font-mono"
@@ -622,7 +622,7 @@
                         <div class="flex items-center gap-1.5 flex-wrap">
                             <span class="font-bold text-xs text-slate-800 truncate" x-text="trait.Description"></span>
                             <template x-if="[1, 2, 3, 4, 5, 6].includes(trait.ID)">
-                                <span class="px-1.5 py-0.2 bg-indigo-100 text-indigo-900 border border-indigo-200 rounded font-mono text-[10px] font-bold"
+                                <span class="px-1.5 py-0.5 bg-indigo-100 text-indigo-900 border border-indigo-200 rounded font-mono text-[10px] font-bold"
                                       x-text="'Score: ' + getFinalAbility(trait.Description) + ' (' + (getAbilityModifier(trait.Description) >= 0 ? '+' : '') + getAbilityModifier(trait.Description) + ')'">
                                 </span>
                             </template>
@@ -636,12 +636,12 @@
                     <div class="flex items-center gap-1.5 shrink-0">
                         <button type="button" @click="decIP(trait.ID)"
                                 :disabled="!canDecIP(trait.ID)"
-                                :class="canDecIP(trait.ID) ? 'hover:bg-slate-200 text-slate-800 cursor-pointer shadow-2xs' : 'opacity-40 cursor-not-allowed text-slate-400'"
+                                :class="canDecIP(trait.ID) ? 'hover:bg-slate-200 text-slate-800 cursor-pointer shadow-sm' : 'opacity-40 cursor-not-allowed text-slate-400'"
                                 class="min-w-[32px] w-8 h-8 rounded bg-white border border-slate-300 font-bold text-sm transition flex items-center justify-center">-</button>
                         <span class="font-mono text-sm font-bold text-slate-900 w-7 text-center" x-text="'+' + getIPBonus(trait.ID)"></span>
                         <button type="button" @click="incIP(trait.ID)"
                                 :disabled="!canIncIP(trait.ID)"
-                                :class="canIncIP(trait.ID) ? 'hover:bg-slate-200 text-slate-800 cursor-pointer shadow-2xs' : 'opacity-40 cursor-not-allowed text-slate-400'"
+                                :class="canIncIP(trait.ID) ? 'hover:bg-slate-200 text-slate-800 cursor-pointer shadow-sm' : 'opacity-40 cursor-not-allowed text-slate-400'"
                                 class="min-w-[32px] w-8 h-8 rounded bg-white border border-slate-300 font-bold text-sm transition flex items-center justify-center">+</button>
                     </div>
                 </div>
@@ -782,17 +782,17 @@
                                                     <div class="flex items-center gap-1.5 flex-wrap">
                                                         <span class="font-semibold text-slate-900 truncate" x-text="s.Name"></span>
                                                         <template x-if="Number(s.Type) === 10">
-                                                            <span class="text-[8px] bg-purple-100 text-purple-800 px-1 py-0.2 rounded font-bold">PRESTIGE</span>
+                                                            <span class="text-[8px] bg-purple-100 text-purple-800 px-1 py-0.5 rounded font-bold">PRESTIGE</span>
                                                         </template>
                                                         <template x-if="Number(s.Type) !== 10">
-                                                            <span class="text-[8px] px-1 py-0.2 rounded font-bold"
+                                                            <span class="text-[8px] px-1 py-0.5 rounded font-bold"
                                                                   :class="isLevelSkillPrimary(activeSkillLevelTabKey, s.ID) ? 'bg-indigo-100 text-indigo-800' : 'bg-slate-200 text-slate-600'"
                                                                   x-text="isLevelSkillPrimary(activeSkillLevelTabKey, s.ID) ? 'PRIM' : 'SEC'"></span>
                                                         </template>
                                                     </div>
                                                     <div class="text-[10px] text-slate-500 font-mono mt-0.5 flex items-center gap-2">
                                                         <span>Lvl Rank: <strong class="text-slate-800" x-text="getLevelSkillRank(activeSkillLevelTabKey, s.ID)"></strong> / <span x-text="isLevelSkillPrimary(activeSkillLevelTabKey, s.ID) ? '1.0' : '0.5'"></span></span>
-                                                        <span class="text-indigo-700 font-bold bg-indigo-50 px-1 py-0.2 rounded">Total Rank: <span x-text="getConsolidatedSkillRank(s.ID)"></span></span>
+                                                        <span class="text-indigo-700 font-bold bg-indigo-50 px-1 py-0.5 rounded">Total Rank: <span x-text="getConsolidatedSkillRank(s.ID)"></span></span>
                                                     </div>
                                                     <template x-if="s.Prereqs && !isLevelSkillPrereqMet(activeSkillLevelTabKey, s.ID)">
                                                         <div class="mt-1 text-[10px] text-amber-800 bg-amber-50 border border-amber-200 rounded px-1.5 py-0.5 font-sans leading-tight">
@@ -805,18 +805,18 @@
                                                 <div class="flex items-center gap-1 shrink-0">
                                                     <button type="button" @click="decLevelSkill(activeSkillLevelTabKey, s.ID)"
                                                             :disabled="getLevelSkillRank(activeSkillLevelTabKey, s.ID) <= 0"
-                                                            :class="getLevelSkillRank(activeSkillLevelTabKey, s.ID) > 0 ? 'bg-white hover:bg-slate-100 text-slate-800 cursor-pointer border border-slate-300 shadow-2xs' : 'bg-slate-100 text-slate-400 cursor-not-allowed opacity-40 border border-slate-200'"
+                                                            :class="getLevelSkillRank(activeSkillLevelTabKey, s.ID) > 0 ? 'bg-white hover:bg-slate-100 text-slate-800 cursor-pointer border border-slate-300 shadow-sm' : 'bg-slate-100 text-slate-400 cursor-not-allowed opacity-40 border border-slate-200'"
                                                             class="min-w-[32px] w-8 h-8 rounded text-sm font-bold flex items-center justify-center">-</button>
                                                     
                                                     <button type="button" @click="incLevelSkill(activeSkillLevelTabKey, s.ID)"
                                                             :disabled="!canIncLevelSkill(activeSkillLevelTabKey, s.ID)"
-                                                            :class="canIncLevelSkill(activeSkillLevelTabKey, s.ID) ? 'bg-white hover:bg-slate-100 text-slate-800 cursor-pointer border border-slate-300 shadow-2xs' : 'bg-slate-100 text-slate-400 cursor-not-allowed opacity-40 border border-slate-200'"
+                                                            :class="canIncLevelSkill(activeSkillLevelTabKey, s.ID) ? 'bg-white hover:bg-slate-100 text-slate-800 cursor-pointer border border-slate-300 shadow-sm' : 'bg-slate-100 text-slate-400 cursor-not-allowed opacity-40 border border-slate-200'"
                                                             class="min-w-[32px] w-8 h-8 rounded text-xs font-mono font-bold flex items-center justify-center">+&frac12;</button>
 
                                                     <template x-if="isLevelSkillPrimary(activeSkillLevelTabKey, s.ID)">
                                                         <button type="button" @click="incLevelSkillBy(activeSkillLevelTabKey, s.ID, 1.0)"
                                                                 :disabled="!canIncLevelSkillBy(activeSkillLevelTabKey, s.ID, 1.0)"
-                                                                :class="canIncLevelSkillBy(activeSkillLevelTabKey, s.ID, 1.0) ? 'bg-indigo-50 hover:bg-indigo-100 text-indigo-900 cursor-pointer border border-indigo-300 shadow-2xs font-bold' : 'bg-slate-100 text-slate-400 cursor-not-allowed opacity-40 border border-slate-200 font-bold'"
+                                                                :class="canIncLevelSkillBy(activeSkillLevelTabKey, s.ID, 1.0) ? 'bg-indigo-50 hover:bg-indigo-100 text-indigo-900 cursor-pointer border border-indigo-300 shadow-sm font-bold' : 'bg-slate-100 text-slate-400 cursor-not-allowed opacity-40 border border-slate-200 font-bold'"
                                                                 class="min-w-[32px] w-8 h-8 rounded text-xs font-mono flex items-center justify-center" title="Allocate 1 full point">+1</button>
                                                     </template>
                                                 </div>
@@ -1087,7 +1087,7 @@
 
                         <!-- Selected Item Details Card -->
                         <template x-if="selectedPreviewItem">
-                            <div class="p-3.5 bg-gradient-to-br from-amber-50/90 to-indigo-50/80 border border-indigo-200 rounded-xl space-y-2 shadow-xs">
+                            <div class="p-3.5 bg-gradient-to-br from-amber-50/90 to-indigo-50/80 border border-indigo-200 rounded-xl space-y-2 shadow-sm">
                                 <div class="flex items-start justify-between gap-2 border-b border-indigo-200/60 pb-2">
                                     <div>
                                         <div class="font-bold text-sm text-slate-900 flex items-center gap-1.5 flex-wrap">
@@ -1165,16 +1165,16 @@
                                             <div class="flex items-center gap-1.5 flex-wrap">
                                                 <span class="font-bold text-slate-900 truncate hover:text-indigo-700" x-text="cartItem.Name"></span>
                                                 <template x-if="cartItem.IsContainer">
-                                                    <span class="px-1.5 py-0.2 bg-amber-100 text-amber-800 text-[10px] rounded font-semibold border border-amber-300">Container</span>
+                                                    <span class="px-1.5 py-0.5 bg-amber-100 text-amber-800 text-[10px] rounded font-semibold border border-amber-300">Container</span>
                                                 </template>
                                             </div>
                                             <span class="text-[10px] text-slate-500 font-mono" x-text="cartItem.Qty + 'x (' + (cartItem.BaseValue * cartItem.Qty) + ' sp | ' + (cartItem.BaseWeight * cartItem.Qty).toFixed(1) + ' kg)'"></span>
                                         </div>
                                         <div class="flex items-center gap-1 shrink-0">
-                                            <button type="button" @click="removeOneItemFromInventory(cartItem.uid || cartItem.ID)" class="min-w-[32px] w-8 h-8 rounded bg-white border border-slate-300 text-slate-700 font-bold flex items-center justify-center hover:bg-slate-100 cursor-pointer text-sm shadow-2xs">-</button>
+                                            <button type="button" @click="removeOneItemFromInventory(cartItem.uid || cartItem.ID)" class="min-w-[32px] w-8 h-8 rounded bg-white border border-slate-300 text-slate-700 font-bold flex items-center justify-center hover:bg-slate-100 cursor-pointer text-sm shadow-sm">-</button>
                                             <span class="w-6 text-center font-mono font-bold text-xs text-slate-900" x-text="cartItem.Qty"></span>
-                                            <button type="button" @click="addItemToInventory(cartItem)" :disabled="remainingWealth < cartItem.BaseValue" class="min-w-[32px] w-8 h-8 rounded bg-white border border-slate-300 text-slate-700 font-bold flex items-center justify-center hover:bg-slate-100 cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed text-sm shadow-2xs">+</button>
-                                            <button type="button" @click="deleteItemFromInventory(cartItem.uid || cartItem.ID)" class="min-w-[32px] w-8 h-8 rounded bg-rose-50 border border-rose-200 text-rose-600 font-bold flex items-center justify-center hover:bg-rose-100 cursor-pointer text-sm shadow-2xs ml-0.5" title="Remove">&times;</button>
+                                            <button type="button" @click="addItemToInventory(cartItem)" :disabled="remainingWealth < cartItem.BaseValue" class="min-w-[32px] w-8 h-8 rounded bg-white border border-slate-300 text-slate-700 font-bold flex items-center justify-center hover:bg-slate-100 cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed text-sm shadow-sm">+</button>
+                                            <button type="button" @click="deleteItemFromInventory(cartItem.uid || cartItem.ID)" class="min-w-[32px] w-8 h-8 rounded bg-rose-50 border border-rose-200 text-rose-600 font-bold flex items-center justify-center hover:bg-rose-100 cursor-pointer text-sm shadow-sm ml-0.5" title="Remove">&times;</button>
                                         </div>
                                     </div>
 
@@ -1229,7 +1229,7 @@
                     </div>
                     <div class="flex items-center gap-2 flex-wrap">
                         <button type="button" @click="rollRandomAllLore()"
-                                class="px-3 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 rounded-lg text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shadow-xs">
+                                class="px-3 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 rounded-lg text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shadow-sm">
                             <span>⚡</span> Roll All Details
                         </button>
                         <button type="button" @click="rollRandomPhysicalAttributes()"
@@ -1240,7 +1240,7 @@
                 </div>
 
                 <!-- Primary Identity: Character Name (with Uniqueness Check) & Alignment -->
-                <div class="p-4 bg-amber-50/70 border border-amber-900/15 rounded-xl grid grid-cols-1 md:grid-cols-2 gap-4 shadow-2xs">
+                <div class="p-4 bg-amber-50/70 border border-amber-900/15 rounded-xl grid grid-cols-1 md:grid-cols-2 gap-4 shadow-sm">
                     <!-- Character Name Field -->
                     <div>
                         <div class="flex items-center justify-between mb-1">
@@ -1265,7 +1265,7 @@
                         <div class="mt-1 text-xs min-h-[18px]">
                             <template x-if="nameCheckStatus === 'checking'">
                                 <span class="text-slate-500 flex items-center gap-1">
-                                    <span class="animate-spin inline-block">⏳</span> Checking name uniqueness...
+                                    <span class="animate-pulse inline-block">⏳</span> Checking name uniqueness...
                                 </span>
                             </template>
                             <template x-if="nameCheckStatus === 'valid'">
@@ -2260,10 +2260,18 @@ function characterWizard() {
             document.addEventListener('click', (e) => {
                 const link = e.target.closest('a');
                 if (link && link.href && !link.href.startsWith('#') && !link.href.startsWith('javascript:') && !link.target && this.isDirty()) {
-                    if (!confirm('You have unsaved character changes in the Character Generator. Are you sure you want to leave and discard your progress?')) {
-                        e.preventDefault();
-                        e.stopPropagation();
-                    }
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const dest = link.href;
+                    window.rolConfirm(
+                        'You have unsaved character changes in the Character Generator. Are you sure you want to leave and discard your progress?',
+                        { title: 'Discard Unsaved Character?', confirmText: 'Leave Page', cancelText: 'Stay', danger: true }
+                    ).then(ok => {
+                        if (ok) {
+                            this.isSaved = true;
+                            window.location.href = dest;
+                        }
+                    });
                 }
             }, true);
 
@@ -3350,7 +3358,7 @@ function characterWizard() {
                 if (this.canIncSpecialization(specId, skillId, lvlKey)) {
                     this.incSpecialization(specId, skillId, lvlKey);
                 } else {
-                    alert('Not enough skill points remaining on this level to purchase this specialization.');
+                    window.rolToast('Not enough skill points remaining on this level to purchase this specialization.', 'warning');
                 }
             }
         },
@@ -3735,7 +3743,7 @@ function characterWizard() {
                     current[spellId] = [];
                     this.character.LearnedSpells = current;
                 } else {
-                    alert('Cannot learn more spells in this spellcasting category (limit reached).');
+                    window.rolToast('Cannot learn more spells in this spellcasting category (limit reached).', 'warning');
                 }
             }
         },
@@ -3764,7 +3772,7 @@ function characterWizard() {
                     current[spellId] = opts;
                     this.character.LearnedSpells = current;
                 } else {
-                    alert('Cannot learn more spell variations in this spellcasting category (limit reached).');
+                    window.rolToast('Cannot learn more spell variations in this spellcasting category (limit reached).', 'warning');
                 }
             }
         },
@@ -3987,7 +3995,7 @@ function characterWizard() {
         addItemToInventory(item) {
             const cost = item.BaseValue || 0;
             if (this.remainingWealth < cost) {
-                alert('Not enough silver pieces to purchase this item.');
+                window.rolToast('Not enough silver pieces to purchase this item.', 'warning');
                 return;
             }
 
@@ -4310,7 +4318,7 @@ function characterWizard() {
             if (!name) {
                 this.nameCheckStatus = 'invalid';
                 this.nameCheckMessage = 'Character name is required.';
-                alert('Please enter a character name to proceed.');
+                window.rolToast('Please enter a character name to proceed.', 'warning');
                 return false;
             }
             try {
@@ -4324,7 +4332,7 @@ function characterWizard() {
                 } else {
                     this.nameCheckStatus = 'invalid';
                     this.nameCheckMessage = data?.message || `Name "${name}" is already taken. Please choose another name.`;
-                    alert(this.nameCheckMessage);
+                    window.rolToast(this.nameCheckMessage, 'warning');
                     return false;
                 }
             } catch (e) {
@@ -5259,7 +5267,10 @@ function characterWizard() {
         async nextStep() {
             // Warning for unspent Point Buy points (Step 2)
             if (this.step === 2 && this.methodType === 'B' && this.pointsRemaining > 0) {
-                const proceed = confirm(`You have ${this.pointsRemaining} unspent Point Buy points! Are you sure you want to proceed to the next step without spending them?`);
+                const proceed = await window.rolConfirm(
+                    `You have ${this.pointsRemaining} unspent Point Buy points! Are you sure you want to proceed to the next step without spending them?`,
+                    { title: 'Unspent Point Buy Points', confirmText: 'Proceed Anyway', cancelText: 'Stay & Spend', danger: false }
+                );
                 if (!proceed) return;
             }
 
@@ -5268,7 +5279,10 @@ function characterWizard() {
                 for (const lvl of this.allSkillLevels) {
                     const rem = this.getLevelSkillPointsRemaining(lvl.key);
                     if (rem > 0) {
-                        const proceed = confirm(`You have ${rem} unspent Skill Points on ${lvl.fullLabel}! Skill points cannot be saved for future use and will be lost. Are you sure you want to proceed?`);
+                        const proceed = await window.rolConfirm(
+                            `You have ${rem} unspent Skill Points on ${lvl.fullLabel}! Skill points cannot be saved for future use and will be lost. Are you sure you want to proceed?`,
+                            { title: 'Unspent Skill Points', confirmText: 'Proceed Anyway', cancelText: 'Stay & Spend', danger: false }
+                        );
                         if (!proceed) return;
                     }
                 }
@@ -5280,19 +5294,19 @@ function characterWizard() {
                 if (!isNameValid) return;
 
                 if (this.isPhysicalAgeInvalid()) {
-                    alert(`Physical Age (${this.character.PhysicalAge}) must be between lowest adult age (${this.getMinPhysicalAge()}) and 150% of venerable age (${this.getMaxPhysicalAge()}).`);
+                    window.rolToast(`Physical Age (${this.character.PhysicalAge}) must be between lowest adult age (${this.getMinPhysicalAge()}) and 150% of venerable age (${this.getMaxPhysicalAge()}).`, 'warning');
                     return;
                 }
                 if (this.isMentalAgeInvalid()) {
-                    alert(`Mental Age (${this.character.MentalAge}) must be between lowest adult age (${this.getMinPhysicalAge()}) and 150% of venerable age (${this.getMaxPhysicalAge()}).`);
+                    window.rolToast(`Mental Age (${this.character.MentalAge}) must be between lowest adult age (${this.getMinPhysicalAge()}) and 150% of venerable age (${this.getMaxPhysicalAge()}).`, 'warning');
                     return;
                 }
                 if (this.isHeightFactorInvalid()) {
-                    alert(`Height Factor (${this.character.HeightFactor}) must be between 0.60 and 1.50.`);
+                    window.rolToast(`Height Factor (${this.character.HeightFactor}) must be between 0.60 and 1.50.`, 'warning');
                     return;
                 }
                 if (this.isWeightFactorInvalid()) {
-                    alert(`Weight Factor (${this.character.WeightFactor}) must be between 0.60 and 3.00.`);
+                    window.rolToast(`Weight Factor (${this.character.WeightFactor}) must be between 0.60 and 3.00.`, 'warning');
                     return;
                 }
             }
@@ -5317,7 +5331,7 @@ function characterWizard() {
                     return;
                 }
                 if (this.isPhysicalAgeInvalid() || this.isMentalAgeInvalid() || this.isHeightFactorInvalid() || this.isWeightFactorInvalid()) {
-                    alert('Please ensure Physical Age, Mental Age, Height Factor, and Weight Factor are valid on Step 8.');
+                    window.rolToast('Please ensure Physical Age, Mental Age, Height Factor, and Weight Factor are valid on Step 8.', 'warning');
                     this.step = 8;
                     return;
                 }
@@ -5402,7 +5416,7 @@ function characterWizard() {
                 return;
             }
             if (this.isPhysicalAgeInvalid() || this.isMentalAgeInvalid() || this.isHeightFactorInvalid() || this.isWeightFactorInvalid()) {
-                alert('Please ensure Physical Age, Mental Age, Height Factor, and Weight Factor are within their valid ranges before saving.');
+                window.rolToast('Please ensure Physical Age, Mental Age, Height Factor, and Weight Factor are within their valid ranges before saving.', 'warning');
                 this.step = 8;
                 return;
             }
@@ -5486,11 +5500,11 @@ function characterWizard() {
                     } else if (res.status >= 500) {
                         errMsg = 'Server error occurred while saving character.';
                     }
-                    alert(errMsg);
+                    window.rolToast(errMsg, 'error');
                 }
             } catch (e) {
                 console.error(e);
-                alert('Error connecting to server to save character: ' + (e.message || e));
+                window.rolToast('Error connecting to server to save character: ' + (e.message || e), 'error');
             }
         }
     };

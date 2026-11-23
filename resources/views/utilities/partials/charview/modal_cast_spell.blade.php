@@ -1,5 +1,5 @@
 <!-- Cast Spell Assistant Modal (Rules of Magic hb05 compliant) -->
-<div x-show="showCastSpellModal" style="display: none; z-index: 9999;" class="fixed inset-0 z-[9999] overflow-y-auto bg-slate-900/75 backdrop-blur-sm min-h-full flex items-start sm:items-center justify-center p-2 sm:p-4 pt-4 sm:pt-8" @keydown.escape.window="showCastSpellModal = false">
+<div x-show="showCastSpellModal" role="dialog" aria-modal="true" aria-label="Cast Spell or Power" style="display: none; z-index: 9999;" class="fixed inset-0 z-[9999] overflow-y-auto bg-slate-900/75 backdrop-blur-sm min-h-full flex items-start sm:items-center justify-center p-2 sm:p-4 pt-4 sm:pt-8" @keydown.escape.window="showCastSpellModal = false">
     <div class="bg-white rounded-xl shadow-2xl max-w-5xl w-full border border-slate-200 overflow-hidden relative z-[10000] my-auto flex flex-col font-sans max-h-[92vh] text-left" @click.outside="showCastSpellModal = false">
         
         <!-- Modal Header -->
@@ -34,13 +34,13 @@
             <div class="lg:col-span-7 space-y-4">
                 
                 <!-- FAVORITES & SAVED PRESETS -->
-                <div class="bg-gradient-to-r from-amber-50/90 to-stone-50 border border-amber-800/20 rounded-xl p-3 shadow-2xs space-y-2.5">
+                <div class="bg-gradient-to-r from-amber-50/90 to-stone-50 border border-amber-800/20 rounded-xl p-3 shadow-sm space-y-2.5">
                     <div class="flex items-center justify-between border-b border-amber-800/10 pb-1.5">
                         <div class="flex items-center gap-1.5 font-bold text-amber-950 text-xs uppercase tracking-wider font-serif">
                             <span>⭐ Favorite Casting Presets</span>
-                            <span class="text-[10px] bg-amber-200 text-amber-900 font-mono px-1.5 py-0.2 rounded-full font-normal" x-text="spellFavorites.length + ' saved'"></span>
+                            <span class="text-[10px] bg-amber-200 text-amber-900 font-mono px-1.5 py-0.5 rounded-full font-normal" x-text="spellFavorites.length + ' saved'"></span>
                         </div>
-                        <div x-show="savedFavoriteToast" x-transition class="text-[11px] text-emerald-800 font-bold bg-emerald-100 border border-emerald-300 px-2 py-0.5 rounded shadow-2xs">
+                        <div x-show="savedFavoriteToast" x-transition class="text-[11px] text-emerald-800 font-bold bg-emerald-100 border border-emerald-300 px-2 py-0.5 rounded shadow-sm">
                             ✓ Saved!
                         </div>
                     </div>
@@ -76,7 +76,7 @@
                         </div>
                         <button type="button" 
                                 @click="saveCurrentAsFavorite()" 
-                                class="px-3 py-1 bg-amber-600 hover:bg-amber-700 text-white rounded-lg font-bold text-xs shadow-2xs transition flex items-center justify-center gap-1 cursor-pointer shrink-0">
+                                class="px-3 py-1 bg-amber-600 hover:bg-amber-700 text-white rounded-lg font-bold text-xs shadow-sm transition flex items-center justify-center gap-1 cursor-pointer shrink-0">
                             <span>⭐</span>
                             <span>Save Favorite</span>
                         </button>
@@ -84,7 +84,7 @@
                 </div>
 
                 <!-- STEP 1: Select Spell or Power -->
-                <div class="bg-white border border-stone-300 rounded-xl p-3.5 shadow-2xs space-y-2.5">
+                <div class="bg-white border border-stone-300 rounded-xl p-3.5 shadow-sm space-y-2.5">
                     <div class="flex items-center justify-between border-b border-stone-200 pb-2">
                         <div class="flex items-center gap-1.5 font-bold text-stone-900 text-sm font-serif">
                             <span class="w-5 h-5 rounded-full bg-indigo-700 text-white flex items-center justify-center text-xs font-sans">1</span>
@@ -104,7 +104,7 @@
                                 </template>
                             </select>
                         </div>
-                        <div class="text-xs font-mono font-bold text-indigo-950 bg-indigo-50/80 border border-indigo-200/80 rounded-lg px-2.5 py-2 shadow-2xs" style="flex-shrink: 0; white-space: nowrap;">
+                        <div class="text-xs font-mono font-bold text-indigo-950 bg-indigo-50/80 border border-indigo-200/80 rounded-lg px-2.5 py-2 shadow-sm" style="flex-shrink: 0; white-space: nowrap;">
                             <span>Base: <span class="text-sm font-extrabold text-indigo-700" x-text="castSpellBPC + ' PP'"></span></span>
                         </div>
                     </div>
@@ -164,7 +164,7 @@
                 </div>
 
                 <!-- STEP 2: Variations & Parameters -->
-                <div class="bg-white border border-stone-300 rounded-xl p-3.5 shadow-2xs space-y-3">
+                <div class="bg-white border border-stone-300 rounded-xl p-3.5 shadow-sm space-y-3">
                     <div class="flex items-center justify-between border-b border-stone-200 pb-2">
                         <div class="flex items-center gap-1.5 font-bold text-stone-900 text-sm font-serif">
                             <span class="w-5 h-5 rounded-full bg-indigo-700 text-white flex items-center justify-center text-xs font-sans">2</span>
@@ -295,7 +295,7 @@
                 </div>
 
                 <!-- STEP 3: Action Points & AP Boost / Dampen -->
-                <div class="bg-white border border-stone-300 rounded-xl p-3.5 shadow-2xs space-y-2.5">
+                <div class="bg-white border border-stone-300 rounded-xl p-3.5 shadow-sm space-y-2.5">
                     <div class="flex items-center justify-between border-b border-stone-200 pb-2">
                         <div class="flex items-center gap-1.5 font-bold text-stone-900 text-sm font-serif">
                             <span class="w-5 h-5 rounded-full bg-indigo-700 text-white flex items-center justify-center text-xs font-sans">3</span>
@@ -354,7 +354,7 @@
                 </div>
 
                 <!-- STEP 4: Supernatural Activation Check & Environmental DC -->
-                <div class="bg-white border border-stone-300 rounded-xl p-3.5 shadow-2xs space-y-3">
+                <div class="bg-white border border-stone-300 rounded-xl p-3.5 shadow-sm space-y-3">
                     <div class="flex items-center justify-between border-b border-stone-200 pb-2">
                         <div class="flex items-center gap-1.5 font-bold text-stone-900 text-sm font-serif">
                             <span class="w-5 h-5 rounded-full bg-indigo-700 text-white flex items-center justify-center text-xs font-sans">4</span>
@@ -377,7 +377,7 @@
                                 <span class="font-bold text-stone-800">d20 Roll Result:</span>
                                 <div class="flex items-center gap-1.5">
                                     <template x-if="!castSpellState.isTake10">
-                                        <button type="button" @click="rollSpellD20()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-2 py-0.5 rounded font-bold text-[11px] shadow-2xs cursor-pointer flex items-center gap-1">
+                                        <button type="button" @click="rollSpellD20()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-2 py-0.5 rounded font-bold text-[11px] shadow-sm cursor-pointer flex items-center gap-1">
                                             <span>🎲 Roll</span>
                                         </button>
                                     </template>
@@ -552,7 +552,7 @@
                          }">
                         <div class="flex items-center justify-between">
                             <span class="font-bold text-xs font-serif" x-text="castOutcome.badge"></span>
-                            <span class="text-[10px] uppercase font-mono font-bold px-1.5 py-0.2 rounded bg-white/70" x-text="castSpellState.localWildMagic > 0 ? 'Wild Magic Zone' : 'Standard Zone'"></span>
+                            <span class="text-[10px] uppercase font-mono font-bold px-1.5 py-0.5 rounded bg-white/70" x-text="castSpellState.localWildMagic > 0 ? 'Wild Magic Zone' : 'Standard Zone'"></span>
                         </div>
                         <p class="text-[11px] leading-snug" x-text="castOutcome.desc"></p>
                     </div>
@@ -567,7 +567,7 @@
 
                     <!-- Actions & Copy Button -->
                     <div class="pt-2 flex items-center justify-between gap-2">
-                        <button type="button" @click="copyCastLogToClipboard()" class="flex-1 py-2 px-3 rounded-lg font-bold text-xs shadow-xs transition flex items-center justify-center gap-1.5 cursor-pointer" style="background-color: #1e293b; color: #ffffff;">
+                        <button type="button" @click="copyCastLogToClipboard()" class="flex-1 py-2 px-3 rounded-lg font-bold text-xs shadow-sm transition flex items-center justify-center gap-1.5 cursor-pointer" style="background-color: #1e293b; color: #ffffff;">
                             <span x-show="!castSpellState.copiedLog">📋 Copy Casting Summary</span>
                             <span x-show="castSpellState.copiedLog" class="font-bold" style="color: #34d399;">✓ Copied to Clipboard!</span>
                         </button>

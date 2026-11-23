@@ -303,17 +303,29 @@ class WeightedSelector
      */
     public function rollMagicMod(array $filters = []): ?object
     {
-        $query = DB::table('ref_itemmodsmagic');
+        $mods = DB::table('ref_itemmodsmagic')->get();
 
         if (isset($filters['max_pl'])) {
             $maxPl = (int)$filters['max_pl'];
-            $query->where(function ($q) use ($maxPl) {
-                $q->whereNull('PLAdd')
-                  ->orWhere('PLAdd', '<=', $maxPl);
-            });
+            $mods = $mods->filter(function ($mod) use ($maxPl) {
+                $plRaw = $mod->PLAdd ?? null;
+                if ($plRaw === null || trim((string)$plRaw) === '') {
+                    return true;
+                }
+                $plStr = trim((string)$plRaw);
+                if (is_numeric($plStr)) {
+                    return (float)$plStr <= $maxPl;
+                }
+                // Evaluate simple x-based formulas (e.g. "2*x", "x+1") at minimum x = 1
+                if (preg_match('/^[\d\.\s\+\-\*\/xX]+$/', $plStr)) {
+                    $minExpr = str_ireplace('x', '1', $plStr);
+                    $val = \App\Services\Entity\TraitEvaluator::calculateMath($minExpr);
+                    return $val <= $maxPl;
+                }
+                return true;
+            })->values();
         }
 
-        $mods = $query->get();
         if ($mods->isEmpty()) {
             return null;
         }

@@ -62,7 +62,7 @@ function application_start(): void {
         }
 
         // Build application variables from data file
-        $_APP = unserialize($data);
+        $_APP = unserialize($data, ['allowed_classes' => false]);
 
         // Clean up any stale/corrupted boolean entries in sub-arrays
         if (is_array($_APP)) {
@@ -320,8 +320,10 @@ function application_start(): void {
     }
 }
 
-// Register global error handler
-set_error_handler('handleApplicationError');
+// Register legacy global error handler only outside Laravel runtime
+if (!defined('LARAVEL_START') && !class_exists(\Illuminate\Foundation\Application::class, false)) {
+    set_error_handler('handleApplicationError');
+}
 
 // Determine production mode from environment
 $isProduction = getenv('ENVIRONMENT') === 'production' || getenv('PRODUCTION') === 'true';

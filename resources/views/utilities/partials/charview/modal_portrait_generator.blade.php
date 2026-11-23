@@ -1,5 +1,5 @@
 <!-- AI Character Portrait Generator Modal -->
-<div x-show="showPortraitModal" style="display: none; z-index: 9999;" class="fixed inset-0 z-[9999] overflow-y-auto bg-slate-900/80 backdrop-blur-sm min-h-full flex items-start sm:items-center justify-center p-2 sm:p-4 pt-4 sm:pt-8" @keydown.escape.window="showPortraitModal = false" @paste.window="if(showPortraitModal) handleClipboardPaste($event)">
+<div x-show="showPortraitModal" role="dialog" aria-modal="true" aria-label="Portrait Generator" style="display: none; z-index: 9999;" class="fixed inset-0 z-[9999] overflow-y-auto bg-slate-900/80 backdrop-blur-sm min-h-full flex items-start sm:items-center justify-center p-2 sm:p-4 pt-4 sm:pt-8" @keydown.escape.window="showPortraitModal = false" @paste.window="if(showPortraitModal) handleClipboardPaste($event)">
     <div class="bg-white rounded-2xl shadow-2xl max-w-3xl w-full border border-amber-900/30 overflow-hidden relative z-[10000] max-h-[94vh] flex flex-col my-auto"
          @click.outside="if(!isGeneratingPortraits && !isSavingPortrait) showPortraitModal = false"
          x-data="portraitGeneratorModal({{ $character ? $character->ID : 0 }}, '{{ $character ? addslashes($character->Name) : '' }}', '{{ isset($character) && $character ? addslashes(\App\Services\AI\GeminiImageService::generatePromptFromCharacter($character, $calculatedState ?? [], ['race_name' => $race->Name ?? 'Humanoid', 'templates' => (isset($templates) && $templates->isNotEmpty()) ? $templates->pluck('Name')->toArray() : [], 'classes_map' => isset($classesMap) ? collect($classesMap)->map(fn($c) => $c->Name ?? '')->toArray() : []])) : '' }}')">
@@ -24,7 +24,7 @@
             </div>
 
             <!-- Free AI Services Recommendation Banner -->
-            <div class="bg-amber-50/70 border border-amber-800/20 rounded-xl p-4 text-xs text-stone-800 space-y-3 shadow-xs">
+            <div class="bg-amber-50/70 border border-amber-800/20 rounded-xl p-4 text-xs text-stone-800 space-y-3 shadow-sm">
                 <div class="flex items-center justify-between">
                     <div class="font-bold flex items-center gap-1.5 text-amber-950 text-sm">
                         <span>🌟</span>
@@ -40,7 +40,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
                     <!-- Microsoft Designer (Most Popular Free Tier) -->
                     <button type="button" @click="copyAndLaunch('https://designer.microsoft.com/image-creator', 'Microsoft Designer (DALL-E 3)')"
-                            class="flex items-center justify-between p-3 rounded-xl bg-blue-50 hover:bg-blue-100 border-2 border-blue-400 text-blue-950 font-bold transition shadow-2xs cursor-pointer group text-left">
+                            class="flex items-center justify-between p-3 rounded-xl bg-blue-50 hover:bg-blue-100 border-2 border-blue-400 text-blue-950 font-bold transition shadow-sm cursor-pointer group text-left">
                         <div class="flex items-center gap-2.5">
                             <span class="text-xl">✨</span>
                             <div>
@@ -53,7 +53,7 @@
 
                     <!-- Bing Image Creator -->
                     <button type="button" @click="copyAndLaunch('https://www.bing.com/images/create', 'Bing Image Creator')"
-                            class="flex items-center justify-between p-3 rounded-xl bg-teal-50 hover:bg-teal-100 border-2 border-teal-400 text-teal-950 font-bold transition shadow-2xs cursor-pointer group text-left">
+                            class="flex items-center justify-between p-3 rounded-xl bg-teal-50 hover:bg-teal-100 border-2 border-teal-400 text-teal-950 font-bold transition shadow-sm cursor-pointer group text-left">
                         <div class="flex items-center gap-2.5">
                             <span class="text-xl">🎨</span>
                             <div>
@@ -66,7 +66,7 @@
 
                     <!-- Leonardo.ai (RPG Art Specialist) -->
                     <button type="button" @click="copyAndLaunch('https://leonardo.ai', 'Leonardo.ai')"
-                            class="flex items-center justify-between p-2.5 rounded-xl bg-purple-50 hover:bg-purple-100 border-2 border-purple-400 text-purple-950 font-bold transition shadow-2xs cursor-pointer group text-left">
+                            class="flex items-center justify-between p-2.5 rounded-xl bg-purple-50 hover:bg-purple-100 border-2 border-purple-400 text-purple-950 font-bold transition shadow-sm cursor-pointer group text-left">
                         <div class="flex items-center gap-2">
                             <span class="text-xl">🎭</span>
                             <div>
@@ -79,7 +79,7 @@
 
                     <!-- Pollinations.ai (No Login Instant) -->
                     <button type="button" @click="copyAndLaunch('https://pollinations.ai', 'Pollinations.ai')"
-                            class="flex items-center justify-between p-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 border-2 border-amber-400 text-amber-950 font-bold transition shadow-2xs cursor-pointer group text-left">
+                            class="flex items-center justify-between p-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 border-2 border-amber-400 text-amber-950 font-bold transition shadow-sm cursor-pointer group text-left">
                         <div class="flex items-center gap-2">
                             <span class="text-xl">⚡</span>
                             <div>
@@ -123,7 +123,7 @@
                           class="w-full px-3 py-2 border border-stone-300 rounded-xl text-xs font-serif text-stone-900 bg-white focus:ring-2 focus:ring-amber-500 focus:outline-none shadow-inner leading-relaxed"></textarea>
                 
                 <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-                    <button type="button" @click="copyPromptOnly()" class="px-3 py-1.5 rounded-lg border border-stone-300 bg-white hover:bg-stone-100 text-stone-700 text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-xs">
+                    <button type="button" @click="copyPromptOnly()" class="px-3 py-1.5 rounded-lg border border-stone-300 bg-white hover:bg-stone-100 text-stone-700 text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-sm">
                         <span>📋 Copy Prompt</span>
                     </button>
 
@@ -234,7 +234,7 @@
                 </div>
 
                 <!-- Method A: Paste Image URL -->
-                <div class="bg-white border border-stone-300 rounded-xl p-3.5 space-y-2 shadow-2xs">
+                <div class="bg-white border border-stone-300 rounded-xl p-3.5 space-y-2 shadow-sm">
                     <label class="block font-bold text-xs text-stone-800">🔗 Option A: Paste Image URL / Web Address</label>
                     <div class="flex gap-2">
                         <input type="url" x-model="imageUrlInput" placeholder="https://... (Right-click image on Microsoft Designer & Copy Image Link)"
@@ -247,7 +247,7 @@
                 </div>
 
                 <!-- Method B: Upload File or Ctrl+V Paste -->
-                <div class="bg-white border border-stone-300 rounded-xl p-3.5 space-y-2 shadow-2xs">
+                <div class="bg-white border border-stone-300 rounded-xl p-3.5 space-y-2 shadow-sm">
                     <div class="flex items-center justify-between">
                         <label class="block font-bold text-xs text-stone-800">📁 Option B: Upload Image File (or Press Ctrl+V to Paste)</label>
                         <span class="text-[11px] text-stone-500">PNG, JPG, WebP</span>
@@ -320,7 +320,7 @@ function portraitGeneratorModal(characterId, characterName, defaultPrompt) {
 
         async copyAndLaunch(url, serviceName) {
             try {
-                await navigator.clipboard.writeText(this.promptText);
+                await window.rolCopyText(this.promptText);
                 this.toastMessage = `✓ Prompt copied to clipboard! Paste it into ${serviceName}.`;
             } catch (e) {
                 this.toastMessage = `Prompt ready! Please copy from the box below and paste into ${serviceName}.`;
@@ -330,11 +330,11 @@ function portraitGeneratorModal(characterId, characterName, defaultPrompt) {
 
         async copyPromptOnly() {
             try {
-                await navigator.clipboard.writeText(this.promptText);
+                await window.rolCopyText(this.promptText);
                 this.toastMessage = '✓ Prompt copied to clipboard!';
                 setTimeout(() => { if (this.toastMessage.includes('copied')) this.toastMessage = ''; }, 3000);
             } catch (e) {
-                alert('Could not auto-copy. Please select and copy the text manually.');
+                window.rolToast('Could not auto-copy. Please select and copy the text manually.', 'warning');
             }
         },
 
@@ -504,7 +504,7 @@ function portraitGeneratorModal(characterId, characterName, defaultPrompt) {
         async uploadCustomPortrait() {
             const input = this.$refs.customFileInput;
             if (!input || !input.files || !input.files[0]) {
-                alert('Please select an image file first.');
+                window.rolToast('Please select an image file first.', 'warning');
                 return;
             }
 

@@ -11,16 +11,23 @@ use Symfony\Component\Yaml\Yaml;
 class BackupDynamicCommand extends Command
 {
     protected $signature = 'db:backup-dynamic {--file= : Custom target backup filename}';
-    protected $description = 'Backup dynamic database tables (campaigns, characters, players, parties)';
+    protected $description = 'Backup dynamic database tables (players, campaigns, characters, adventures, encounters, locations)';
 
     public function handle(): int
     {
         $backupDir = storage_path('app/backups');
         if (!is_dir($backupDir)) {
-            mkdir($backupDir, 0777, true);
+            mkdir($backupDir, 0750, true);
         }
 
-        $dynamicTables = ['campaigns', 'characters', 'players'];
+        $dynamicTables = [
+            'players',
+            'campaigns',
+            'characters',
+            'campaign_locations',
+            'campaign_adventures',
+            'campaign_encounters',
+        ];
         $backupData = [];
 
         foreach ($dynamicTables as $table) {
@@ -33,7 +40,8 @@ class BackupDynamicCommand extends Command
             }
         }
 
-        $filename = $this->option('file') ?: 'dynamic_backup_' . date('Ymd_His') . '.yaml';
+        $optFile = $this->option('file');
+        $filename = $optFile ? basename((string)$optFile) : 'dynamic_backup_' . date('Ymd_His') . '.yaml';
         $fullPath = "$backupDir/$filename";
 
         file_put_contents($fullPath, Yaml::dump($backupData, 4, 2));

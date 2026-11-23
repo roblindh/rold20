@@ -120,6 +120,17 @@ nav {
     background-color: var(--color-gray);
 }
 
+/* Prevent legacy sidebar nav styles from crushing pagination and inline navbars */
+nav[role="navigation"],
+nav.pagination-nav {
+    max-width: none !important;
+    min-width: 0 !important;
+    width: 100%;
+    overflow: visible !important;
+    border: none !important;
+    background-color: transparent !important;
+}
+
 section {
     flex: 1 1 auto;
     width: 100%;
@@ -1230,6 +1241,24 @@ h1, .rule-content h1 {
     gap: 0.5rem;
 }
 
+/* Preserve light heading text inside dark banner headers (e.g. reference/other_show) */
+.bg-slate-900 h1,
+.bg-slate-800 h1,
+.bg-stone-900 h1 {
+    color: #fde68a !important;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7) !important;
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+/* Avoid double bottom border when an H1 sits inside a bordered header container */
+.border-b h1 {
+    border-bottom: none;
+    margin-bottom: 0.25rem;
+    padding-bottom: 0;
+}
+
 /* Section Chapter Plaque (H2) - Only inside rulebook content or explicit plaques */
 .rule-content h2, .plaque-h2 {
     background: linear-gradient(135deg, #203142 0%, #15222e 100%) !important;
@@ -1856,7 +1885,7 @@ div.optionalrule p + p, .rule-content div.optionalrule p + p {
 .compendium-table th, thead th, .rule-content th {
     background: linear-gradient(180deg, #203142 0%, #15222e 100%) !important;
     color: var(--rol-text-gold) !important;
-    text-align: left !important;
+    text-align: left;
     padding: 0.65rem 0.85rem !important;
     border: none !important;
     border-bottom: 2px solid var(--rol-gold) !important;
@@ -1865,6 +1894,13 @@ div.optionalrule p + p, .rule-content div.optionalrule p + p {
     font-weight: 700 !important;
     letter-spacing: 0.03em !important;
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6) !important;
+}
+
+.compendium-table th.text-center, thead th.text-center {
+    text-align: center !important;
+}
+.compendium-table th.text-right, thead th.text-right {
+    text-align: right !important;
 }
 
 .compendium-table th a, thead th a {
@@ -2745,36 +2781,11 @@ td.cvsml, td.cvmdm, td.cvlrg, td.cvlist {
     transform: translateY(-1px) !important;
 }
 
-.dark .related-ref-box {
-    background-color: #1e293b !important;
-    border-color: rgba(217, 119, 6, 0.35) !important;
-    border-left-color: #f59e0b !important;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
-}
-
-.dark .related-ref-title {
-    color: #fbbf24 !important;
-}
-
-.dark .related-ref-link {
-    background-color: #0f172a !important;
-    border-color: rgba(217, 119, 6, 0.4) !important;
-    color: #fde68a !important;
-}
-
-.dark .related-ref-link:hover, .dark .related-ref-link:active {
-    background-color: #451a03 !important;
-    border-color: #f59e0b !important;
-    color: #fef08a !important;
-}
-
 /* ==========================================================================
    Character Viewer: Weapons & Attacks Two-Handed Toggle Button Styling
    ========================================================================== */
 .two-handed-btn-active,
-button.two-handed-btn-active,
-.bg-amber-800,
-.bg-amber-900 {
+button.two-handed-btn-active {
     background-color: #78350f !important;
     color: #ffffff !important;
     border-color: #451a03 !important;
@@ -2847,31 +2858,106 @@ button.two-handed-btn-active,
     background-color: #cbd5e1 !important;
 }
 
-/* Simulation Results & Progress Bar Colors */
-.bg-blue-600 {
-    background-color: #2563eb !important;
+/* ==========================================================================
+   Global Native Modal <dialog> & Top-Layer Toast Notifications
+   ========================================================================== */
+dialog:modal {
+    overscroll-behavior: contain;
 }
-.bg-blue-700 {
-    background-color: #1d4ed8 !important;
+dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background: rgba(15, 23, 42, 0.72);
+    backdrop-filter: blur(2px);
 }
-.bg-rose-600 {
-    background-color: #e11d48 !important;
+dialog.rol-dialog {
+    padding: 0;
+    border: 2px solid #92400e;
+    border-radius: 0.75rem;
+    max-width: 28rem;
+    width: calc(100% - 2rem);
+    background: #fefce8;
+    color: #1c1917;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    margin: auto;
+    overflow: hidden;
 }
-.bg-rose-700 {
-    background-color: #be123c !important;
+dialog.rol-dialog[open] {
+    display: flex;
+    flex-direction: column;
 }
-.bg-stone-400 {
-    background-color: #a8a29e !important;
+
+.rol-toast-region {
+    position: fixed;
+    top: 4.25rem;
+    right: 1rem;
+    z-index: 10050;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    max-width: min(24rem, calc(100vw - 2rem));
+    pointer-events: none;
 }
-.bg-red-600 {
-    background-color: #dc2626 !important;
+
+.rol-toast {
+    pointer-events: auto;
+    position: static;
+    inset: auto;
+    margin: 0;
+    padding: 0.75rem 0.9rem;
+    border-radius: 0.5rem;
+    border: 1px solid rgba(120, 53, 15, 0.4);
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    font-weight: 600;
+    width: 100%;
+    max-width: min(24rem, calc(100vw - 2rem));
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.2s ease, transform 0.2s ease, overlay 0.2s ease, display 0.2s ease;
+    transition-behavior: allow-discrete;
 }
-.text-blue-700 {
-    color: #1d4ed8 !important;
+
+.rol-toast[popover] {
+    position: fixed;
+    top: auto;
+    left: auto;
+    right: 1rem;
+    bottom: auto;
+    margin: 0;
 }
-.text-rose-700 {
-    color: #be123c !important;
+
+.rol-toast-info {
+    background: #fefce8;
+    color: #451a03;
+    border-color: #d97706;
 }
+.rol-toast-success {
+    background: #ecfdf5;
+    color: #064e3b;
+    border-color: #10b981;
+}
+.rol-toast-warning {
+    background: #fffbeb;
+    color: #78350f;
+    border-color: #f59e0b;
+}
+.rol-toast-error {
+    background: #fef2f2;
+    color: #7f1d1d;
+    border-color: #ef4444;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rol-toast {
+        transition: none;
+    }
+}
+
 
 
 

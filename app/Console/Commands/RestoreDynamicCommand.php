@@ -34,15 +34,37 @@ class RestoreDynamicCommand extends Command
             return 1;
         }
 
-        foreach ($data as $table => $rows) {
-            if (Schema::hasTable($table) && !empty($rows)) {
-                DB::table($table)->truncate();
-                $cleanRows = array_map(function ($row) {
-                    return (array)$row;
-                }, $rows);
-                DB::table($table)->insert($cleanRows);
-                $this->info("Restored $table (" . count($cleanRows) . " records)");
-            }
+        $allowedTables = [
+            'players',
+            'campaigns',
+            'characters',
+            'campaign_locations',
+            'campaign_adventures',
+            'campaign_encounters',
+        ];
+
+        Schema::disableForeignKeyConstraints();
+        try {
+            DB::transaction(function () use ($data, $allowedTables) {
+                // Restore in parent-before-child order
+                foreach ($allowedTables as $table) {
+                    if (!array_key_exists($table, $data) || !Schema::hasTable($table)) {
+                        continue;
+                    }
+                    $rows = is_array($data[$table]) ? $data[$table] : [];
+                    DB::table($table)->delete();
+                    if (!empty($rows)) {
+                        $cleanRows = array_map(fn($row) => (array)$row, $rows);
+                        // Chunk inserts (20 rows/chunk safely stays under SQLite's 999 parameter limit even for 45-col tables)
+                        foreach (array_chunk($cleanRows, 20) as $chunk) {
+                            DB::table($table)->insert($chunk);
+                        }
+                    }
+                    $this->info("Restored $table (" . count($rows) . " records)");
+                }
+            });
+        } finally {
+            Schema::enableForeignKeyConstraints();
         }
 
         $this->info("<info>Dynamic data restored successfully!</info>");

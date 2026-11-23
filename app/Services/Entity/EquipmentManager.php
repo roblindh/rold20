@@ -329,6 +329,12 @@ class EquipmentManager
             return false;
         }
 
+        // Consumables: Alchemy, Food & Drink, Potions & Oils, Other Consumables (Subtypes 22, 29, 39, 72)
+        // Check before Type 8 (Services) so Food & Drink (Subtype 29) remains stackable
+        if (in_array($subtypeId, [22, 29, 39, 72])) {
+            return true;
+        }
+
         // Services (Type 8) are non-stackable
         if ($typeId === 8) {
             return false;
@@ -351,11 +357,6 @@ class EquipmentManager
 
         // Valuables (Type 9, Subtypes 51-56: Gems, art objects, bullion/bars, coins) are stackable
         if ($typeId === 9 || in_array($subtypeId, [51, 52, 53, 54, 55, 56]) || !empty($arr['is_valuable'])) {
-            return true;
-        }
-
-        // Consumables: Alchemy, Food & Drink, Potions & Oils, Other Consumables (Subtypes 22, 29, 39, 72)
-        if (in_array($subtypeId, [22, 29, 39, 72])) {
             return true;
         }
 
@@ -487,6 +488,7 @@ class EquipmentManager
     }
 
     protected static ?array $refItemsCache = null;
+    protected static ?array $refItemTypesCache = null;
     protected static ?array $refItemSubtypesCache = null;
     protected static ?array $refItemModsMundaneCache = null;
     protected static ?array $refItemModsMagicCache = null;
@@ -498,6 +500,21 @@ class EquipmentManager
      */
     public static function loadItemReferenceTables(): void
     {
+        if (self::$refItemTypesCache === null) {
+            try {
+                self::$refItemTypesCache = DB::table('ref_itemtypes')
+                    ->get()
+                    ->keyBy('ID')
+                    ->map(fn($r) => (array)$r)
+                    ->toArray();
+            } catch (\Throwable $e) {
+                $cacheFile = dirname(__DIR__, 3) . '/storage/framework/cache/app_data.php';
+                if (file_exists($cacheFile)) {
+                    $appData = require $cacheFile;
+                    self::$refItemTypesCache = $appData['itemtypes'] ?? [];
+                }
+            }
+        }
         if (self::$refItemSubtypesCache === null) {
             try {
                 self::$refItemSubtypesCache = DB::table('ref_itemsubtypes')
@@ -609,7 +626,13 @@ class EquipmentManager
         $traitBlocks = [];
 
         // 1. Resolve base item reference data
-        $refId = (int)($arr['item_id'] ?? $arr['ref_id'] ?? (is_numeric($arr['ID'] ?? null) ? $arr['ID'] : 0) ?? (is_numeric($arr['id'] ?? null) ? $arr['id'] : 0));
+        $refId = (int)(
+            $arr['item_id']
+            ?? $arr['ref_id']
+            ?? (is_numeric($arr['ID'] ?? null) ? $arr['ID'] : null)
+            ?? (is_numeric($arr['id'] ?? null) ? $arr['id'] : null)
+            ?? 0
+        );
         $baseRef = null;
         if ($refId > 0 && isset(self::$refItemsCache[$refId])) {
             $baseRef = self::$refItemsCache[$refId];
@@ -658,7 +681,7 @@ class EquipmentManager
         $typeId = (int)($arr['ItemTypeID'] ?? $arr['item_type_id'] ?? $arr['item_type'] ?? $arr['ItemType'] ?? $baseRef['ItemTypeID'] ?? $baseRef['Type'] ?? 0);
         $subtypeId = (int)($arr['Subtype'] ?? $arr['subtype'] ?? $baseRef['Subtype'] ?? 0);
         $isWeapon = ($typeId === 2) || in_array($subtypeId, [6, 7, 9, 10, 40]);
-        $isProjectile = ($subtypeId === 7) || in_array($subtypeId, [5, 6, 7]);
+        $isProjectile = ($subtypeId === 7);
         $isShield = ($subtypeId === 9);
         $isArmor = ($typeId === 3) || in_array($subtypeId, [11, 12, 13, 14, 15, 16, 17, 18, 19, 41, 42, 43, 44, 45, 46]);
 
@@ -748,19 +771,27 @@ class EquipmentManager
             if ($matId > 0 && isset(self::$refMaterialsCache[$matId])) {
                 $parsedMat = self::$refMaterialsCache[$matId];
             } else {
-                $matName = (string)($arr['material'] ?? $arr['Mat'] ?? $arr['Material'] ?? '');
-                if (empty($matName) && !empty($name)) {
-                    if (!empty(self::$refMaterialsCache)) {
-                        foreach (self::$refMaterialsCache as $mat) {
-                            $mN = (string)($mat['Name'] ?? '');
-                            if (!empty($mN) && stripos($name, $mN) !== false) {
-                                $parsedMat = $mat;
-                                break;
-                            }
-                            if ($mN === 'Mithril' && (stripos($name, 'Mithral') !== false || stripos($name, 'Mithril') !== false)) {
-                                $parsedMat = $mat;
-                                break;
-                            }
+                $matName = trim((string)($arr['material'] ?? $arr['Mat'] ?? $arr['Material'] ?? ''));
+                if (!empty($matName) && !empty(self::$refMaterialsCache)) {
+                    $normalizedMat = (strcasecmp($matName, 'Mithral') === 0) ? 'Mithril' : $matName;
+                    foreach (self::$refMaterialsCache as $mat) {
+                        $mN = (string)($mat['Name'] ?? '');
+                        if (!empty($mN) && strcasecmp($normalizedMat, $mN) === 0) {
+                            $parsedMat = $mat;
+                            break;
+                        }
+                    }
+                }
+                if (!$parsedMat && empty($matName) && !empty($name) && !empty(self::$refMaterialsCache)) {
+                    foreach (self::$refMaterialsCache as $mat) {
+                        $mN = (string)($mat['Name'] ?? '');
+                        if (!empty($mN) && preg_match('/\b' . preg_quote($mN, '/') . '\b/i', $name)) {
+                            $parsedMat = $mat;
+                            break;
+                        }
+                        if ($mN === 'Mithril' && preg_match('/\bMithr[ai]l\b/i', $name)) {
+                            $parsedMat = $mat;
+                            break;
                         }
                     }
                 }

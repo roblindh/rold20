@@ -464,11 +464,13 @@ class cExpressionParser {
                 }
             } else if ($this->currentToken == "/") {
                 if ($this->GetNextToken()) {
-                    $result /= $this->EvaluatePowers();
+                    $divisor = $this->EvaluatePowers();
+                    $result = ($divisor != 0) ? ($result / $divisor) : 0.0;
                 }
             } else if ($this->currentToken == "%") {
                 if ($this->GetNextToken()) {
-                    $result %= $this->EvaluatePowers();
+                    $divisor = (int) $this->EvaluatePowers();
+                    $result = ($divisor != 0) ? ($result % $divisor) : 0;
                     // Math.Fmod?
                 }
             } else
@@ -731,12 +733,12 @@ class cExpressionParser {
                         if ($this->GetNextToken()) {
                             if ($this->GetNextToken()) {
                                 $count = (int) $this->EvaluateAssignment();
-                                $count = ($count == NULL || $count <= 0) ? 1 : $count;
+                                $count = ($count == NULL || $count <= 0) ? 1 : min($count, 1000);
                                 if ($this->GetNextToken()) {
-                                    $temp = $this->EvaluateAssignment();
+                                    $temp = max(1, (int) $this->EvaluateAssignment());
                                     $result = 0.0;
                                     for (; $count > 0; $count--) {
-                                        $result += mt_rand(1, (int) $temp);
+                                        $result += mt_rand(1, $temp);
                                     }
                                     $this->GetNextToken();
                                 }
@@ -749,9 +751,9 @@ class cExpressionParser {
                         if ($this->GetNextToken()) {
                             if ($this->GetNextToken()) {
                                 $count = (int) $this->EvaluateAssignment();
-                                $count = ($count == NULL || $count <= 0) ? 1 : $count;
+                                $count = ($count == NULL || $count <= 0) ? 1 : min($count, 1000);
                                 if ($this->GetNextToken()) {
-                                    $temp = (int) $this->EvaluateAssignment();
+                                    $temp = max(2, (int) $this->EvaluateAssignment());
                                     $result = 0.0;
                                     for (; $count > 0; $count--) {
                                         $result += (float) $this->RollOpenEndedDie($temp);
@@ -772,18 +774,18 @@ class cExpressionParser {
                         if ($this->GetNextToken()) {
                             if ($this->GetNextToken()) {
                                 $rollCount = (int) $this->EvaluateAssignment();
-                                $rollCount = ($rollCount == NULL || $rollCount < 0) ? 1 : $rollCount;
+                                $rollCount = ($rollCount == NULL || $rollCount <= 0) ? 1 : min($rollCount, 500);
                             }
                         } else
                             break;
                         if ($this->GetNextToken()) {
                             $diceCount = (int) $this->EvaluateAssignment();
-                            $diceCount = ($diceCount == NULL || $diceCount < 0) ? 1 : $diceCount;
+                            $diceCount = ($diceCount == NULL || $diceCount <= 0) ? 1 : min($diceCount, 100);
                         } else
                             break;
                         if ($this->GetNextToken()) {
                             $diceSize = (int) $this->EvaluateAssignment();
-                            $diceSize = ($diceSize == NULL || $diceSize < 0) ? 1 : $diceSize;
+                            $diceSize = ($diceSize == NULL || $diceSize <= 0) ? 1 : $diceSize;
                         } else
                             break;
                         if ($this->GetNextToken()) {

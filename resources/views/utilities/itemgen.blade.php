@@ -56,7 +56,7 @@
             <button type="button" @click="generateItem()" :disabled="loading"
                     class="btn-rol-primary">
                 <span x-show="!loading">⚡ Generate Item</span>
-                <span x-show="loading" class="animate-spin">⏳</span>
+                <span x-show="loading" class="animate-pulse">⏳</span>
             </button>
             <button type="button" @click="resetForm()"
                     class="btn-rol-secondary">
@@ -67,7 +67,7 @@
 
     <!-- Catalog Import Notification Banner -->
     <template x-if="importNotification">
-        <div class="p-3 bg-emerald-50 border border-emerald-300 rounded-xl text-xs text-emerald-900 flex items-center justify-between shadow-xs transition">
+        <div class="p-3 bg-emerald-50 border border-emerald-300 rounded-xl text-xs text-emerald-900 flex items-center justify-between shadow-sm transition">
             <div class="flex items-center gap-2">
                 <span class="text-base leading-none">✓</span>
                 <div>
@@ -276,7 +276,7 @@
                 <button type="button" @click="generateItem()" :disabled="loading"
                         class="flex-1 btn-rol-primary py-2.5 text-sm flex items-center justify-center gap-2 cursor-pointer">
                     <span x-show="!loading">⚡ Generate Stat Box &amp; Config</span>
-                    <span x-show="loading" class="animate-spin">⏳ Calculating...</span>
+                    <span x-show="loading" class="animate-pulse">⏳ Calculating...</span>
                 </button>
                 <button type="button" @click="resetForm()"
                         class="btn-rol-secondary px-4 py-2.5 text-sm cursor-pointer">

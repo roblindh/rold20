@@ -3,49 +3,49 @@
 @section('content')
 <div class="space-y-6">
     <!-- View Switcher -->
-    <div class="flex items-center gap-2 border-b border-slate-200 pb-3">
-        <a href="{{ route('reference.equipment', [], false) }}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-bold transition bg-slate-100 hover:bg-slate-200 text-slate-700">
+    <div class="flex items-center gap-2 border-b border-amber-900/20 pb-3">
+        <a href="{{ route('reference.equipment', [], false) }}" class="btn-rol-secondary text-xs py-1.5 px-3">
             <span>🔍 Search View</span>
         </a>
-        <a href="{{ route('reference.equipment.list', [], false) }}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-bold transition bg-amber-800 text-white shadow-sm" style="background-color: #8b1a1a;">
+        <span class="btn-rol-primary text-xs py-1.5 px-3 cursor-default">
             <span>📋 Complete List &amp; Information Boxes</span>
-        </a>
+        </span>
     </div>
 
     <!-- Page Header -->
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-4">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-amber-900/20 pb-4">
         <div>
-            <h1 class="text-2xl font-bold text-slate-900 flex items-center gap-2">
-                <span>🛡️</span> Equipment & Items - List
+            <h1 class="text-2xl font-bold flex items-center gap-2">
+                <span>🛡️</span> Equipment &amp; Items - List
             </h1>
-            <p class="text-slate-600 text-sm mt-1">Complete catalogue of weapons, armor, shields, adventuring gear, vehicles, and wondrous items with full tables.</p>
+            <p class="text-stone-700 text-sm mt-1">Complete catalogue of weapons, armor, shields, adventuring gear, vehicles, and wondrous items with full tables.</p>
         </div>
     </div>
 
     <!-- Ruleset Explanatory Guide -->
-    <div class="bg-indigo-50/50 border border-indigo-200 rounded-xl p-5 text-xs text-indigo-950 space-y-2 shadow-2xs">
-        <div class="font-bold text-sm text-indigo-900 flex items-center gap-1.5">
-            <span>🛡️</span> Equipment Economy & Item Rules
+    <div class="parchment-card p-5 text-xs space-y-3">
+        <div class="font-bold text-sm text-stone-900 flex items-center gap-1.5 font-serif">
+            <span>🛡️</span> Equipment Economy &amp; Item Rules
         </div>
-        <p class="leading-relaxed text-slate-700">
+        <p class="leading-relaxed text-stone-700">
             RoL d20 standardizes currency, weapon traits, and gear encumbrance:
         </p>
         <div class="grid grid-cols-1 md:grid-cols-4 gap-3 pt-1">
-            <div class="bg-white p-3 rounded-lg border border-indigo-100 shadow-2xs">
-                <span class="font-bold text-slate-900 block mb-0.5">Silver Standard</span>
-                <span class="text-slate-600">Base prices are listed in silver pieces (sp). Standard conversion: 10 cp = 1 sp, 10 sp = 1 gp, 10 gp = 1 pp.</span>
+            <div class="parchment-inset p-3 rounded-lg shadow-sm">
+                <span class="font-bold text-amber-950 block mb-1">Silver Standard</span>
+                <span class="text-stone-700 leading-relaxed">Base prices are listed in silver pieces (sp). Standard conversion: 10 cp = 1 sp, 10 sp = 1 gp, 10 gp = 1 pp.</span>
             </div>
-            <div class="bg-white p-3 rounded-lg border border-indigo-100 shadow-2xs">
-                <span class="font-bold text-slate-900 block mb-0.5">Weight & Encumbrance</span>
-                <span class="text-slate-600">Weights are measured in metric kilograms (kg). Encumbrance thresholds are determined by your character's Strength score.</span>
+            <div class="parchment-inset p-3 rounded-lg shadow-sm">
+                <span class="font-bold text-amber-950 block mb-1">Weight &amp; Encumbrance</span>
+                <span class="text-stone-700 leading-relaxed">Weights are measured in metric kilograms (kg). Encumbrance thresholds are determined by your character's Strength score.</span>
             </div>
-            <div class="bg-white p-3 rounded-lg border border-indigo-100 shadow-2xs">
-                <span class="font-bold text-slate-900 block mb-0.5">Weapon Sizes</span>
-                <span class="text-slate-600">Weapons must match creature size category. Wielding inappropriately sized weapons imparts attack or AP penalties.</span>
+            <div class="parchment-inset p-3 rounded-lg shadow-sm">
+                <span class="font-bold text-amber-950 block mb-1">Weapon Sizes</span>
+                <span class="text-stone-700 leading-relaxed">Weapons must match creature size category. Wielding inappropriately sized weapons imparts attack or AP penalties.</span>
             </div>
-            <div class="bg-white p-3 rounded-lg border border-indigo-100 shadow-2xs">
-                <span class="font-bold text-slate-900 block mb-0.5">Masterwork & Magic</span>
-                <span class="text-slate-600">Masterwork gear confers bonuses to attack, checks, or armor check penalties, and can be enchanted with supernatural properties.</span>
+            <div class="parchment-inset p-3 rounded-lg shadow-sm">
+                <span class="font-bold text-amber-950 block mb-1">Masterwork &amp; Magic</span>
+                <span class="text-stone-700 leading-relaxed">Masterwork gear confers bonuses to attack, checks, or armor check penalties, and can be enchanted with supernatural properties.</span>
             </div>
         </div>
     </div>

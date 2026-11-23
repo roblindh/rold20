@@ -11,7 +11,9 @@ use App\Models\Dynamic\Character;
 use App\Services\Entity\EntityEngine;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 class RolApiController extends Controller
 {
@@ -209,13 +211,28 @@ class RolApiController extends Controller
     }
 
     /**
+     * Strip GM-only secrets from encounter payloads unless the caller is an authenticated GM.
+     */
+    private function sanitizeEncounterForViewer(CampaignEncounter $encounter): array
+    {
+        $data = $encounter->toArray();
+        $user = Auth::user();
+        $isGm = $user && method_exists($user, 'isGM') && $user->isGM();
+        if (!$isGm) {
+            unset($data['gm_notes'], $data['traps_and_hazards'], $data['resolution_notes']);
+        }
+        return $data;
+    }
+
+    /**
      * List encounters for a campaign.
      */
     public function getCampaignEncounters(int $campaignId): JsonResponse
     {
         $encounters = CampaignEncounter::where('campaign_id', $campaignId)
             ->orderBy('id')
-            ->get();
+            ->get()
+            ->map(fn (CampaignEncounter $e) => $this->sanitizeEncounterForViewer($e));
 
         return response()->json($encounters);
     }
@@ -230,7 +247,7 @@ class RolApiController extends Controller
             return response()->json(['error' => 'Encounter not found'], 404);
         }
 
-        return response()->json($encounter);
+        return response()->json($this->sanitizeEncounterForViewer($encounter));
     }
 
     /**
@@ -252,15 +269,16 @@ class RolApiController extends Controller
                     'name' => $char->Name,
                     'campaign_id' => $char->Campaign,
                     'player_id' => $char->Player,
-                    'image_url' => $char->image_path ?? null,
+                    'image_url' => $char->ImagePath ?? null,
                     'token_data' => $this->formatCharacterForMapper($char, $extracted),
                 ];
             } catch (\Throwable $e) {
+                Log::error("RolApiController getCampaignCharacters failed for char #{$char->ID}: " . $e->getMessage(), ['exception' => $e]);
                 $results[] = [
                     'id' => $char->ID,
                     'name' => $char->Name,
                     'campaign_id' => $char->Campaign,
-                    'error' => $e->getMessage(),
+                    'error' => config('app.debug') ? $e->getMessage() : 'Failed to calculate character statistics.',
                 ];
             }
         }
@@ -288,7 +306,7 @@ class RolApiController extends Controller
             'name' => $char->Name,
             'campaign_id' => $char->Campaign,
             'player_id' => $char->Player,
-            'image_url' => $char->image_path ?? null,
+            'image_url' => $char->ImagePath ?? null,
             'token_data' => $this->formatCharacterForMapper($char, $extracted),
             'statblock' => $extracted,
         ]);
@@ -430,7 +448,7 @@ class RolApiController extends Controller
             'size' => 1,
             'color' => '#10b981', // Emerald green for player characters
             'attacks' => $parsedAttacks,
-            'description' => ($s['race_str'] ?? '') . ($s['class_str'] ? ' ' . $s['class_str'] : ''),
+            'description' => ($s['race_str'] ?? '') . (!empty($s['class_str']) ? ' ' . $s['class_str'] : ''),
             'character_id' => $char->ID,
             'campaign_id' => $char->Campaign,
         ];

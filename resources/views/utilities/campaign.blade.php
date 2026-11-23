@@ -49,6 +49,7 @@
                         onchange="if (this.value) window.location.href = '{{ route('utilities.campaign', [], false) }}?campaign=' + this.value"
                         class="select-rol text-xs py-1 max-w-[200px] sm:max-w-xs truncate">
                     <option value="">-- Select Campaign --</option>
+                    @php $myCampIds = isset($myCampaigns) ? $myCampaigns->pluck('ID')->all() : []; @endphp
                     @if(isset($myCampaigns) && $myCampaigns->isNotEmpty())
                         <optgroup label="My Campaigns">
                             @foreach($myCampaigns as $c)
@@ -60,9 +61,11 @@
                     @endif
                     <optgroup label="All Campaigns">
                         @foreach($campaigns as $c)
-                            <option value="{{ $c->ID }}" {{ ($activeCampaign && $activeCampaign->ID == $c->ID) ? 'selected' : '' }}>
-                                🏰 {{ $c->Name }} (GM: {{ $c->GMName ?? 'GM' }})
-                            </option>
+                            @if(!in_array($c->ID, $myCampIds))
+                                <option value="{{ $c->ID }}" {{ ($activeCampaign && $activeCampaign->ID == $c->ID) ? 'selected' : '' }}>
+                                    🏰 {{ $c->Name }} (GM: {{ $c->GMName ?? 'GM' }})
+                                </option>
+                            @endif
                         @endforeach
                     </optgroup>
                 </select>
@@ -89,7 +92,9 @@
         @if($activeCampaign)
             @php
                 $camp = $activeCampaign;
-                $isMyCamp = !auth()->check() || ($camp->GameMaster === auth()->id() || auth()->user()->isGM());
+                $isMyCamp = auth()->check()
+                    ? ((int)$camp->GameMaster === (int)auth()->id() || auth()->user()->isGM())
+                    : (bool)(env('PHPUNIT_TESTSUITE') || app()->environment('testing'));
                 $campChars = $characters->where('Campaign', $camp->ID)->values();
                 if ($campChars->isEmpty()) {
                     $campChars = $characters->where('CampaignID', $camp->ID)->values();
@@ -112,7 +117,7 @@
                     }
                 }
             @endphp
-            <div class="parchment-card shadow-lg rounded-2xl overflow-hidden border border-amber-900/20" x-data="{ activeTab: '{{ request('tab', 'adventures') }}' }">
+            <div class="parchment-card shadow-lg rounded-2xl overflow-hidden border border-amber-900/20" x-data="{ activeTab: @js(request('tab', 'adventures')) }">
                 <!-- Card Top Banner -->
                 <div class="px-6 py-4 border-b border-amber-900/20 flex flex-col md:flex-row md:items-center justify-between gap-3 bg-amber-950/5">
                     <div>
@@ -136,7 +141,7 @@
                                     class="btn-rol-secondary text-xs py-1.5 px-3 cursor-pointer">
                                 <span>✏️</span> Edit Campaign
                             </button>
-                            <form action="{{ route('utilities.campaign.delete', ['id' => $camp->ID], false) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete campaign \'{{ addslashes($camp->Name) }}\'?');" class="inline">
+                            <form action="{{ route('utilities.campaign.delete', ['id' => $camp->ID], false) }}" method="POST" onsubmit="return window.rolConfirmForm(this, 'Are you sure you want to delete campaign \'{{ addslashes($camp->Name) }}\'?', { title: 'Delete Campaign', confirmText: 'Delete', danger: true });" class="inline">
                                 @csrf
                                 <button type="submit" class="btn-rol-danger text-xs py-1.5 px-3" title="Delete Campaign">
                                     <span>🗑️</span> Delete
@@ -158,28 +163,28 @@
                             :class="activeTab === 'adventures' ? 'modal-tab-active' : 'modal-tab-inactive'"
                             class="modal-tab-btn">
                         <span>📜</span> Adventures &amp; Encounters
-                        <span class="px-1.5 py-0.2 rounded-full text-[10px] font-mono font-bold"
+                        <span class="px-1.5 py-0.5 rounded-full text-[10px] font-mono font-bold"
                               :class="activeTab === 'adventures' ? 'bg-amber-400 text-slate-950' : 'bg-slate-200 text-slate-700'">{{ $campAdventures->count() }} / {{ $campEncounters->count() }}</span>
                     </button>
                     <button type="button" @click="activeTab = 'locations'"
                             :class="activeTab === 'locations' ? 'modal-tab-active' : 'modal-tab-inactive'"
                             class="modal-tab-btn">
                         <span>📍</span> Locations &amp; POIs
-                        <span class="px-1.5 py-0.2 rounded-full text-[10px] font-mono font-bold"
+                        <span class="px-1.5 py-0.5 rounded-full text-[10px] font-mono font-bold"
                               :class="activeTab === 'locations' ? 'bg-amber-400 text-slate-950' : 'bg-slate-200 text-slate-700'">{{ $campLocations->count() }}</span>
                     </button>
                     <button type="button" @click="activeTab = 'party'"
                             :class="activeTab === 'party' ? 'modal-tab-active' : 'modal-tab-inactive'"
                             class="modal-tab-btn">
                         <span>👥</span> Party &amp; NPCs
-                        <span class="px-1.5 py-0.2 rounded-full text-[10px] font-mono font-bold"
+                        <span class="px-1.5 py-0.5 rounded-full text-[10px] font-mono font-bold"
                               :class="activeTab === 'party' ? 'bg-amber-400 text-slate-950' : 'bg-slate-200 text-slate-700'">{{ $campChars->count() }} / {{ $campNpcs->count() }}</span>
                     </button>
                     <button type="button" @click="activeTab = 'vault'"
                             :class="activeTab === 'vault' ? 'modal-tab-active' : 'modal-tab-inactive'"
                             class="modal-tab-btn">
                         <span>💎</span> Campaign Vault
-                        <span class="px-1.5 py-0.2 rounded-full text-[10px] font-mono font-bold"
+                        <span class="px-1.5 py-0.5 rounded-full text-[10px] font-mono font-bold"
                               :class="activeTab === 'vault' ? 'bg-amber-400 text-slate-950' : 'bg-slate-200 text-slate-700'">{{ count($vaultItems) }}</span>
                     </button>
                     <button type="button" @click="activeTab = 'rules'"
@@ -220,7 +225,7 @@
                                 @php
                                     $advEncounters = $campEncounters->where('adventure_id', $adv->id)->values();
                                 @endphp
-                                <div class="bg-amber-50/60 border border-amber-900/20 rounded-xl overflow-hidden shadow-xs" x-data="{ expanded: true }">
+                                <div class="bg-amber-50/60 border border-amber-900/20 rounded-xl overflow-hidden shadow-sm" x-data="{ expanded: true }">
                                     <!-- Adventure Header -->
                                     <div class="px-4 py-3 bg-amber-900/5 border-b border-amber-900/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                                         <div class="flex items-center gap-2 cursor-pointer flex-1" @click="expanded = !expanded">
@@ -276,18 +281,18 @@
                                                     $encTreasureSp = is_array($encTreasure) ? ($encTreasure['coins_sp'] ?? 0) : 0;
                                                     $encTreasureItems = is_array($encTreasure) ? ($encTreasure['items'] ?? (array_is_list($encTreasure) ? $encTreasure : [])) : [];
                                                 @endphp
-                                                <div class="p-3 bg-white border border-stone-200 rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:border-amber-400 transition shadow-2xs">
+                                                <div class="p-3 bg-white border border-stone-200 rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:border-amber-400 transition shadow-sm">
                                                     <div class="space-y-1 flex-1">
                                                         <div class="flex items-center gap-2 flex-wrap">
                                                             <span class="font-bold text-xs text-stone-900 font-serif">{{ $enc->name }}</span>
-                                                            <span class="text-[10px] font-bold px-1.5 py-0.2 rounded bg-amber-100 text-amber-900 border border-amber-300">
+                                                            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300">
                                                                 EL {{ $enc->encounter_level }}
                                                             </span>
-                                                            <span class="text-[10px] font-mono text-emerald-700 font-bold bg-emerald-50 px-1.5 py-0.2 rounded border border-emerald-200">
+                                                            <span class="text-[10px] font-mono text-emerald-700 font-bold bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">
                                                                 {{ number_format((int)$enc->xp_award) }} XP
                                                             </span>
                                                             @if($encTreasureSp > 0 || !empty($encTreasureItems))
-                                                                <span class="text-[10px] font-mono font-bold bg-amber-50 text-amber-900 border border-amber-200 px-1.5 py-0.2 rounded inline-flex items-center gap-1">
+                                                                <span class="text-[10px] font-mono font-bold bg-amber-50 text-amber-900 border border-amber-200 px-1.5 py-0.5 rounded inline-flex items-center gap-1">
                                                                     <span>🪙</span> {{ $encTreasureSp > 0 ? number_format($encTreasureSp) . ' sp' : '' }}{{ ($encTreasureSp > 0 && !empty($encTreasureItems)) ? ' • ' : '' }}{{ !empty($encTreasureItems) ? count($encTreasureItems) . ' Loot Item' . (count($encTreasureItems) > 1 ? 's' : '') : '' }}
                                                                 </span>
                                                             @endif
@@ -307,13 +312,13 @@
                                                                     @endphp
                                                                     @if($hasFoeLore)
                                                                         <button type="button" @click="openNpcLoreModal({{ json_encode($foe) }})"
-                                                                                class="bg-indigo-50 hover:bg-indigo-100 text-indigo-900 px-1.5 py-0.2 rounded border border-indigo-200 text-[10px] inline-flex items-center gap-1 cursor-pointer transition"
+                                                                                class="bg-indigo-50 hover:bg-indigo-100 text-indigo-900 px-1.5 py-0.5 rounded border border-indigo-200 text-[10px] inline-flex items-center gap-1 cursor-pointer transition"
                                                                                 title="Click to inspect Lore, Personality, Connections &amp; Stat Block">
                                                                             <span>🎭</span>
                                                                             <span>{{ $foe['count'] ?? 1 }}x {{ $foe['name'] ?? 'Creature' }} (Lvl {{ $foe['level'] ?? 1 }}, {{ $foe['hp'] ?? 10 }} HP)</span>
                                                                         </button>
                                                                     @else
-                                                                        <span class="bg-stone-100 px-1.5 py-0.2 rounded border border-stone-200 text-[10px]">
+                                                                        <span class="bg-stone-100 px-1.5 py-0.5 rounded border border-stone-200 text-[10px]">
                                                                             {{ $foe['count'] ?? 1 }}x {{ $foe['name'] ?? 'Creature' }} (Lvl {{ $foe['level'] ?? 1 }}, {{ $foe['hp'] ?? 10 }} HP)
                                                                         </span>
                                                                     @endif
@@ -330,13 +335,13 @@
                                                                         @endphp
                                                                         @if($hasLootLore)
                                                                             <button type="button" @click="openLootLoreIdx = (openLootLoreIdx === {{ $lIdx }} ? null : {{ $lIdx }})"
-                                                                                    class="bg-amber-50 hover:bg-amber-100 text-amber-950 px-1.5 py-0.2 rounded border border-amber-300 text-[10px] inline-flex items-center gap-1 cursor-pointer transition"
+                                                                                    class="bg-amber-50 hover:bg-amber-100 text-amber-950 px-1.5 py-0.5 rounded border border-amber-300 text-[10px] inline-flex items-center gap-1 cursor-pointer transition"
                                                                                     title="Click to view Appearance &amp; Background History">
                                                                                 <span>🏺</span>
                                                                                 <span>{{ $lootItem['name'] ?? 'Item' }}@if(!empty($lootItem['value'])) ({{ number_format((float)$lootItem['value']) }} sp)@endif</span>
                                                                             </button>
                                                                         @else
-                                                                            <span class="bg-stone-100 px-1.5 py-0.2 rounded border border-stone-200 text-[10px]">
+                                                                            <span class="bg-stone-100 px-1.5 py-0.5 rounded border border-stone-200 text-[10px]">
                                                                                 {{ $lootItem['name'] ?? 'Item' }}@if(!empty($lootItem['value'])) ({{ number_format((float)$lootItem['value']) }} sp)@endif
                                                                             </span>
                                                                         @endif
@@ -370,7 +375,7 @@
                                                     </div>
 
                                                     <div class="flex items-center gap-2.5 shrink-0 self-end sm:self-center">
-                                                        <span class="text-xs uppercase font-extrabold tracking-wider px-2.5 py-1 rounded-md border shadow-xs inline-flex items-center gap-1 shrink-0
+                                                        <span class="text-xs uppercase font-extrabold tracking-wider px-2.5 py-1 rounded-md border shadow-sm inline-flex items-center gap-1 shrink-0
                                                             {{ ($enc->status ?? 'planned') === 'completed' ? 'bg-emerald-600 text-white border-emerald-700' : '' }}
                                                             {{ ($enc->status ?? 'planned') === 'in_progress' ? 'bg-amber-500 text-amber-950 border-amber-600' : '' }}
                                                             {{ ($enc->status ?? 'planned') === 'planned' ? 'bg-sky-100 text-sky-900 border-sky-300' : '' }}
@@ -379,7 +384,7 @@
                                                         </span>
                                                         <!-- Direct Launch to Encounter Tracker -->
                                                         <a href="{{ route('utilities.combattracker', ['campaign' => $camp->ID, 'encounter' => $enc->id], false) }}"
-                                                           class="btn-rol-primary text-xs py-1 px-2.5 flex items-center gap-1 font-bold shadow-xs"
+                                                           class="btn-rol-primary text-xs py-1 px-2.5 flex items-center gap-1 font-bold shadow-sm"
                                                            title="Launch in Encounter Tracker">
                                                             <span>⚔️</span> Run Encounter
                                                         </a>
@@ -429,18 +434,18 @@
                                                 $encTreasureSp = is_array($encTreasure) ? ($encTreasure['coins_sp'] ?? 0) : 0;
                                                 $encTreasureItems = is_array($encTreasure) ? ($encTreasure['items'] ?? (array_is_list($encTreasure) ? $encTreasure : [])) : [];
                                             @endphp
-                                            <div class="p-3 bg-white border border-stone-200 rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs hover:border-amber-400 transition">
+                                            <div class="p-3 bg-white border border-stone-200 rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm hover:border-amber-400 transition">
                                                 <div class="space-y-1 flex-1">
                                                     <div class="flex items-center gap-2 flex-wrap">
                                                         <span class="font-bold text-xs text-stone-900 font-serif">{{ $enc->name }}</span>
-                                                        <span class="text-[10px] font-bold px-1.5 py-0.2 rounded bg-amber-100 text-amber-900 border border-amber-300">
+                                                        <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300">
                                                             EL {{ $enc->encounter_level }}
                                                         </span>
-                                                        <span class="text-[10px] font-mono text-emerald-700 font-bold bg-emerald-50 px-1.5 py-0.2 rounded border border-emerald-200">
+                                                        <span class="text-[10px] font-mono text-emerald-700 font-bold bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">
                                                             {{ number_format((int)$enc->xp_award) }} XP
                                                         </span>
                                                         @if($encTreasureSp > 0 || !empty($encTreasureItems))
-                                                            <span class="text-[10px] font-mono font-bold bg-amber-50 text-amber-900 border border-amber-200 px-1.5 py-0.2 rounded inline-flex items-center gap-1">
+                                                            <span class="text-[10px] font-mono font-bold bg-amber-50 text-amber-900 border border-amber-200 px-1.5 py-0.5 rounded inline-flex items-center gap-1">
                                                                 <span>🪙</span> {{ $encTreasureSp > 0 ? number_format($encTreasureSp) . ' sp' : '' }}{{ ($encTreasureSp > 0 && !empty($encTreasureItems)) ? ' • ' : '' }}{{ !empty($encTreasureItems) ? count($encTreasureItems) . ' Loot Item' . (count($encTreasureItems) > 1 ? 's' : '') : '' }}
                                                             </span>
                                                         @endif
@@ -460,13 +465,13 @@
                                                                 @endphp
                                                                 @if($hasFoeLore)
                                                                     <button type="button" @click="openNpcLoreModal({{ json_encode($foe) }})"
-                                                                            class="bg-indigo-50 hover:bg-indigo-100 text-indigo-900 px-1.5 py-0.2 rounded border border-indigo-200 text-[10px] inline-flex items-center gap-1 cursor-pointer transition"
+                                                                            class="bg-indigo-50 hover:bg-indigo-100 text-indigo-900 px-1.5 py-0.5 rounded border border-indigo-200 text-[10px] inline-flex items-center gap-1 cursor-pointer transition"
                                                                             title="Click to inspect Lore, Personality, Connections &amp; Stat Block">
                                                                         <span>🎭</span>
                                                                         <span>{{ $foe['count'] ?? 1 }}x {{ $foe['name'] ?? 'Creature' }} (Lvl {{ $foe['level'] ?? 1 }}, {{ $foe['hp'] ?? 10 }} HP)</span>
                                                                     </button>
                                                                 @else
-                                                                    <span class="bg-stone-100 px-1.5 py-0.2 rounded border border-stone-200 text-[10px]">
+                                                                    <span class="bg-stone-100 px-1.5 py-0.5 rounded border border-stone-200 text-[10px]">
                                                                         {{ $foe['count'] ?? 1 }}x {{ $foe['name'] ?? 'Creature' }} (Lvl {{ $foe['level'] ?? 1 }}, {{ $foe['hp'] ?? 10 }} HP)
                                                                     </span>
                                                                 @endif
@@ -483,13 +488,13 @@
                                                                     @endphp
                                                                     @if($hasLootLore)
                                                                         <button type="button" @click="openLootLoreIdx = (openLootLoreIdx === {{ $lIdx }} ? null : {{ $lIdx }})"
-                                                                                class="bg-amber-50 hover:bg-amber-100 text-amber-950 px-1.5 py-0.2 rounded border border-amber-300 text-[10px] inline-flex items-center gap-1 cursor-pointer transition"
+                                                                                class="bg-amber-50 hover:bg-amber-100 text-amber-950 px-1.5 py-0.5 rounded border border-amber-300 text-[10px] inline-flex items-center gap-1 cursor-pointer transition"
                                                                                 title="Click to view Appearance &amp; Background History">
                                                                             <span>🏺</span>
                                                                             <span>{{ $lootItem['name'] ?? 'Item' }}@if(!empty($lootItem['value'])) ({{ number_format((float)$lootItem['value']) }} sp)@endif</span>
                                                                         </button>
                                                                     @else
-                                                                        <span class="bg-stone-100 px-1.5 py-0.2 rounded border border-stone-200 text-[10px]">
+                                                                        <span class="bg-stone-100 px-1.5 py-0.5 rounded border border-stone-200 text-[10px]">
                                                                             {{ $lootItem['name'] ?? 'Item' }}@if(!empty($lootItem['value'])) ({{ number_format((float)$lootItem['value']) }} sp)@endif
                                                                         </span>
                                                                     @endif
@@ -522,7 +527,7 @@
                                                     @endif
                                                 </div>
                                                 <div class="flex items-center gap-2.5 shrink-0">
-                                                    <span class="text-xs uppercase font-extrabold tracking-wider px-2.5 py-1 rounded-md border shadow-xs inline-flex items-center gap-1 shrink-0
+                                                    <span class="text-xs uppercase font-extrabold tracking-wider px-2.5 py-1 rounded-md border shadow-sm inline-flex items-center gap-1 shrink-0
                                                         {{ ($enc->status ?? 'planned') === 'completed' ? 'bg-emerald-600 text-white border-emerald-700' : '' }}
                                                         {{ ($enc->status ?? 'planned') === 'in_progress' ? 'bg-amber-500 text-amber-950 border-amber-600' : '' }}
                                                         {{ ($enc->status ?? 'planned') === 'planned' ? 'bg-sky-100 text-sky-900 border-sky-300' : '' }}
@@ -530,7 +535,7 @@
                                                         {{ ($enc->status ?? 'planned') === 'completed' ? '✓ Completed' : (($enc->status ?? 'planned') === 'in_progress' ? '⚔️ In Progress' : ucfirst(str_replace('_', ' ', $enc->status ?? 'planned'))) }}
                                                     </span>
                                                     <a href="{{ route('utilities.combattracker', ['campaign' => $camp->ID, 'encounter' => $enc->id], false) }}"
-                                                       class="btn-rol-primary text-xs py-1 px-2.5 flex items-center gap-1 font-bold shadow-xs"
+                                                       class="btn-rol-primary text-xs py-1 px-2.5 flex items-center gap-1 font-bold shadow-sm"
                                                        title="Launch in Encounter Tracker">
                                                         <span>⚔️</span> Run Encounter
                                                     </a>
@@ -585,7 +590,7 @@
                                     $locInventory = !empty($loc->inventory_and_services) ? (is_string($loc->inventory_and_services) ? json_decode($loc->inventory_and_services, true) : $loc->inventory_and_services) : [];
                                     $locRumors = !empty($loc->rumors_and_hooks) ? (is_string($loc->rumors_and_hooks) ? json_decode($loc->rumors_and_hooks, true) : $loc->rumors_and_hooks) : [];
                                 @endphp
-                                <div class="bg-amber-50/60 border border-amber-900/20 rounded-xl p-4 space-y-3 shadow-2xs hover:border-amber-400 transition flex flex-col justify-between">
+                                <div class="bg-amber-50/60 border border-amber-900/20 rounded-xl p-4 space-y-3 shadow-sm hover:border-amber-400 transition flex flex-col justify-between">
                                     <div class="space-y-2">
                                         <div class="flex items-center justify-between gap-2 border-b border-amber-900/10 pb-2">
                                             <div class="flex items-center gap-2">
@@ -684,7 +689,7 @@
                             $curPartyLimit = \App\Services\ItemGeneration\ProceduralItemFactory::getSettlementGPLimitSP($curPartyLoc);
                             $isNoShopParty = in_array(strtolower(trim($curPartyLoc)), ['dungeon', 'wilderness', 'none', 'uninhabited', 'ruin', 'ruins', 'wild', 'road', 'camp', 'cave', 'caves']);
                         @endphp
-                        <div class="bg-gradient-to-r from-amber-900/10 via-amber-800/5 to-transparent border border-amber-900/25 rounded-xl p-3.5 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-2xs">
+                        <div class="bg-gradient-to-r from-amber-900/10 via-amber-800/5 to-transparent border border-amber-900/25 rounded-xl p-3.5 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm">
                             <div class="flex items-center gap-3">
                                 <span class="text-2xl">
                                     @if(in_array(strtolower($curPartyLoc), ['dungeon', 'ruin', 'crypt', 'cave'])) 🗝️
@@ -712,10 +717,10 @@
                                 <div class="flex items-center gap-2 shrink-0 flex-wrap">
                                     <label for="party_location_select" class="text-xs font-bold text-amber-950 uppercase">Set Location:</label>
                                     <select id="party_location_select"
-                                            x-data="{ locVal: '{{ $curPartyLoc }}' }"
+                                            x-data="{ locVal: @js($curPartyLoc) }"
                                             x-model="locVal"
                                             @change="updatePartyLocation({{ $camp->ID }}, locVal)"
-                                            class="bg-white border border-amber-900/30 rounded-lg px-2.5 py-1 text-xs font-semibold text-stone-900 focus:ring-2 focus:ring-amber-500 shadow-xs">
+                                            class="bg-white border border-amber-900/30 rounded-lg px-2.5 py-1 text-xs font-semibold text-stone-900 focus:ring-2 focus:ring-amber-500 shadow-sm">
                                         <optgroup label="Adventure Environments">
                                             <option value="Dungeon" {{ strcasecmp($curPartyLoc, 'Dungeon') === 0 ? 'selected' : '' }}>🗝️ Dungeon (No shops / 0 sp limit)</option>
                                             <option value="Wilderness" {{ strcasecmp($curPartyLoc, 'Wilderness') === 0 ? 'selected' : '' }}>🌲 Wilderness (No shops / 0 sp limit)</option>
@@ -778,7 +783,7 @@
                         <!-- Party Members Grid -->
                         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                             @forelse($campChars as $char)
-                                <div class="bg-white border border-stone-200 rounded-xl p-4 space-y-3 shadow-2xs hover:border-amber-400 transition flex flex-col justify-between">
+                                <div class="bg-white border border-stone-200 rounded-xl p-4 space-y-3 shadow-sm hover:border-amber-400 transition flex flex-col justify-between">
                                     <div class="space-y-2">
                                         <div class="flex items-center justify-between gap-2 border-b border-stone-100 pb-2">
                                             <div>
@@ -816,7 +821,7 @@
                                             View Sheet &rarr;
                                         </a>
                                         @if($isMyCamp)
-                                            <form action="{{ route('utilities.campaign.remove-character', ['id' => $camp->ID], false) }}" method="POST" onsubmit="return confirm('Remove {{ addslashes($char->Name) }} from party?');" class="inline">
+                                            <form action="{{ route('utilities.campaign.remove-character', ['id' => $camp->ID], false) }}" method="POST" onsubmit="return window.rolConfirmForm(this, 'Remove {{ addslashes($char->Name) }} from party?', { title: 'Remove Party Member', confirmText: 'Remove', danger: true });" class="inline">
                                                 @csrf
                                                 <input type="hidden" name="CharacterID" value="{{ $char->ID }}">
                                                 <button type="submit" class="text-rose-600 hover:text-rose-800 text-[11px] font-bold">
@@ -856,7 +861,7 @@
 
                             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                                 @forelse($campNpcs as $npc)
-                                    <div class="bg-white border border-stone-200 rounded-xl p-4 space-y-3 shadow-2xs hover:border-amber-400 transition flex flex-col justify-between">
+                                    <div class="bg-white border border-stone-200 rounded-xl p-4 space-y-3 shadow-sm hover:border-amber-400 transition flex flex-col justify-between">
                                         <div class="space-y-2">
                                             <div class="flex items-center justify-between gap-2 border-b border-stone-100 pb-2">
                                                 <div>
@@ -914,7 +919,7 @@
                                                 </a>
                                             </div>
                                             @if($isMyCamp)
-                                                <form action="{{ route('utilities.campaign.remove-character', ['id' => $camp->ID], false) }}" method="POST" onsubmit="return confirm('Remove NPC {{ addslashes($npc->Name) }} from campaign?');" class="inline">
+                                                <form action="{{ route('utilities.campaign.remove-character', ['id' => $camp->ID], false) }}" method="POST" onsubmit="return window.rolConfirmForm(this, 'Remove NPC {{ addslashes($npc->Name) }} from campaign?', { title: 'Remove NPC', confirmText: 'Remove', danger: true });" class="inline">
                                                     @csrf
                                                     <input type="hidden" name="CharacterID" value="{{ $npc->ID }}">
                                                     <button type="submit" class="text-rose-600 hover:text-rose-800 text-[11px] font-bold">
@@ -1098,7 +1103,7 @@
     <!-- ========================================================================= -->
 
     <!-- Create Campaign Modal -->
-    <div x-show="showCreateModal" style="display: none; z-index: 9999;" class="fixed inset-0 z-[9999] overflow-y-auto bg-slate-900/75 backdrop-blur-sm min-h-full flex items-start sm:items-center justify-center p-2 sm:p-4 pt-4 sm:pt-8" @keydown.escape.window="showCreateModal = false">
+    <div x-show="showCreateModal" role="dialog" aria-modal="true" aria-label="Create Campaign" style="display: none; z-index: 9999;" class="fixed inset-0 z-[9999] overflow-y-auto bg-slate-900/75 backdrop-blur-sm min-h-full flex items-start sm:items-center justify-center p-2 sm:p-4 pt-4 sm:pt-8" @keydown.escape.window="showCreateModal = false">
         <div class="bg-white rounded-xl shadow-2xl max-w-lg w-full border border-slate-200 overflow-hidden relative z-[10000] max-h-[92vh] flex flex-col my-auto" @click.outside="showCreateModal = false">
             <div class="px-6 py-4 flex items-center justify-between border-b border-slate-700 rounded-t-xl shrink-0" style="background-color: #3a4f63; color: #ffffff;">
                 <div class="font-bold text-lg flex items-center gap-2" style="color: #ffffff;">
@@ -1179,7 +1184,7 @@
     </div>
 
     <!-- Edit Campaign Modal -->
-    <div x-show="showEditModal" style="display: none; z-index: 9999;" class="fixed inset-0 z-[9999] overflow-y-auto bg-slate-900/75 backdrop-blur-sm min-h-full flex items-start sm:items-center justify-center p-2 sm:p-4 pt-4 sm:pt-8" @keydown.escape.window="showEditModal = false">
+    <div x-show="showEditModal" role="dialog" aria-modal="true" aria-label="Edit Campaign" style="display: none; z-index: 9999;" class="fixed inset-0 z-[9999] overflow-y-auto bg-slate-900/75 backdrop-blur-sm min-h-full flex items-start sm:items-center justify-center p-2 sm:p-4 pt-4 sm:pt-8" @keydown.escape.window="showEditModal = false">
         <div class="bg-white rounded-xl shadow-2xl max-w-lg w-full border border-slate-200 overflow-hidden relative z-[10000] max-h-[92vh] flex flex-col my-auto" @click.outside="showEditModal = false">
             <div class="px-6 py-4 flex items-center justify-between border-b border-slate-700 rounded-t-xl shrink-0" style="background-color: #3a4f63; color: #ffffff;">
                 <div class="font-bold text-lg flex items-center gap-2" style="color: #ffffff;">
@@ -1260,7 +1265,7 @@
     </div>
 
     <!-- Adventure Modal (Create & Edit) -->
-    <div x-show="showAdventureModal" style="display: none; z-index: 9999;" class="fixed inset-0 z-[9999] overflow-y-auto bg-slate-900/75 backdrop-blur-sm min-h-full flex items-start sm:items-center justify-center p-2 sm:p-4 pt-4 sm:pt-8" @keydown.escape.window="showAdventureModal = false">
+    <div x-show="showAdventureModal" role="dialog" aria-modal="true" aria-label="Adventure Details" style="display: none; z-index: 9999;" class="fixed inset-0 z-[9999] overflow-y-auto bg-slate-900/75 backdrop-blur-sm min-h-full flex items-start sm:items-center justify-center p-2 sm:p-4 pt-4 sm:pt-8" @keydown.escape.window="showAdventureModal = false">
         <div class="bg-white rounded-xl shadow-2xl max-w-lg w-full border border-slate-200 overflow-hidden relative z-[10000] max-h-[92vh] flex flex-col my-auto" @click.outside="showAdventureModal = false">
             <div class="px-6 py-4 flex items-center justify-between border-b border-slate-700 rounded-t-xl shrink-0" style="background-color: #3a4f63; color: #ffffff;">
                 <div class="font-bold text-lg flex items-center gap-2" style="color: #ffffff;">
@@ -1318,7 +1323,7 @@
     </div>
 
     <!-- Encounter Modal (Create & Edit with Full Non-Combat & Combat Support) -->
-    <div x-show="showEncounterModal" style="display: none; z-index: 9999;" class="fixed inset-0 z-[9999] overflow-y-auto bg-slate-900/75 backdrop-blur-sm min-h-full flex items-start sm:items-center justify-center p-2 sm:p-4 pt-4 sm:pt-8" @keydown.escape.window="showEncounterModal = false">
+    <div x-show="showEncounterModal" role="dialog" aria-modal="true" aria-label="Encounter Details" style="display: none; z-index: 9999;" class="fixed inset-0 z-[9999] overflow-y-auto bg-slate-900/75 backdrop-blur-sm min-h-full flex items-start sm:items-center justify-center p-2 sm:p-4 pt-4 sm:pt-8" @keydown.escape.window="showEncounterModal = false">
         <div class="bg-white rounded-xl shadow-2xl max-w-2xl w-full border border-slate-200 overflow-hidden relative z-[10000] max-h-[92vh] flex flex-col my-auto" @click.outside="showEncounterModal = false">
             <div class="px-6 py-4 flex items-center justify-between border-b border-slate-700 rounded-t-xl shrink-0" style="background-color: #3a4f63; color: #ffffff;">
                 <div class="font-bold text-lg flex items-center gap-2" style="color: #ffffff;">
@@ -1405,7 +1410,7 @@
 
                     <div class="space-y-2 max-h-56 overflow-y-auto pr-0.5">
                         <template x-for="(trap, tIdx) in encForm.traps_and_hazards" :key="tIdx">
-                            <div class="bg-white p-2.5 rounded-lg border border-amber-200 shadow-2xs space-y-2">
+                            <div class="bg-white p-2.5 rounded-lg border border-amber-200 shadow-sm space-y-2">
                                 <div class="grid grid-cols-12 gap-2 items-center">
                                     <div class="col-span-5">
                                         <label class="text-[10px] font-bold text-stone-600 uppercase block">Trap / Hazard Name</label>
@@ -1469,7 +1474,7 @@
                         </div>
                         <div class="flex items-center gap-2 flex-wrap" x-show="foesOpen">
                             <!-- Min / Max EL Range -->
-                            <div class="flex items-center gap-1 bg-white border border-indigo-200 rounded-lg px-2 py-0.5 shadow-2xs text-[11px]">
+                            <div class="flex items-center gap-1 bg-white border border-indigo-200 rounded-lg px-2 py-0.5 shadow-sm text-[11px]">
                                 <span class="font-bold text-indigo-900">EL:</span>
                                 <input type="number" x-model.number="foeMinEl" min="1" max="40" placeholder="Min" class="w-9 text-center font-mono font-bold text-xs text-slate-900 border-0 focus:outline-none" title="Minimum Encounter Level">
                                 <span class="text-slate-400">–</span>
@@ -1505,7 +1510,7 @@
 
                         <!-- Foe Item Rows -->
                         <template x-for="(m, idx) in encForm.monsters_and_npcs" :key="idx">
-                            <div class="bg-white p-2 rounded-lg border border-slate-200 shadow-2xs hover:border-amber-400 transition space-y-2" x-data="{ showFoeLore: Boolean(m.appearance || m.personality || m.history || m.connections) }">
+                            <div class="bg-white p-2 rounded-lg border border-slate-200 shadow-sm hover:border-amber-400 transition space-y-2" x-data="{ showFoeLore: Boolean(m.appearance || m.personality || m.history || m.connections) }">
                                 <div class="enc-foe-row">
                                     <!-- Monster Name with Datalist Autocomplete & Treasure Tag -->
                                     <div class="enc-foe-col-name flex items-center gap-1.5 min-w-0">
@@ -1586,7 +1591,7 @@
                         </div>
                         <div class="flex items-center gap-2 flex-wrap">
                             <button type="button" @click="rollEncounterTreasureFromFoes()" :disabled="isRollingTreasure"
-                                    class="text-xs bg-amber-600 hover:bg-amber-700 text-white font-bold px-3 py-1 rounded-lg border border-amber-700 shadow-xs flex items-center gap-1 cursor-pointer transition"
+                                    class="text-xs bg-amber-600 hover:bg-amber-700 text-white font-bold px-3 py-1 rounded-lg border border-amber-700 shadow-sm flex items-center gap-1 cursor-pointer transition"
                                     title="Generate encounter treasure scaled directly to the Foes & Monsters List (using ref_creatures.Treasure relative to EL)">
                                 <span x-show="!isRollingTreasure">⚔️ Generate Foe Treasure</span>
                                 <span x-show="isRollingTreasure">⌛ Generating...</span>
@@ -1605,7 +1610,7 @@
                     </div>
 
                     <!-- Foe Treasure Breakdown Notice -->
-                    <div x-show="encounterTreasureSummary" class="p-2 bg-amber-100/90 border border-amber-300 rounded-lg text-[11px] text-amber-950 flex items-center justify-between gap-2 shadow-2xs">
+                    <div x-show="encounterTreasureSummary" class="p-2 bg-amber-100/90 border border-amber-300 rounded-lg text-[11px] text-amber-950 flex items-center justify-between gap-2 shadow-sm">
                         <div class="flex items-center gap-1.5 min-w-0">
                             <span>💡</span>
                             <span class="font-medium" x-text="encounterTreasureSummary"></span>
@@ -1633,7 +1638,7 @@
                         </div>
 
                         <template x-for="(it, tIdx) in encForm.treasure_rewards.items" :key="tIdx">
-                            <div class="bg-white p-1.5 rounded-lg border border-slate-200 shadow-2xs space-y-1.5" x-data="{ showLootLore: false }">
+                            <div class="bg-white p-1.5 rounded-lg border border-slate-200 shadow-sm space-y-1.5" x-data="{ showLootLore: false }">
                                 <div class="grid grid-cols-12 gap-2 items-center">
                                     <div class="col-span-5">
                                         <input type="text" x-model="it.name" placeholder="Item Name (e.g. +1 Dagger, Potion)"
@@ -1702,7 +1707,7 @@
     </div>
 
     <!-- Location Modal (Create & Edit) -->
-    <div x-show="showLocationModal" style="display: none; z-index: 9999;" class="fixed inset-0 z-[9999] overflow-y-auto bg-slate-900/75 backdrop-blur-sm min-h-full flex items-start sm:items-center justify-center p-2 sm:p-4 pt-4 sm:pt-8" @keydown.escape.window="showLocationModal = false">
+    <div x-show="showLocationModal" role="dialog" aria-modal="true" aria-label="Location Details" style="display: none; z-index: 9999;" class="fixed inset-0 z-[9999] overflow-y-auto bg-slate-900/75 backdrop-blur-sm min-h-full flex items-start sm:items-center justify-center p-2 sm:p-4 pt-4 sm:pt-8" @keydown.escape.window="showLocationModal = false">
         <div class="bg-white rounded-xl shadow-2xl max-w-xl w-full border border-slate-200 overflow-hidden relative z-[10000] max-h-[92vh] flex flex-col my-auto" @click.outside="showLocationModal = false">
             <div class="px-6 py-4 flex items-center justify-between border-b border-slate-700 rounded-t-xl shrink-0" style="background-color: #3a4f63; color: #ffffff;">
                 <div class="font-bold text-lg flex items-center gap-2" style="color: #ffffff;">
@@ -1781,7 +1786,7 @@
     </div>
 
     <!-- Add Existing PC Modal -->
-    <div x-show="showAddPcModal" style="display: none; z-index: 9999;" class="fixed inset-0 z-[9999] overflow-y-auto bg-slate-900/75 backdrop-blur-sm min-h-full flex items-start sm:items-center justify-center p-2 sm:p-4 pt-4 sm:pt-8" @keydown.escape.window="showAddPcModal = false">
+    <div x-show="showAddPcModal" role="dialog" aria-modal="true" aria-label="Add Character to Campaign" style="display: none; z-index: 9999;" class="fixed inset-0 z-[9999] overflow-y-auto bg-slate-900/75 backdrop-blur-sm min-h-full flex items-start sm:items-center justify-center p-2 sm:p-4 pt-4 sm:pt-8" @keydown.escape.window="showAddPcModal = false">
         <div class="bg-white rounded-xl shadow-2xl max-w-lg w-full border border-slate-200 overflow-hidden relative z-[10000] max-h-[92vh] flex flex-col my-auto" @click.outside="showAddPcModal = false">
             <div class="px-6 py-4 flex items-center justify-between border-b border-slate-700 rounded-t-xl shrink-0" style="background-color: #3a4f63; color: #ffffff;">
                 <div class="font-bold text-lg flex items-center gap-2" style="color: #ffffff;">
@@ -1820,7 +1825,7 @@
     </div>
 
     <!-- Restored Award XP & Treasure Modal -->
-    <div x-show="showAwardModal" style="display: none; z-index: 9999;" class="fixed inset-0 z-[9999] overflow-y-auto bg-slate-900/75 backdrop-blur-sm min-h-full flex items-start sm:items-center justify-center p-2 sm:p-4 pt-4 sm:pt-8" @keydown.escape.window="showAwardModal = false">
+    <div x-show="showAwardModal" role="dialog" aria-modal="true" aria-label="Grant XP &amp; Treasure Rewards" style="display: none; z-index: 9999;" class="fixed inset-0 z-[9999] overflow-y-auto bg-slate-900/75 backdrop-blur-sm min-h-full flex items-start sm:items-center justify-center p-2 sm:p-4 pt-4 sm:pt-8" @keydown.escape.window="showAwardModal = false">
         <div class="bg-white rounded-2xl shadow-2xl max-w-4xl w-full border border-slate-300 overflow-hidden relative z-[10000] max-h-[92vh] flex flex-col my-auto" @click.outside="showAwardModal = false">
             <div class="px-6 py-4 flex items-center justify-between border-b border-slate-700 rounded-t-2xl shrink-0" style="background-color: #2b3d52; color: #ffffff;">
                 <div class="flex items-center gap-2">
@@ -1866,7 +1871,7 @@
                         <div class="text-xs font-bold text-slate-700 uppercase tracking-wider">Individual Character Breakdown &amp; Bonus XP:</div>
                         <div class="space-y-1.5 max-h-48 overflow-y-auto pr-1">
                             <template x-for="pc in awardParty" :key="pc.ID">
-                                <div class="p-2 bg-white rounded-lg border border-slate-200 shadow-2xs flex flex-wrap items-center justify-between gap-2 text-xs">
+                                <div class="p-2 bg-white rounded-lg border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-2 text-xs">
                                     <div class="flex items-center gap-2">
                                         <span class="font-bold text-slate-900 font-serif" x-text="pc.Name"></span>
                                         <span class="text-[10px] text-slate-500" x-text="'Lvl ' + pc.Level + ' • Current ' + Number(pc.ExperiencePts || 0).toLocaleString() + ' XP'"></span>
@@ -1932,7 +1937,7 @@
                     <!-- Custom Silver Per Character Rows -->
                     <div x-show="awardData.treasure_mode === 'custom'" class="space-y-1.5 pt-1">
                         <template x-for="pc in awardParty" :key="pc.ID">
-                            <div class="p-2 bg-white rounded-lg border border-slate-200 shadow-2xs flex items-center justify-between gap-2 text-xs">
+                            <div class="p-2 bg-white rounded-lg border border-slate-200 shadow-sm flex items-center justify-between gap-2 text-xs">
                                 <span class="font-bold text-slate-900 font-serif" x-text="pc.Name"></span>
                                 <div class="flex items-center gap-1 font-mono">
                                     <input type="number" :name="'char_silver[' + pc.ID + ']'" x-model.number="awardData.char_silver[pc.ID]" placeholder="0" min="0"
@@ -1960,7 +1965,7 @@
 
                     <div class="space-y-2">
                         <template x-for="(it, iIdx) in awardData.items" :key="iIdx">
-                            <div class="p-2.5 bg-white rounded-xl border border-slate-200 shadow-2xs space-y-2" x-data="{ showAwardItemLore: false }">
+                            <div class="p-2.5 bg-white rounded-xl border border-slate-200 shadow-sm space-y-2" x-data="{ showAwardItemLore: false }">
                                 <input type="hidden" :name="'items[' + iIdx + '][config]'" :value="it.config || ''">
                                 <input type="hidden" :name="'items[' + iIdx + '][traits]'" :value="it.traits || ''">
                                 <input type="hidden" :name="'items[' + iIdx + '][mods]'" :value="it.mods || ''">
@@ -2038,7 +2043,7 @@
     <!-- ============================================================= -->
     <!-- SELL VAULT ITEMS MODAL (LIQUIDATION TO VAULT TREASURY)        -->
     <!-- ============================================================= -->
-    <div x-show="showSellVaultModal" style="display: none; z-index: 9999;" class="fixed inset-0 z-[9999] overflow-y-auto bg-slate-900/75 backdrop-blur-sm min-h-full flex items-start sm:items-center justify-center p-2 sm:p-4 pt-4 sm:pt-8" @keydown.escape.window="showSellVaultModal = false">
+    <div x-show="showSellVaultModal" role="dialog" aria-modal="true" aria-label="Sell Vault Items" style="display: none; z-index: 9999;" class="fixed inset-0 z-[9999] overflow-y-auto bg-slate-900/75 backdrop-blur-sm min-h-full flex items-start sm:items-center justify-center p-2 sm:p-4 pt-4 sm:pt-8" @keydown.escape.window="showSellVaultModal = false">
         <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full border border-slate-300 overflow-hidden relative z-[10000] max-h-[92vh] flex flex-col my-auto p-6 space-y-4" @click.outside="showSellVaultModal = false">
             <div class="flex items-center justify-between border-b border-slate-200 pb-3">
                 <div class="flex items-center gap-2.5">
@@ -2089,8 +2094,8 @@
             </div>
 
             <!-- Toast / Message -->
-            <div x-show="sellVaultToastMessage" x-text="sellVaultToastMessage" class="p-2.5 bg-emerald-100 text-emerald-900 border border-emerald-300 rounded-lg text-xs font-bold shadow-xs"></div>
-            <div x-show="sellVaultError" x-text="sellVaultError" class="p-2.5 bg-rose-100 text-rose-900 border border-rose-300 rounded-lg text-xs font-bold shadow-xs"></div>
+            <div x-show="sellVaultToastMessage" x-text="sellVaultToastMessage" class="p-2.5 bg-emerald-100 text-emerald-900 border border-emerald-300 rounded-lg text-xs font-bold shadow-sm"></div>
+            <div x-show="sellVaultError" x-text="sellVaultError" class="p-2.5 bg-rose-100 text-rose-900 border border-rose-300 rounded-lg text-xs font-bold shadow-sm"></div>
 
             <template x-if="filteredVaultToSell.length === 0">
                 <div class="p-8 text-center text-slate-400 italic bg-slate-50 rounded-xl border border-slate-200">
@@ -2101,7 +2106,7 @@
             <!-- Items to Sell List -->
             <div class="space-y-1.5 max-h-72 overflow-y-auto pr-1" x-show="filteredVaultToSell.length > 0">
                 <template x-for="(item, vIdx) in filteredVaultToSell" :key="item.uid || item.id || vIdx">
-                    <label class="bg-white border hover:border-emerald-400 p-2.5 rounded-lg flex items-center justify-between gap-3 shadow-2xs transition cursor-pointer"
+                    <label class="bg-white border hover:border-emerald-400 p-2.5 rounded-lg flex items-center justify-between gap-3 shadow-sm transition cursor-pointer"
                            :class="selectedVaultItemsToSell.includes(item.uid || item.id || vIdx) ? 'border-emerald-500 bg-emerald-50/40 ring-1 ring-emerald-400' : 'border-slate-200'">
                         <div class="flex items-center gap-2.5 min-w-0 flex-1">
                             <input type="checkbox" :value="item.uid || item.id || vIdx" x-model="selectedVaultItemsToSell" class="rounded text-emerald-600 focus:ring-emerald-500 w-4 h-4 cursor-pointer">
@@ -2109,10 +2114,10 @@
                                 <div class="flex items-center gap-1.5 flex-wrap">
                                     <span class="font-bold text-slate-900 truncate" x-text="item.name || item.Name || 'Item'"></span>
                                     <template x-if="isVaultValuable(item)">
-                                        <span class="text-[9px] px-1.5 py-0.2 bg-emerald-100 text-emerald-800 rounded font-bold">💎 Valuable (100%)</span>
+                                        <span class="text-[9px] px-1.5 py-0.5 bg-emerald-100 text-emerald-800 rounded font-bold">💎 Valuable (100%)</span>
                                     </template>
                                     <template x-if="!isVaultValuable(item)">
-                                        <span class="text-[9px] px-1.5 py-0.2 bg-slate-100 text-slate-700 rounded font-bold">⚔️ Gear (50%)</span>
+                                        <span class="text-[9px] px-1.5 py-0.5 bg-slate-100 text-slate-700 rounded font-bold">⚔️ Gear (50%)</span>
                                     </template>
                                 </div>
                                 <div class="text-[10px] text-slate-500 font-mono">
@@ -2150,7 +2155,7 @@
     </div>
 
     <!-- NPC / Encounter Foe Lore & Stat Block Modal -->
-    <div x-show="showNpcModal" style="display: none; z-index: 9999;" class="fixed inset-0 z-[9999] overflow-y-auto bg-slate-900/75 backdrop-blur-sm min-h-full flex items-start sm:items-center justify-center p-2 sm:p-4 pt-4 sm:pt-8" @keydown.escape.window="showNpcModal = false">
+    <div x-show="showNpcModal" role="dialog" aria-modal="true" aria-label="NPC Lore &amp; Stat Block" style="display: none; z-index: 9999;" class="fixed inset-0 z-[9999] overflow-y-auto bg-slate-900/75 backdrop-blur-sm min-h-full flex items-start sm:items-center justify-center p-2 sm:p-4 pt-4 sm:pt-8" @keydown.escape.window="showNpcModal = false">
         <div class="bg-white rounded-2xl shadow-2xl max-w-3xl w-full border border-slate-300 overflow-hidden relative z-[10000] max-h-[92vh] flex flex-col my-auto" @click.outside="showNpcModal = false">
             <div class="px-6 py-4 flex items-center justify-between border-b border-slate-700 rounded-t-2xl shrink-0" style="background-color: #3a4f63; color: #ffffff;">
                 <div class="flex items-center gap-2.5">
@@ -2354,7 +2359,7 @@ function campaignAdmin() {
 
         async submitAwardForm() {
             if (!this.awardCamp || !this.awardCamp.ID) {
-                alert('No campaign selected.');
+                window.rolToast('No campaign selected.', 'warning');
                 return;
             }
             const url = `/utilities/campaign/${this.awardCamp.ID}/award`;
@@ -2383,11 +2388,11 @@ function campaignAdmin() {
                     const targetCampId = this.awardCamp.ID;
                     window.location.href = `{{ route('utilities.campaign', [], false) }}?campaign=${targetCampId}&tab=party`;
                 } else {
-                    alert(data.message || 'Failed to grant rewards.');
+                    window.rolToast(data.message || 'Failed to grant rewards.', 'error');
                 }
             } catch (e) {
                 console.error('Error submitting award form:', e);
-                alert('Error submitting rewards: ' + e.message);
+                window.rolToast('Error submitting rewards: ' + e.message, 'error');
             }
         },
 
@@ -2692,7 +2697,7 @@ function campaignAdmin() {
                 if (data.success) {
                     window.location.reload();
                 } else {
-                    alert(data.message || 'Failed to save adventure.');
+                    window.rolToast(data.message || 'Failed to save adventure.', 'error');
                 }
             } catch (e) {
                 console.error(e);
@@ -2700,7 +2705,7 @@ function campaignAdmin() {
         },
 
         async deleteAdventure(campId, advId, name) {
-            if (!confirm(`Delete adventure '${name}'? Encounters inside will be set to standalone.`)) return;
+            if (!(await window.rolConfirm(`Delete adventure '${name}'? Encounters inside will be set to standalone.`, { title: 'Delete Adventure', confirmText: 'Delete', danger: true }))) return;
             try {
                 const res = await fetch(`/utilities/campaign/${campId}/adventures/${advId}/delete`, {
                     method: 'POST',
@@ -3053,11 +3058,11 @@ function campaignAdmin() {
                 if (data.success) {
                     window.location.reload();
                 } else {
-                    alert(data.message || 'Failed to update party location.');
+                    window.rolToast(data.message || 'Failed to update party location.', 'error');
                 }
             } catch (e) {
                 console.error('Error updating party location:', e);
-                alert('Network error updating party location: ' + e.message);
+                window.rolToast('Network error updating party location: ' + e.message, 'error');
             }
         },
 
@@ -3089,7 +3094,7 @@ function campaignAdmin() {
 
         async saveEncounter() {
             if (!this.encForm.name || !this.encForm.name.trim()) {
-                alert('Please enter an Encounter Name.');
+                window.rolToast('Please enter an Encounter Name.', 'warning');
                 return;
             }
             if (!this.encForm.campaign_id) {
@@ -3134,16 +3139,16 @@ function campaignAdmin() {
                     if (data.errors) {
                         errorMsg += '\n' + Object.values(data.errors).flat().join('\n');
                     }
-                    alert(errorMsg);
+                    window.rolToast(errorMsg, 'error');
                 }
             } catch (e) {
                 console.error(e);
-                alert('Network/Server error while saving encounter: ' + e.message);
+                window.rolToast('Network/Server error while saving encounter: ' + e.message, 'error');
             }
         },
 
         async deleteEncounter(campId, encId, name) {
-            if (!confirm(`Delete encounter '${name}'?`)) return;
+            if (!(await window.rolConfirm(`Delete encounter '${name}'?`, { title: 'Delete Encounter', confirmText: 'Delete', danger: true }))) return;
             try {
                 const res = await fetch(`/utilities/campaign/${campId}/encounters/${encId}/delete`, {
                     method: 'POST',
@@ -3264,7 +3269,7 @@ function campaignAdmin() {
                 if (data.success) {
                     window.location.reload();
                 } else {
-                    alert(data.message || 'Failed to save location.');
+                    window.rolToast(data.message || 'Failed to save location.', 'error');
                 }
             } catch (e) {
                 console.error(e);
@@ -3272,7 +3277,7 @@ function campaignAdmin() {
         },
 
         async deleteLocation(campId, locId, name) {
-            if (!confirm(`Delete location '${name}'?`)) return;
+            if (!(await window.rolConfirm(`Delete location '${name}'?`, { title: 'Delete Location', confirmText: 'Delete', danger: true }))) return;
             try {
                 const res = await fetch(`/utilities/campaign/${campId}/locations/${locId}/delete`, {
                     method: 'POST',

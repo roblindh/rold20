@@ -22,7 +22,7 @@ services:
       DB_USERNAME: ${DB_USER:-rold20_user}
       DB_PASSWORD: ${DB_PASSWORD:-rold20_pass}
       SESSION_DRIVER: cookie
-      CACHE_STORE: array
+      CACHE_STORE: file
     depends_on:
       db:
         condition: service_healthy
@@ -34,7 +34,7 @@ services:
     container_name: rold20_db
     restart: unless-stopped
     ports:
-      - "${DB_PORT:-3307}:3306"
+      - "127.0.0.1:${DB_PORT:-3307}:3306"
     environment:
       MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root_password}
       MYSQL_DATABASE: ${DB_NAME:-rold20}
@@ -53,14 +53,12 @@ services:
   phpmyadmin:
     image: phpmyadmin:latest
     container_name: rold20_phpmyadmin
+    profiles: ["dev"]
     restart: unless-stopped
     ports:
-      - "${PMA_PORT:-8885}:80"
+      - "127.0.0.1:${PMA_PORT:-8885}:80"
     environment:
       PMA_HOST: db
-      PMA_USER: ${DB_USER:-rold20_user}
-      PMA_PASSWORD: ${DB_PASSWORD:-rold20_pass}
-      PMA_DB: ${DB_NAME:-rold20}
     depends_on:
       - db
     networks:

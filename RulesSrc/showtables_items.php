@@ -329,7 +329,7 @@ function show_itemsmagic() {
                             echo '<td style="text-align:center">' . $entity->GetPowerLevel() . '</td>';
                             echo '<td style="text-align:center">' . $entity->GetDR() . '</td>';
                             echo '<td style="text-align:center">' . $entity->GetHPTotal() . '</td>';
-                            echo '<td>' . $_APP['materials'][$entity->GetMaterial()]['Name'] . '</td>';
+                            echo '<td>' . ($_APP['materials'][$entity->GetMaterial()]['Name'] ?? '—') . '</td>';
                             echo '</tr>';
                             if ($row2['Description']) {
                                 echo '<tr>';

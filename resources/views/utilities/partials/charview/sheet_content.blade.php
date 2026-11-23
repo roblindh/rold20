@@ -24,7 +24,7 @@
                     @if($isWizard)
                         <tr><td class="cvlrg" x-text="character.Name || 'Unnamed Hero'"></td></tr>
                         <tr><td class="cvlabel">Player</td></tr>
-                        <tr><td class="cvsml" x-text="character.Player || '{{ Auth::user()->name ?? 'Current User' }}'"></td></tr>
+                        <tr><td class="cvsml" x-text="character.Player || @js(Auth::user()->Name ?? 'Current User')"></td></tr>
                         <tr><td class="cvlabel">Campaign</td></tr>
                         <tr><td class="cvmdm" x-text="selectedCampaignObj ? selectedCampaignObj.Name : 'Standalone Character'"></td></tr>
                         <tr><td class="cvlabel">Dungeon Master</td></tr>
@@ -138,7 +138,7 @@
                             <span class="text-3xl filter drop-shadow opacity-70">🎨</span>
                             <span class="text-[10px] font-serif font-bold text-stone-600 uppercase">No Portrait</span>
                             @if($canManageCharacter)
-                                <button type="button" @click="showPortraitModal = true" class="btn-rol-primary text-[10px] px-2 py-1 font-bold shadow-xs cursor-pointer">
+                                <button type="button" @click="showPortraitModal = true" class="btn-rol-primary text-[10px] px-2 py-1 font-bold shadow-sm cursor-pointer">
                                     ✨ Generate AI Portrait
                                 </button>
                             @endif
@@ -498,7 +498,7 @@
                             <div class="flex items-center gap-2">
                                 @if(!$isWizard)
                                     <span class="text-xs font-normal text-amber-200">(Active Preset: {{ \App\Services\Entity\EquipmentManager::CONFIG_NAMES[$activeConfig] ?? 'Combat' }})</span>
-                                    <button type="button" @click="showCombatMatrixModal = true" class="text-[11px] bg-amber-950/80 hover:bg-amber-900 text-amber-200 hover:text-white px-2 py-0.5 rounded border border-amber-600/40 shadow-xs transition cursor-pointer flex items-center gap-1 font-sans">
+                                    <button type="button" @click="showCombatMatrixModal = true" class="text-[11px] bg-amber-950/80 hover:bg-amber-900 text-amber-200 hover:text-white px-2 py-0.5 rounded border border-amber-600/40 shadow-sm transition cursor-pointer flex items-center gap-1 font-sans">
                                         <span>⚙️</span> Configure Matrix
                                     </button>
                                 @endif
@@ -539,15 +539,15 @@
                                                 <span>{{ str_contains($wpn['name'], 'Shield') ? '🛡️' : ($wpn['is_ranged'] ? '🏹' : '🗡️') }} {{ $wpn['name'] }}</span>
                                                 @if(!empty($wpn['badges']))
                                                     @foreach($wpn['badges'] as $b)
-                                                        <span class="text-[9px] px-1 py-0.2 rounded bg-amber-100/70 text-amber-900 border border-amber-300 font-sans font-normal">{{ $b }}</span>
+                                                        <span class="text-[9px] px-1 py-0.5 rounded bg-amber-100/70 text-amber-900 border border-amber-300 font-sans font-normal">{{ $b }}</span>
                                                     @endforeach
                                                 @endif
                                             </div>
                                             @if(!$wpn['is_ranged'] && !str_contains($wpn['name'], 'Shield'))
                                                 <button type="button" 
                                                         @click="twoHandedMode['{{ $wId }}'] = !twoHandedMode['{{ $wId }}']"
-                                                        class="text-[10px] px-1.5 py-0.2 rounded border transition cursor-pointer"
-                                                        :class="twoHandedMode['{{ $wId }}'] ? 'two-handed-btn-active bg-amber-900 text-white border-amber-950 font-bold shadow-xs' : 'bg-stone-100 hover:bg-stone-200 text-stone-700 border-stone-300'">
+                                                        class="text-[10px] px-1.5 py-0.5 rounded border transition cursor-pointer"
+                                                        :class="twoHandedMode['{{ $wId }}'] ? 'two-handed-btn-active bg-amber-900 text-white border-amber-950 font-bold shadow-sm' : 'bg-stone-100 hover:bg-stone-200 text-stone-700 border-stone-300'">
                                                     <span x-text="twoHandedMode['{{ $wId }}'] ? '2-Handed (+2 Str)' : '1-Handed'"></span>
                                                 </button>
                                             @endif
@@ -637,15 +637,15 @@
                                                 <span>{{ str_contains($wpn['name'], 'Shield') ? '🛡️' : ($wpn['is_ranged'] ? '🏹' : '🗡️') }} {{ $wpn['name'] }}</span>
                                                 @if(!empty($wpn['badges']))
                                                     @foreach($wpn['badges'] as $b)
-                                                        <span class="text-[9px] px-1 py-0.2 rounded bg-amber-100/70 text-amber-900 border border-amber-300 font-sans font-normal">{{ $b }}</span>
+                                                        <span class="text-[9px] px-1 py-0.5 rounded bg-amber-100/70 text-amber-900 border border-amber-300 font-sans font-normal">{{ $b }}</span>
                                                     @endforeach
                                                 @endif
                                             </div>
                                             @if(!$wpn['is_ranged'] && !str_contains($wpn['name'], 'Shield'))
                                                 <button type="button" 
                                                         @click="twoHandedMode['{{ $wId }}'] = !twoHandedMode['{{ $wId }}']"
-                                                        class="text-[10px] px-1.5 py-0.2 rounded border transition cursor-pointer"
-                                                        :class="twoHandedMode['{{ $wId }}'] ? 'two-handed-btn-active bg-amber-900 text-white border-amber-950 font-bold shadow-xs' : 'bg-stone-100 hover:bg-stone-200 text-stone-700 border-stone-300'">
+                                                        class="text-[10px] px-1.5 py-0.5 rounded border transition cursor-pointer"
+                                                        :class="twoHandedMode['{{ $wId }}'] ? 'two-handed-btn-active bg-amber-900 text-white border-amber-950 font-bold shadow-sm' : 'bg-stone-100 hover:bg-stone-200 text-stone-700 border-stone-300'">
                                                     <span x-text="twoHandedMode['{{ $wId }}'] ? '2-Handed (+2 Str)' : '1-Handed'"></span>
                                                 </button>
                                             @endif
@@ -730,10 +730,10 @@
                                 <td class="cvlist font-bold text-stone-900">
                                     <div class="flex items-center gap-1.5 flex-wrap">
                                         <span>🐾 {{ $nat['name'] ?? 'Natural Attack' }}</span>
-                                        <span class="text-[9px] px-1 py-0.2 rounded bg-emerald-50 text-emerald-900 border border-emerald-300 font-sans font-semibold">Primary</span>
+                                        <span class="text-[9px] px-1 py-0.5 rounded bg-emerald-50 text-emerald-900 border border-emerald-300 font-sans font-semibold">Primary</span>
                                         @if(!empty($nat['badges']))
                                             @foreach($nat['badges'] as $b)
-                                                <span class="text-[9px] px-1 py-0.2 rounded bg-amber-100/70 text-amber-900 border border-amber-300 font-sans font-normal">{{ $b }}</span>
+                                                <span class="text-[9px] px-1 py-0.5 rounded bg-amber-100/70 text-amber-900 border border-amber-300 font-sans font-normal">{{ $b }}</span>
                                             @endforeach
                                         @endif
                                     </div>
@@ -765,10 +765,10 @@
                                 <td class="cvlist font-bold text-stone-900">
                                     <div class="flex items-center gap-1.5 flex-wrap">
                                         <span>🐾 {{ $nat['name'] ?? 'Natural Attack' }}</span>
-                                        <span class="text-[9px] px-1 py-0.2 rounded bg-amber-50 text-amber-900 border border-amber-300 font-sans font-semibold">Secondary (-4)</span>
+                                        <span class="text-[9px] px-1 py-0.5 rounded bg-amber-50 text-amber-900 border border-amber-300 font-sans font-semibold">Secondary (-4)</span>
                                         @if(!empty($nat['badges']))
                                             @foreach($nat['badges'] as $b)
-                                                <span class="text-[9px] px-1 py-0.2 rounded bg-amber-100/70 text-amber-900 border border-amber-300 font-sans font-normal">{{ $b }}</span>
+                                                <span class="text-[9px] px-1 py-0.5 rounded bg-amber-100/70 text-amber-900 border border-amber-300 font-sans font-normal">{{ $b }}</span>
                                             @endforeach
                                         @endif
                                     </div>
@@ -800,7 +800,7 @@
                                 <td class="cvlist font-bold text-indigo-950">
                                     <div class="flex items-center gap-1.5 flex-wrap">
                                         <span>⚡ <span x-text="combo.name"></span></span>
-                                        <span class="text-[9px] px-1 py-0.2 rounded bg-indigo-100 text-indigo-900 border border-indigo-300 font-sans font-semibold" x-text="combo.count + ' Attacks'"></span>
+                                        <span class="text-[9px] px-1 py-0.5 rounded bg-indigo-100 text-indigo-900 border border-indigo-300 font-sans font-semibold" x-text="combo.count + ' Attacks'"></span>
                                     </div>
                                 </td>
                                 <td class="cvlist cvcenter font-mono text-xs">{{ $sizesMap[$calc['heritage']['size_id']]->Abbreviation ?? 'M' }}</td>
@@ -942,7 +942,7 @@
                                 <div class="flex items-center gap-1.5 flex-wrap">
                                     <span>✨ {{ $sp['ray']['name'] ?? 'Ray Attack' }}</span>
                                     @if(!empty($sp['focus_att_mod']))
-                                        <span class="text-[9px] px-1 py-0.2 rounded bg-indigo-100 text-indigo-900 border border-indigo-300 font-sans font-normal" title="Equipped Focus/Implement Bonus">Focus +{{ $sp['focus_att_mod'] }}</span>
+                                        <span class="text-[9px] px-1 py-0.5 rounded bg-indigo-100 text-indigo-900 border border-indigo-300 font-sans font-normal" title="Equipped Focus/Implement Bonus">Focus +{{ $sp['focus_att_mod'] }}</span>
                                     @endif
                                 </div>
                             </td>
@@ -970,7 +970,7 @@
                                 <div class="flex items-center gap-1.5 flex-wrap">
                                     <span>🌌 {{ $sp['area']['name'] ?? 'Area Attack' }}</span>
                                     @if(!empty($sp['focus_att_mod']))
-                                        <span class="text-[9px] px-1 py-0.2 rounded bg-indigo-100 text-indigo-900 border border-indigo-300 font-sans font-normal" title="Equipped Focus/Implement Bonus">Focus +{{ $sp['focus_att_mod'] }}</span>
+                                        <span class="text-[9px] px-1 py-0.5 rounded bg-indigo-100 text-indigo-900 border border-indigo-300 font-sans font-normal" title="Equipped Focus/Implement Bonus">Focus +{{ $sp['focus_att_mod'] }}</span>
                                     @endif
                                 </div>
                             </td>
@@ -998,7 +998,7 @@
                                 <div class="flex items-center gap-1.5 flex-wrap">
                                     <span>🧬 {{ $sp['body']['name'] ?? 'Body Attack' }}</span>
                                     @if(!empty($sp['focus_att_mod']))
-                                        <span class="text-[9px] px-1 py-0.2 rounded bg-indigo-100 text-indigo-900 border border-indigo-300 font-sans font-normal" title="Equipped Focus/Implement Bonus">Focus +{{ $sp['focus_att_mod'] }}</span>
+                                        <span class="text-[9px] px-1 py-0.5 rounded bg-indigo-100 text-indigo-900 border border-indigo-300 font-sans font-normal" title="Equipped Focus/Implement Bonus">Focus +{{ $sp['focus_att_mod'] }}</span>
                                     @endif
                                 </div>
                             </td>
@@ -1026,7 +1026,7 @@
                                 <div class="flex items-center gap-1.5 flex-wrap">
                                     <span>🧠 {{ $sp['mind']['name'] ?? 'Mind Attack' }}</span>
                                     @if(!empty($sp['focus_att_mod']))
-                                        <span class="text-[9px] px-1 py-0.2 rounded bg-indigo-100 text-indigo-900 border border-indigo-300 font-sans font-normal" title="Equipped Focus/Implement Bonus">Focus +{{ $sp['focus_att_mod'] }}</span>
+                                        <span class="text-[9px] px-1 py-0.5 rounded bg-indigo-100 text-indigo-900 border border-indigo-300 font-sans font-normal" title="Equipped Focus/Implement Bonus">Focus +{{ $sp['focus_att_mod'] }}</span>
                                     @endif
                                 </div>
                             </td>
@@ -1057,14 +1057,14 @@
                                         <div class="flex items-center gap-1.5 flex-wrap">
                                             <span x-text="(wpn.name.includes('Shield') ? '🛡️ ' : (wpn.is_ranged ? '🏹 ' : '🗡️ ')) + wpn.name"></span>
                                             <template x-for="b in (wpn.badges || [])">
-                                                <span class="text-[9px] px-1 py-0.2 rounded bg-amber-100/70 text-amber-900 border border-amber-300 font-sans font-normal" x-text="b"></span>
+                                                <span class="text-[9px] px-1 py-0.5 rounded bg-amber-100/70 text-amber-900 border border-amber-300 font-sans font-normal" x-text="b"></span>
                                             </template>
                                         </div>
                                         <template x-if="!wpn.is_ranged && !wpn.name.includes('Shield')">
                                             <button type="button" 
                                                     @click="twoHandedMode[wId] = !twoHandedMode[wId]"
-                                                    class="text-[10px] px-1.5 py-0.2 rounded border transition cursor-pointer"
-                                                    :class="twoHandedMode[wId] ? 'two-handed-btn-active bg-amber-900 text-white border-amber-950 font-bold shadow-xs' : 'bg-stone-100 hover:bg-stone-200 text-stone-700 border-stone-300'">
+                                                    class="text-[10px] px-1.5 py-0.5 rounded border transition cursor-pointer"
+                                                    :class="twoHandedMode[wId] ? 'two-handed-btn-active bg-amber-900 text-white border-amber-950 font-bold shadow-sm' : 'bg-stone-100 hover:bg-stone-200 text-stone-700 border-stone-300'">
                                                 <span x-text="twoHandedMode[wId] ? '2-Handed (+2 Str)' : '1-Handed'"></span>
                                             </button>
                                         </template>
@@ -1113,9 +1113,9 @@
                             <td class="cvlist font-bold text-stone-900">
                                 <div class="flex items-center gap-1.5 flex-wrap">
                                     <span x-text="'🐾 ' + (nat.name || 'Natural Attack')"></span>
-                                    <span class="text-[9px] px-1 py-0.2 rounded bg-emerald-50 text-emerald-900 border border-emerald-300 font-sans font-semibold">Primary</span>
+                                    <span class="text-[9px] px-1 py-0.5 rounded bg-emerald-50 text-emerald-900 border border-emerald-300 font-sans font-semibold">Primary</span>
                                     <template x-for="b in (nat.badges || [])">
-                                        <span class="text-[9px] px-1 py-0.2 rounded bg-amber-100/70 text-amber-900 border border-amber-300 font-sans font-normal" x-text="b"></span>
+                                        <span class="text-[9px] px-1 py-0.5 rounded bg-amber-100/70 text-amber-900 border border-amber-300 font-sans font-normal" x-text="b"></span>
                                     </template>
                                 </div>
                             </td>
@@ -1140,9 +1140,9 @@
                             <td class="cvlist font-bold text-stone-900">
                                 <div class="flex items-center gap-1.5 flex-wrap">
                                     <span x-text="'🐾 ' + (nat.name || 'Natural Attack')"></span>
-                                    <span class="text-[9px] px-1 py-0.2 rounded bg-amber-50 text-amber-900 border border-amber-300 font-sans font-semibold">Secondary (-4)</span>
+                                    <span class="text-[9px] px-1 py-0.5 rounded bg-amber-50 text-amber-900 border border-amber-300 font-sans font-semibold">Secondary (-4)</span>
                                     <template x-for="b in (nat.badges || [])">
-                                        <span class="text-[9px] px-1 py-0.2 rounded bg-amber-100/70 text-amber-900 border border-amber-300 font-sans font-normal" x-text="b"></span>
+                                        <span class="text-[9px] px-1 py-0.5 rounded bg-amber-100/70 text-amber-900 border border-amber-300 font-sans font-normal" x-text="b"></span>
                                     </template>
                                 </div>
                             </td>
@@ -1168,7 +1168,7 @@
                                 <td class="cvlist font-bold text-indigo-950">
                                     <div class="flex items-center gap-1.5 flex-wrap">
                                         <span>⚡ <span x-text="combo.name"></span></span>
-                                        <span class="text-[9px] px-1 py-0.2 rounded bg-indigo-100 text-indigo-900 border border-indigo-300 font-sans font-semibold" x-text="combo.count + ' Attacks'"></span>
+                                        <span class="text-[9px] px-1 py-0.5 rounded bg-indigo-100 text-indigo-900 border border-indigo-300 font-sans font-semibold" x-text="combo.count + ' Attacks'"></span>
                                     </div>
                                 </td>
                                 <td class="cvlist cvcenter font-mono text-xs" x-text="calculatedState?.heritage?.size_abbr || 'M'"></td>
@@ -1218,7 +1218,7 @@
                             <div class="flex items-center gap-1.5 flex-wrap">
                                 <span>✨ Ray Attack</span>
                                 <template x-if="calculatedState?.attacks?.spells?.focus_att_mod > 0">
-                                    <span class="text-[9px] px-1 py-0.2 rounded bg-indigo-100 text-indigo-900 border border-indigo-300 font-sans font-normal" x-text="'Focus +' + calculatedState.attacks.spells.focus_att_mod"></span>
+                                    <span class="text-[9px] px-1 py-0.5 rounded bg-indigo-100 text-indigo-900 border border-indigo-300 font-sans font-normal" x-text="'Focus +' + calculatedState.attacks.spells.focus_att_mod"></span>
                                 </template>
                             </div>
                         </td>
@@ -1240,7 +1240,7 @@
                             <div class="flex items-center gap-1.5 flex-wrap">
                                 <span>🌌 Area Attack</span>
                                 <template x-if="calculatedState?.attacks?.spells?.focus_att_mod > 0">
-                                    <span class="text-[9px] px-1 py-0.2 rounded bg-indigo-100 text-indigo-900 border border-indigo-300 font-sans font-normal" x-text="'Focus +' + calculatedState.attacks.spells.focus_att_mod"></span>
+                                    <span class="text-[9px] px-1 py-0.5 rounded bg-indigo-100 text-indigo-900 border border-indigo-300 font-sans font-normal" x-text="'Focus +' + calculatedState.attacks.spells.focus_att_mod"></span>
                                 </template>
                             </div>
                         </td>
@@ -1262,7 +1262,7 @@
                             <div class="flex items-center gap-1.5 flex-wrap">
                                 <span>🧬 Body Attack</span>
                                 <template x-if="calculatedState?.attacks?.spells?.focus_att_mod > 0">
-                                    <span class="text-[9px] px-1 py-0.2 rounded bg-indigo-100 text-indigo-900 border border-indigo-300 font-sans font-normal" x-text="'Focus +' + calculatedState.attacks.spells.focus_att_mod"></span>
+                                    <span class="text-[9px] px-1 py-0.5 rounded bg-indigo-100 text-indigo-900 border border-indigo-300 font-sans font-normal" x-text="'Focus +' + calculatedState.attacks.spells.focus_att_mod"></span>
                                 </template>
                             </div>
                         </td>
@@ -1284,7 +1284,7 @@
                             <div class="flex items-center gap-1.5 flex-wrap">
                                 <span>🧠 Mind Attack</span>
                                 <template x-if="calculatedState?.attacks?.spells?.focus_att_mod > 0">
-                                    <span class="text-[9px] px-1 py-0.2 rounded bg-indigo-100 text-indigo-900 border border-indigo-300 font-sans font-normal" x-text="'Focus +' + calculatedState.attacks.spells.focus_att_mod"></span>
+                                    <span class="text-[9px] px-1 py-0.5 rounded bg-indigo-100 text-indigo-900 border border-indigo-300 font-sans font-normal" x-text="'Focus +' + calculatedState.attacks.spells.focus_att_mod"></span>
                                 </template>
                             </div>
                         </td>
@@ -1400,7 +1400,7 @@
                                     📜 Common Actions &amp; Maneuvers
                                 </span>
                                 @if(!$isWizard)
-                                    <button type="button" @click="showConfigureActionsModal = true" class="text-[11px] bg-amber-950/80 hover:bg-amber-900 text-amber-200 hover:text-white px-2 py-0.5 rounded border border-amber-600/40 shadow-xs transition cursor-pointer flex items-center gap-1 font-sans">
+                                    <button type="button" @click="showConfigureActionsModal = true" class="text-[11px] bg-amber-950/80 hover:bg-amber-900 text-amber-200 hover:text-white px-2 py-0.5 rounded border border-amber-600/40 shadow-sm transition cursor-pointer flex items-center gap-1 font-sans">
                                         <span>⚙️</span> Configure Actions
                                     </button>
                                 @endif
@@ -1452,27 +1452,27 @@
                             <div class="flex items-center gap-1">
                                 <button type="button" @click="actionCatFilter = 'all'"
                                         class="px-2 py-0.5 rounded text-[11px] font-medium transition cursor-pointer"
-                                        :class="actionCatFilter === 'all' ? 'bg-amber-800 text-white font-bold shadow-xs' : 'bg-amber-50 text-amber-900 hover:bg-amber-200 border border-amber-300'">
+                                        :class="actionCatFilter === 'all' ? 'bg-amber-800 text-white font-bold shadow-sm' : 'bg-amber-50 text-amber-900 hover:bg-amber-200 border border-amber-300'">
                                     All Actions
                                 </button>
                                 <button type="button" @click="actionCatFilter = 'combat'"
                                         class="px-2 py-0.5 rounded text-[11px] font-medium transition cursor-pointer"
-                                        :class="actionCatFilter === 'combat' ? 'bg-amber-800 text-white font-bold shadow-xs' : 'bg-amber-50 text-amber-900 hover:bg-amber-200 border border-amber-300'">
+                                        :class="actionCatFilter === 'combat' ? 'bg-amber-800 text-white font-bold shadow-sm' : 'bg-amber-50 text-amber-900 hover:bg-amber-200 border border-amber-300'">
                                     ⚔️ Combat &amp; Attacks
                                 </button>
                                 <button type="button" @click="actionCatFilter = 'move'"
                                         class="px-2 py-0.5 rounded text-[11px] font-medium transition cursor-pointer"
-                                        :class="actionCatFilter === 'move' ? 'bg-amber-800 text-white font-bold shadow-xs' : 'bg-amber-50 text-amber-900 hover:bg-amber-200 border border-amber-300'">
+                                        :class="actionCatFilter === 'move' ? 'bg-amber-800 text-white font-bold shadow-sm' : 'bg-amber-50 text-amber-900 hover:bg-amber-200 border border-amber-300'">
                                     🏃 Movement
                                 </button>
                                 <button type="button" @click="actionCatFilter = 'magic'"
                                         class="px-2 py-0.5 rounded text-[11px] font-medium transition cursor-pointer"
-                                        :class="actionCatFilter === 'magic' ? 'bg-amber-800 text-white font-bold shadow-xs' : 'bg-amber-50 text-amber-900 hover:bg-amber-200 border border-amber-300'">
+                                        :class="actionCatFilter === 'magic' ? 'bg-amber-800 text-white font-bold shadow-sm' : 'bg-amber-50 text-amber-900 hover:bg-amber-200 border border-amber-300'">
                                     ✨ Supernatural
                                 </button>
                                 <button type="button" @click="actionCatFilter = 'untrained'"
                                         class="px-2 py-0.5 rounded text-[11px] font-medium transition cursor-pointer"
-                                        :class="actionCatFilter === 'untrained' ? 'bg-amber-800 text-white font-bold shadow-xs' : 'bg-amber-50 text-amber-900 hover:bg-amber-200 border border-amber-300'">
+                                        :class="actionCatFilter === 'untrained' ? 'bg-amber-800 text-white font-bold shadow-sm' : 'bg-amber-50 text-amber-900 hover:bg-amber-200 border border-amber-300'">
                                     Untrained Only
                                 </button>
                             </div>
@@ -2065,7 +2065,7 @@
                                         @endif
                                     </div>
                                     @if(!$isWizard && $canManageCharacter)
-                                        <button type="button" @click="showCastSpellModal = true; openCastSpellModal({{ $sp['id'] }})" class="no-print text-[11px] bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-800/30 px-2 py-0.5 rounded font-bold shadow-2xs cursor-pointer transition flex items-center gap-1 shrink-0" title="Open Cast Spell Assistant for {{ $sp['name'] }}">
+                                        <button type="button" @click="showCastSpellModal = true; openCastSpellModal({{ $sp['id'] }})" class="no-print text-[11px] bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-800/30 px-2 py-0.5 rounded font-bold shadow-sm cursor-pointer transition flex items-center gap-1 shrink-0" title="Open Cast Spell Assistant for {{ $sp['name'] }}">
                                             <span>🪄 Cast</span>
                                         </button>
                                     @endif
@@ -2099,7 +2099,7 @@
                                         </template>
                                     </div>
                                     @if(!$isWizard && $canManageCharacter)
-                                        <button type="button" @click="showCastSpellModal = true; openCastSpellModal(sp.id)" class="no-print text-[11px] bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-800/30 px-2 py-0.5 rounded font-bold shadow-2xs cursor-pointer transition flex items-center gap-1 shrink-0" :title="'Open Cast Spell Assistant for ' + sp.name">
+                                        <button type="button" @click="showCastSpellModal = true; openCastSpellModal(sp.id)" class="no-print text-[11px] bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-800/30 px-2 py-0.5 rounded font-bold shadow-sm cursor-pointer transition flex items-center gap-1 shrink-0" :title="'Open Cast Spell Assistant for ' + sp.name">
                                             <span>🪄 Cast</span>
                                         </button>
                                     @endif
@@ -2317,9 +2317,9 @@
                                         }
                                     @endphp
                                     @if($purseCName)
-                                        <span class="text-[10px] px-1.5 py-0.2 bg-indigo-50 text-indigo-800 border border-indigo-200 rounded font-mono">(In {{ $purseCName }})</span>
+                                        <span class="text-[10px] px-1.5 py-0.5 bg-indigo-50 text-indigo-800 border border-indigo-200 rounded font-mono">(In {{ $purseCName }})</span>
                                     @else
-                                        <span class="text-[10px] px-1.5 py-0.2 rounded font-mono font-bold {{ $purseLoc === 2 ? 'bg-amber-100 text-amber-900 border border-amber-300' : ($purseLoc === 0 ? 'bg-stone-200 text-stone-600 border border-stone-300' : 'bg-slate-100 text-slate-800 border border-slate-300') }}">
+                                        <span class="text-[10px] px-1.5 py-0.5 rounded font-mono font-bold {{ $purseLoc === 2 ? 'bg-amber-100 text-amber-900 border border-amber-300' : ($purseLoc === 0 ? 'bg-stone-200 text-stone-600 border border-stone-300' : 'bg-slate-100 text-slate-800 border border-slate-300') }}">
                                             {{ match($purseLoc) { 2 => '🛡️ Equipped', 1 => '🎒 Carried', default => '📦 Stowed' } }}
                                         </span>
                                     @endif
@@ -2379,23 +2379,23 @@
                                     <span class="font-bold text-stone-900">{{ $it['name'] }}</span>
                                     @if(!empty($it['appearance']) || !empty($it['history']))
                                         <button type="button" @click="toggleItemLore('{{ $it['uid'] ?: $it['orig_index'] }}')"
-                                                class="text-[9px] px-1.5 py-0.2 bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 rounded font-bold cursor-pointer inline-flex items-center gap-0.5"
+                                                class="text-[9px] px-1.5 py-0.5 bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 rounded font-bold cursor-pointer inline-flex items-center gap-0.5"
                                                 title="Toggle Item Appearance &amp; Background History">
                                             <span>🏺</span> Lore
                                         </button>
                                     @endif
                                     @if($it['is_gem'])
-                                        <span class="text-[9px] px-1 py-0.2 bg-emerald-100 text-emerald-900 border border-emerald-300 rounded font-bold">💎 Gem</span>
+                                        <span class="text-[9px] px-1 py-0.5 bg-emerald-100 text-emerald-900 border border-emerald-300 rounded font-bold">💎 Gem</span>
                                     @elseif($it['is_art'])
-                                        <span class="text-[9px] px-1 py-0.2 bg-purple-100 text-purple-900 border border-purple-300 rounded font-bold">🎨 Art</span>
+                                        <span class="text-[9px] px-1 py-0.5 bg-purple-100 text-purple-900 border border-purple-300 rounded font-bold">🎨 Art</span>
                                     @elseif($it['is_bullion'])
-                                        <span class="text-[9px] px-1 py-0.2 bg-yellow-100 text-yellow-900 border border-yellow-300 rounded font-bold">🪙 Bullion</span>
+                                        <span class="text-[9px] px-1 py-0.5 bg-yellow-100 text-yellow-900 border border-yellow-300 rounded font-bold">🪙 Bullion</span>
                                     @endif
                                     @if(!empty($it['is_container']))
-                                        <span class="text-[9px] px-1 py-0.2 bg-amber-100 text-amber-900 border border-amber-300 rounded font-bold">🎒 Container</span>
+                                        <span class="text-[9px] px-1 py-0.5 bg-amber-100 text-amber-900 border border-amber-300 rounded font-bold">🎒 Container</span>
                                     @endif
                                     @if($it['parent_container_name'])
-                                        <span class="text-[9px] px-1 py-0.2 bg-indigo-50 text-indigo-800 border border-indigo-200 rounded font-mono">(In {{ $it['parent_container_name'] }})</span>
+                                        <span class="text-[9px] px-1 py-0.5 bg-indigo-50 text-indigo-800 border border-indigo-200 rounded font-mono">(In {{ $it['parent_container_name'] }})</span>
                                     @endif
                                 </div>
                                 @if(!empty($it['appearance']) || !empty($it['history']))
@@ -2421,7 +2421,7 @@
                                         <input type="hidden" name="item_uid" value="{{ $it['uid'] }}">
                                         <input type="hidden" name="config" value="{{ $activeConfig }}">
                                         <select name="location" onchange="this.form.submit()"
-                                                class="text-[11px] font-mono font-bold px-1.5 py-0.5 rounded border border-amber-900/30 bg-amber-50/80 text-stone-900 shadow-2xs focus:outline-none cursor-pointer">
+                                                class="text-[11px] font-mono font-bold px-1.5 py-0.5 rounded border border-amber-900/30 bg-amber-50/80 text-stone-900 shadow-sm focus:outline-none cursor-pointer">
                                             {!! $it['select_options_html'] !!}
                                         </select>
                                     </form>
@@ -2444,25 +2444,25 @@
                                     <span class="font-bold text-stone-900" x-text="it.name"></span>
                                     <template x-if="it.appearance || it.history">
                                         <button type="button" @click="toggleItemLore(it.uid || it.orig_index)"
-                                                class="text-[9px] px-1.5 py-0.2 bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 rounded font-bold cursor-pointer inline-flex items-center gap-0.5"
+                                                class="text-[9px] px-1.5 py-0.5 bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 rounded font-bold cursor-pointer inline-flex items-center gap-0.5"
                                                 title="Toggle Item Appearance &amp; Background History">
                                             <span>🏺</span> Lore
                                         </button>
                                     </template>
                                     <template x-if="it.is_gem">
-                                        <span class="text-[9px] px-1 py-0.2 bg-emerald-100 text-emerald-900 border border-emerald-300 rounded font-bold">💎 Gem</span>
+                                        <span class="text-[9px] px-1 py-0.5 bg-emerald-100 text-emerald-900 border border-emerald-300 rounded font-bold">💎 Gem</span>
                                     </template>
                                     <template x-if="it.is_art">
-                                        <span class="text-[9px] px-1 py-0.2 bg-purple-100 text-purple-900 border border-purple-300 rounded font-bold">🎨 Art</span>
+                                        <span class="text-[9px] px-1 py-0.5 bg-purple-100 text-purple-900 border border-purple-300 rounded font-bold">🎨 Art</span>
                                     </template>
                                     <template x-if="it.is_bullion">
-                                        <span class="text-[9px] px-1 py-0.2 bg-yellow-100 text-yellow-900 border border-yellow-300 rounded font-bold">🪙 Bullion</span>
+                                        <span class="text-[9px] px-1 py-0.5 bg-yellow-100 text-yellow-900 border border-yellow-300 rounded font-bold">🪙 Bullion</span>
                                     </template>
                                     <template x-if="it.is_container">
-                                        <span class="text-[9px] px-1 py-0.2 bg-amber-100 text-amber-900 border border-amber-300 rounded font-bold">🎒 Container</span>
+                                        <span class="text-[9px] px-1 py-0.5 bg-amber-100 text-amber-900 border border-amber-300 rounded font-bold">🎒 Container</span>
                                     </template>
                                     <template x-if="it.parent_container_name">
-                                        <span class="text-[9px] px-1 py-0.2 bg-indigo-50 text-indigo-800 border border-indigo-200 rounded font-mono" x-text="'(In ' + it.parent_container_name + ')'"></span>
+                                        <span class="text-[9px] px-1 py-0.5 bg-indigo-50 text-indigo-800 border border-indigo-200 rounded font-mono" x-text="'(In ' + it.parent_container_name + ')'"></span>
                                     </template>
                                 </div>
                                 <template x-if="it.appearance || it.history">
@@ -2488,7 +2488,7 @@
                                         <input type="hidden" name="item_uid" :value="it.uid">
                                         <input type="hidden" name="config" value="{{ $activeConfig }}">
                                         <select name="location" onchange="this.form.submit()"
-                                                class="text-[11px] font-mono font-bold px-1.5 py-0.5 rounded border border-amber-900/30 bg-amber-50/80 text-stone-900 shadow-2xs focus:outline-none cursor-pointer"
+                                                class="text-[11px] font-mono font-bold px-1.5 py-0.5 rounded border border-amber-900/30 bg-amber-50/80 text-stone-900 shadow-sm focus:outline-none cursor-pointer"
                                                 x-html="it.select_options_html">
                                         </select>
                                     </form>
