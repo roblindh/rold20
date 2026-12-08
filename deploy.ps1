@@ -59,7 +59,11 @@ $ExcludeDirs = @(
     "RPGWorldAtlas",
     "rpgworldatlas",
     "RPGMapperTool",
-    "rpgmappertool"
+    "rpgmappertool",
+    "LunchRadar",
+    "lunchradar",
+    "MalmoWeather",
+    "malmoweather"
 )
 
 # Files to exclude from deployment
