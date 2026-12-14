@@ -160,6 +160,15 @@
     </div>
 </div>
 
+<?php if (empty($isPrintableRuleset)): ?>
+<figure class="rules-illustration my-8 rounded-xl overflow-hidden shadow-lg border border-amber-950/20 bg-stone-50 dark:bg-stone-900/40">
+    <img src="/images/rules/combat_reactions.jpg" alt="Combat reactions: a duelist parrying a scimitar while a pikeman lands an attack of opportunity" class="w-full h-auto max-h-[460px] object-cover rounded-t-xl" loading="lazy">
+    <figcaption class="px-4 py-2.5 text-center text-xs italic text-stone-600 dark:text-stone-400 bg-stone-100/80 dark:bg-stone-800/80 border-t border-amber-950/10">
+        Split-second combat reactions decide melee engagements: a duelist parries a heavy blow in a shower of sparks while a vigilant pikeman punishes a reckless dash with an Attack of Opportunity.
+    </figcaption>
+</figure>
+<?php endif; ?>
+
 <h3 id="CombatSkills">Combat Skills</h3>
 <p>
     Armor and weapon skill groups provide universal proficiencies and progression benefits across all specific proficiencies:
@@ -344,6 +353,15 @@
     Ability damage temporarily reduces the specified ability score(s), lowering all associated modifiers until restored through natural rest or restorative magic.
 </p>
 
+<?php if (empty($isPrintableRuleset)): ?>
+<figure class="rules-illustration my-6 rounded-xl overflow-hidden shadow-lg border border-amber-950/20 bg-stone-50 dark:bg-stone-900/40">
+    <img src="/images/rules/combat_damage_types.jpg" alt="Physical, Energy, and Psychic damage types across a fantasy battlefield" class="w-full h-auto object-cover rounded-t-xl" style="aspect-ratio: 3 / 1;" loading="lazy">
+    <figcaption class="px-4 py-2.5 text-center text-xs italic text-stone-600 dark:text-stone-400 bg-stone-100/80 dark:bg-stone-800/80 border-t border-amber-950/10">
+        Major combat damage categories (left to right): Physical steel cleaving armor, elemental Energy blasts of fire and lightning, and Psychic waves shattering mental fortitude.
+    </figcaption>
+</figure>
+<?php endif; ?>
+
 <h3 id="AdvancedCombat">Advanced Combat Rules</h3>
 
 <h4 id="UntrainedWeapons">Improvised and Untrained Weapons</h4>
@@ -412,6 +430,15 @@
     </div>
 </div>
 
+<?php if (empty($isPrintableRuleset)): ?>
+<figure class="rules-illustration my-8 rounded-xl overflow-hidden shadow-lg border border-amber-950/20 bg-stone-50 dark:bg-stone-900/40">
+    <img src="/images/rules/combat_mounted_charge.jpg" alt="A heavily armored knight on a barded warhorse charging a warg-riding hobgoblin" class="w-full h-auto max-h-[460px] object-cover rounded-t-xl" loading="lazy">
+    <figcaption class="px-4 py-2.5 text-center text-xs italic text-stone-600 dark:text-stone-400 bg-stone-100/80 dark:bg-stone-800/80 border-t border-amber-950/10">
+        Momentum and height combine in a devastating mounted charge as a knight in full plate drives a couched lance against a warg-mounted raider.
+    </figcaption>
+</figure>
+<?php endif; ?>
+
 <h4 id="VehicleCombat">Vehicle Combat</h4>
 <p>
     Vehicles (wagons, chariots, sailing vessels, airships) operate under the control of a designated driver, helmsman, or pilot, who may spend one vehicle action per round to maneuver or strike. Uncontrolled vehicles drift along their previous vector with escalating risk of collision. Crew and passengers not engaged in steering may operate siege weapons, fire ranged weapons, or cast spells normally.
@@ -466,4 +493,13 @@
         <a href="/reference/skills/Warfare" class="related-ref-link">📜 Warfare</a>
         <a href="/reference/actions/Rally%20Troops" class="related-ref-link">⚡ Rally Troops</a>
     </div>
-</div> 
+</div>
+
+<?php if (empty($isPrintableRuleset)): ?>
+<figure class="rules-illustration my-8 rounded-xl overflow-hidden shadow-lg border border-amber-950/20 bg-stone-50 dark:bg-stone-900/40">
+    <img src="/images/rules/combat_morale_rally.jpg" alt="A battle captain planting a kingdom banner to rally troops while terrified goblins rout" class="w-full h-auto max-h-[460px] object-cover rounded-t-xl" loading="lazy">
+    <figcaption class="px-4 py-2.5 text-center text-xs italic text-stone-600 dark:text-stone-400 bg-stone-100/80 dark:bg-stone-800/80 border-t border-amber-950/10">
+        Battlefield morale turns defeat into victory: a resolute captain plants the standard to rally steadfast defenders as broken enemy ranks rout in panic.
+    </figcaption>
+</figure>
+<?php endif; ?>

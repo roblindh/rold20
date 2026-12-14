@@ -163,6 +163,15 @@
     <li><strong>Reactive Chains:</strong> A reaction can itself trigger secondary reactions from other observing combatants.</li>
 </ul>
 
+<?php if (empty($isPrintableRuleset)): ?>
+<figure class="rules-illustration my-8 rounded-xl overflow-hidden shadow-lg border border-amber-950/20 bg-stone-50 dark:bg-stone-900/40">
+    <img src="/images/rules/encounters_reactions_parley.jpg" alt="An unarmed diplomat negotiating a tense parley with a centaur warband at a misty forest crossroads" class="w-full h-auto max-h-[460px] object-cover rounded-t-xl" loading="lazy">
+    <figcaption class="px-4 py-2.5 text-center text-xs italic text-stone-600 dark:text-stone-400 bg-stone-100/80 dark:bg-stone-800/80 border-t border-amber-950/10">
+        Not every encounter opens with drawn steel: during a tense parley with a centaur warband, wise adventurers negotiate openly while keeping reflexes&mdash;and reactions&mdash;poised on a hair-trigger.
+    </figcaption>
+</figure>
+<?php endif; ?>
+
 <h3 id="Experience">Experience</h3>
 
 <h4 id="ExperienceAwards">Awarding Experience</h4>
@@ -266,6 +275,15 @@
 <p>
     The Dungeon Master awards <a href="/rules/core#FatePoints">Fate Points (FP)</a> exclusively for extraordinary heroic accomplishments—such as preventing realm-wide cataclysms, rescuing hundreds of innocent lives, or completing epic personal destinies. As a pacing guideline, characters should receive approximately <strong>1 Fate Point per 5 character levels</strong>.
 </p>
+
+<?php if (empty($isPrintableRuleset)): ?>
+<figure class="rules-illustration my-8 rounded-xl overflow-hidden shadow-lg border border-amber-950/20 bg-stone-50 dark:bg-stone-900/40">
+    <img src="/images/rules/encounters_fate_point.jpg" alt="A battered knight miraculously deflecting a towering giant's fatal greatclub strike with a burst of golden fate light" class="w-full h-auto max-h-[460px] object-cover rounded-t-xl" loading="lazy">
+    <figcaption class="px-4 py-2.5 text-center text-xs italic text-stone-600 dark:text-stone-400 bg-stone-100/80 dark:bg-stone-800/80 border-t border-amber-950/10">
+        When all seems lost, a spent Fate Point bends destiny itself&mdash;turning a giant&rsquo;s fatal blow aside at the last split second and preserving a hero for greater legend.
+    </figcaption>
+</figure>
+<?php endif; ?>
 
 <h4 id="SocialRewards">Social Rewards</h4>
 <p>

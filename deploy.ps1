@@ -63,7 +63,9 @@ $ExcludeDirs = @(
     "LunchRadar",
     "lunchradar",
     "MalmoWeather",
-    "malmoweather"
+    "malmoweather",
+    "DailyDigest",
+    "dailydigest"
 )
 
 # Files to exclude from deployment

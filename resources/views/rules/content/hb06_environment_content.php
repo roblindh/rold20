@@ -156,6 +156,15 @@
 
 <?php show_lightsources(); ?> 
 
+<?php if (empty($isPrintableRuleset)): ?>
+<figure class="rules-illustration my-8 rounded-xl overflow-hidden shadow-lg border border-amber-950/20 bg-stone-50 dark:bg-stone-900/40">
+    <img src="/images/rules/env_vision_light.jpg" alt="Adventurers holding a lantern and sunrod illuminating bright light, dim shadows, and pitch darkness in a subterranean hall" class="w-full h-auto max-h-[460px] object-cover rounded-t-xl" loading="lazy">
+    <figcaption class="px-4 py-2.5 text-center text-xs italic text-stone-600 dark:text-stone-400 bg-stone-100/80 dark:bg-stone-800/80 border-t border-amber-950/10">
+        Lantern flame and sunrod brilliance carve narrow islands of normal and dim light out of dungeon darkness where unseen predators wait beyond visual range.
+    </figcaption>
+</figure>
+<?php endif; ?>
+
 <h3 id="EnvironEffects">Environmental Effects</h3>
 
 <?php show_environments(); ?> 
@@ -163,6 +172,15 @@
 <p>
     Stamina Points (SP) and Health Points (HP) lost to ongoing environmental hazards cannot be recovered through natural rest until the creature retreats to a safe, hospitable environment.
 </p>
+
+<?php if (empty($isPrintableRuleset)): ?>
+<figure class="rules-illustration my-8 rounded-xl overflow-hidden shadow-lg border border-amber-950/20 bg-stone-50 dark:bg-stone-900/40">
+    <img src="/images/rules/env_arid_wastelands.jpg" alt="Harsh desert wasteland and environmental extremes" class="w-full h-auto max-h-[460px] object-cover rounded-t-xl" loading="lazy">
+    <figcaption class="px-4 py-2.5 text-center text-xs italic text-stone-600 dark:text-stone-400 bg-stone-100/80 dark:bg-stone-800/80 border-t border-amber-950/10">
+        Arid wastelands and extreme environmental climates test survival skills and resource management.
+    </figcaption>
+</figure>
+<?php endif; ?>
 
 <h3 id="Falling">Falling and Crushing</h3>
 <p>
@@ -229,6 +247,15 @@
     The <em>Crafting (trapmaking)</em> skill is used to design and assemble mechanical traps, <em>Enchant Item</em> is used to construct magical device traps, and relevant spellcasting skills are used to inscribe spell traps. For extensive examples of classic d20 traps, see the <a href="https://www.d20srd.org/srd/traps.htm" target="_blank" rel="noopener">3.5E SRD Traps Index</a>.
 </p>
 
+<?php if (empty($isPrintableRuleset)): ?>
+<figure class="rules-illustration my-8 rounded-xl overflow-hidden shadow-lg border border-amber-950/20 bg-stone-50 dark:bg-stone-900/40">
+    <img src="/images/rules/env_dungeon_traps.jpg" alt="A rogue disabling a mechanical wall trap beside a pressure plate while companions uncover a secret bookcase passage" class="w-full h-auto max-h-[460px] object-cover rounded-t-xl" loading="lazy">
+    <figcaption class="px-4 py-2.5 text-center text-xs italic text-stone-600 dark:text-stone-400 bg-stone-100/80 dark:bg-stone-800/80 border-t border-amber-950/10">
+        Steady hands disarm deadly pressure plates, scythes, and wall darts while vigilant companions watch the corridor and uncover concealed dungeon passages.
+    </figcaption>
+</figure>
+<?php endif; ?>
+
 <h3 id="SpecialEnvirons">Special Environments</h3>
 
 <h4>Mid-Air</h4>
@@ -274,9 +301,9 @@
 
 <?php if (empty($isPrintableRuleset)): ?>
 <figure class="rules-illustration my-8 rounded-xl overflow-hidden shadow-lg border border-amber-950/20 bg-stone-50 dark:bg-stone-900/40">
-    <img src="/images/rules/env_arid_wastelands.jpg" alt="Harsh desert wasteland and environmental extremes" class="w-full h-auto max-h-[460px] object-cover rounded-t-xl" loading="lazy">
+    <img src="/images/rules/env_underwater_combat.jpg" alt="Underwater battle among sunken ruins with piercing weapons and steam magic" class="w-full h-auto max-h-[460px] object-cover rounded-t-xl" loading="lazy">
     <figcaption class="px-4 py-2.5 text-center text-xs italic text-stone-600 dark:text-stone-400 bg-stone-100/80 dark:bg-stone-800/80 border-t border-amber-950/10">
-        Arid wastelands and extreme environmental climates test survival skills and resource management.
+        Beneath the waves, piercing weapons retain their lethal edge against native aquatic raiders, while fire magic erupts in scalding clouds of superheated steam.
     </figcaption>
 </figure>
 <?php endif; ?>
@@ -345,3 +372,12 @@
 <p>
     The Astral Plane is the spiritual counterpart to the Ethereal, functioning as a silver sea that connects the Material Universe to the outer spiritual planes. Pure souls, astral projecting spellcasters, and lucid dream travelers can traverse its expanse to commune with outer entities.
 </p>
+
+<?php if (empty($isPrintableRuleset)): ?>
+<figure class="rules-illustration my-8 rounded-xl overflow-hidden shadow-lg border border-amber-950/20 bg-stone-50 dark:bg-stone-900/40">
+    <img src="/images/rules/env_astral_plane.jpg" alt="Adventurers drifting along silver astral cords past planar color pools toward a distant citadel on the Astral Plane" class="w-full h-auto max-h-[460px] object-cover rounded-t-xl" loading="lazy">
+    <figcaption class="px-4 py-2.5 text-center text-xs italic text-stone-600 dark:text-stone-400 bg-stone-100/80 dark:bg-stone-800/80 border-t border-amber-950/10">
+        Beyond mortal skies lies the boundless silver sea of the Astral Plane, where tethered travelers drift past shimmering color pools toward timeless citadels of the outer realms.
+    </figcaption>
+</figure>
+<?php endif; ?>

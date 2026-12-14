@@ -91,6 +91,15 @@
     <li><strong>Cultural Traits:</strong> Learned knowledge, proficiencies, languages, and weapon familiarity acquired by growing up within a specific society. An elf raised from infancy among mountain dwarves possesses elven biological traits but adopts dwarven cultural traits and weapon proficiencies.</li>
 </ul>
 
+<?php if (empty($isPrintableRuleset)): ?>
+<figure class="rules-illustration my-6 rounded-xl overflow-hidden shadow-lg border border-amber-950/20 bg-stone-50 dark:bg-stone-900/40">
+    <img src="/images/rules/chargen_pc_races.jpg" alt="Core playable character races side by side" class="w-full h-auto object-cover rounded-t-xl" style="aspect-ratio: 3 / 1;" loading="lazy">
+    <figcaption class="px-4 py-2.5 text-center text-xs italic text-stone-600 dark:text-stone-400 bg-stone-100/80 dark:bg-stone-800/80 border-t border-amber-950/10">
+        Core playable races (left to right): Lightfoot Halfling, Rock Gnome, Hill Dwarf, Half-Elf, Human, Moon Elf, and Half-Orc.
+    </figcaption>
+</figure>
+<?php endif; ?>
+
 <?php show_creaturespc(4); ?> 
 
 <h3 id="CharacterTemplates">Character Templates</h3>
@@ -128,6 +137,15 @@
 <p>
     Adopting a new class requires meeting all class prerequisites and receiving DM approval to represent the necessary in-world training and mentorship.
 </p>
+
+<?php if (empty($isPrintableRuleset)): ?>
+<figure class="rules-illustration my-8 rounded-xl overflow-hidden shadow-lg border border-amber-950/20 bg-stone-50 dark:bg-stone-900/40">
+    <img src="/images/rules/chargen_multiclass.jpg" alt="Multi-class adventurers blending martial, arcane, stealth, and divine disciplines" class="w-full h-auto max-h-[460px] object-cover rounded-t-xl" loading="lazy">
+    <figcaption class="px-4 py-2.5 text-center text-xs italic text-stone-600 dark:text-stone-400 bg-stone-100/80 dark:bg-stone-800/80 border-t border-amber-950/10">
+        Multi-classing unlocks versatile hero archetypes, from an armored Fighter/Wizard spellsword wielding runic steel and arcane lore to a cunning Rogue/Cleric blending lockpicking with divine guidance.
+    </figcaption>
+</figure>
+<?php endif; ?>
 
 <h3 id="Improvements">Improvements</h3>
 

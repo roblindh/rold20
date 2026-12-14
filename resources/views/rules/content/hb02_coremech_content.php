@@ -397,6 +397,15 @@
     <em>Specific Resistance:</em> Many creatures possess targeted resistance or immunity against specific conditions (such as charm, fear, sleep, mental compulsions, or traps), granting a direct bonus to all defenses against such effects.
 </p>
 
+<?php if (empty($isPrintableRuleset)): ?>
+<figure class="rules-illustration my-8 rounded-xl overflow-hidden shadow-lg border border-amber-950/20 bg-stone-50 dark:bg-stone-900/40">
+    <img src="/images/rules/core_defense_layers.jpg" alt="Multiple layers of defense: parrying, armor damage resistance, magic resistance wards, and agile reflex saves" class="w-full h-auto max-h-[460px] object-cover rounded-t-xl" loading="lazy">
+    <figcaption class="px-4 py-2.5 text-center text-xs italic text-stone-600 dark:text-stone-400 bg-stone-100/80 dark:bg-stone-800/80 border-t border-amber-950/10">
+        Defense operates in concert across multiple layers: active weapon parrying (DeC), heavy plate deflecting arrows (DR), divine wards dispersing hostile spells (MR), and nimble leaps evading hazards (Reflex).
+    </figcaption>
+</figure>
+<?php endif; ?>
+
 <h3 id="BodyChars">Body Characteristics</h3>
 
 <h4 id="Size">Size</h4>
@@ -542,6 +551,15 @@
 <p>
     <em>Cosmic Alignment Auras:</em> Whenever rules, spells, or magical items restrict effects or grant bonuses based on alignment, they do not trigger off the mild, nuanced inclinations of ordinary mortals. Such mechanics interact exclusively with creatures possessing a pronounced cosmic alignment aura—including extraplanar outsiders, champions with dedicated divine class features, and creatures defined as inherently aligned with a specific philosophy.
 </p>
+
+<?php if (empty($isPrintableRuleset)): ?>
+<figure class="rules-illustration my-6 rounded-xl overflow-hidden shadow-lg border border-amber-950/20 bg-stone-50 dark:bg-stone-900/40">
+    <img src="/images/rules/core_alignment_spectrum.jpg" alt="The moral alignment spectrum from Lawful Good to True Neutral to Chaotic Evil" class="w-full h-auto object-cover rounded-t-xl" style="aspect-ratio: 3 / 1;" loading="lazy">
+    <figcaption class="px-4 py-2.5 text-center text-xs italic text-stone-600 dark:text-stone-400 bg-stone-100/80 dark:bg-stone-800/80 border-t border-amber-950/10">
+        The spectrum of moral alignment (left to right): selfless Lawful Good valor shielding the innocent, pragmatic True Neutral detachment, and ruthless Chaotic Evil conquest.
+    </figcaption>
+</figure>
+<?php endif; ?>
 
 <h3 id="SocialScores">Social Characteristics</h3>
 <p>
@@ -1538,6 +1556,15 @@
     </div>
 </div>
 
+<?php if (empty($isPrintableRuleset)): ?>
+<figure class="rules-illustration my-8 rounded-xl overflow-hidden shadow-lg border border-amber-950/20 bg-stone-50 dark:bg-stone-900/40">
+    <img src="/images/rules/core_poison_disease.jpg" alt="A healer preparing herbal antidotes beside an afflicted adventurer and a venom-stained dagger" class="w-full h-auto max-h-[460px] object-cover rounded-t-xl" loading="lazy">
+    <figcaption class="px-4 py-2.5 text-center text-xs italic text-stone-600 dark:text-stone-400 bg-stone-100/80 dark:bg-stone-800/80 border-t border-amber-950/10">
+        Combatting virulent venoms and lingering dungeon maladies requires steady Fortitude, skilled apothecary craft, and timely treatment before staged afflictions turn fatal.
+    </figcaption>
+</figure>
+<?php endif; ?>
+
 <h3 id="OtherConditions">Other Conditions</h3>
 <p>
     Many conditions represent progressive severity levels within a single affliction or impairment type.
@@ -1838,6 +1865,15 @@
     X-ray vision allows a creature to see through solid, opaque matter. Unless otherwise specified, the default maximum range is 4 squares, and the maximum density penetrable is equivalent to a barrier detection DC modifier of +150 (see <a href="/reference/equipment/list#Materials">Materials</a>).
 </p>
 
+<?php if (empty($isPrintableRuleset)): ?>
+<figure class="rules-illustration my-8 rounded-xl overflow-hidden shadow-lg border border-amber-950/20 bg-stone-50 dark:bg-stone-900/40">
+    <img src="/images/rules/core_special_senses.jpg" alt="Special senses in a dark cavern: darkvision, truesight piercing an illusion, and tremorsense" class="w-full h-auto max-h-[460px] object-cover rounded-t-xl" loading="lazy">
+    <figcaption class="px-4 py-2.5 text-center text-xs italic text-stone-600 dark:text-stone-400 bg-stone-100/80 dark:bg-stone-800/80 border-t border-amber-950/10">
+        Where mundane lantern light falters, special senses reveal hidden truths: a dwarf peers through gloom with Darkvision, a wizard pierces an illusory wall with Truesight, and a subterranean predator tracks footsteps via Tremorsense.
+    </figcaption>
+</figure>
+<?php endif; ?>
+
 <h3 id="SpecialAttacks">Special Attacks</h3>
 
 <h4 id="BreathWeapons">Breath Weapons</h4>
@@ -1918,6 +1954,15 @@
     A gaze attacker can also actively focus its gaze (using the Gaze Attack action for 6 AP), directing the attack at a single chosen target within range. The targeted victim applies the same defense modifiers as for passive exposure. Unless otherwise specified, a creature is immune to its own gaze and can suppress its gaze aura at will.
 </p>
 
+<?php if (empty($isPrintableRuleset)): ?>
+<figure class="rules-illustration my-8 rounded-xl overflow-hidden shadow-lg border border-amber-950/20 bg-stone-50 dark:bg-stone-900/40">
+    <img src="/images/rules/core_gaze_attack.jpg" alt="A warrior averting his eyes behind a mirrored shield while confronting a petrifying medusa" class="w-full h-auto max-h-[460px] object-cover rounded-t-xl" loading="lazy">
+    <figcaption class="px-4 py-2.5 text-center text-xs italic text-stone-600 dark:text-stone-400 bg-stone-100/80 dark:bg-stone-800/80 border-t border-amber-950/10">
+        Averting one&rsquo;s gaze behind a polished shield trades clear sight for survival against a medusa&rsquo;s petrifying stare among fallen stone victims.
+    </figcaption>
+</figure>
+<?php endif; ?>
+
 <h4 id="GrapplingAttack">Grappling</h4>
 <p>
     Standard grappling rules are detailed under the <a href="#InitiateGrapple">Initiate Grapple</a> and <a href="#GrappleAttack">Grapple Attack</a> actions. Certain creatures possess unique monstrous grappling capabilities:
@@ -1954,6 +1999,15 @@
 <p>
     If a living body is entirely devoid of an inhabiting soul (and has not been slain), it remains comatose and helpless.
 </p>
+
+<?php if (empty($isPrintableRuleset)): ?>
+<figure class="rules-illustration my-8 rounded-xl overflow-hidden shadow-lg border border-amber-950/20 bg-stone-50 dark:bg-stone-900/40">
+    <img src="/images/rules/core_possession.jpg" alt="A spectral wraith attempting to possess a struggling knight as a companion cleric raises a holy symbol" class="w-full h-auto max-h-[460px] object-cover rounded-t-xl" loading="lazy">
+    <figcaption class="px-4 py-2.5 text-center text-xs italic text-stone-600 dark:text-stone-400 bg-stone-100/80 dark:bg-stone-800/80 border-t border-amber-950/10">
+        Two souls contest a single mortal vessel as a spectral entity plunges into a knight&rsquo;s chest, testing inner willpower against creeping possession.
+    </figcaption>
+</figure>
+<?php endif; ?>
 
 <h4 id="Stampede">Stampede</h4>
 <p>

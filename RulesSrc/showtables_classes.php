@@ -64,16 +64,18 @@ function show_classes() {
         $imgRel = null;
         foreach (['jpg', 'jpeg', 'png', 'webp'] as $ext) {
             $candRel = 'images/classes/' . $classSlug . '.' . $ext;
-            if (file_exists(dirname(__DIR__) . '/public/' . $candRel)) {
-                $imgRel = $candRel;
+            $candFull = dirname(__DIR__) . '/public/' . $candRel;
+            if (file_exists($candFull)) {
+                $imgRel = $candRel . '?v=' . filemtime($candFull);
                 break;
             }
         }
         $configImgRel = null;
         foreach (['jpg', 'jpeg', 'png', 'webp'] as $ext) {
             $candConfigRel = 'images/classes/' . $classSlug . '_configs.' . $ext;
-            if (file_exists(dirname(__DIR__) . '/public/' . $candConfigRel)) {
-                $configImgRel = $candConfigRel;
+            $candConfigFull = dirname(__DIR__) . '/public/' . $candConfigRel;
+            if (file_exists($candConfigFull)) {
+                $configImgRel = $candConfigRel . '?v=' . filemtime($candConfigFull);
                 break;
             }
         }

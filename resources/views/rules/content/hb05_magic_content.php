@@ -415,6 +415,15 @@
     <li><strong>Shared Power &amp; Assistance:</strong> While the circle remains active, the leader can draw Power Points directly from contributing participants to fuel high-cost spells and variations. Participants possessing the requisite skills to cast the leader's active spell can also perform the <em>Aid Another</em> action to grant circumstance bonuses to the leader's activation checks or attack rolls.</li>
 </ul>
 
+<?php if (empty($isPrintableRuleset)): ?>
+<figure class="rules-illustration my-8 rounded-xl overflow-hidden shadow-lg border border-amber-950/20 bg-stone-50 dark:bg-stone-900/40">
+    <img src="/images/rules/magic_circle_ritual.jpg" alt="A wizard, cleric, and psion channeling arcane, divine, and psionic power into a central archmage within a glowing ritual circle" class="w-full h-auto max-h-[460px] object-cover rounded-t-xl" loading="lazy">
+    <figcaption class="px-4 py-2.5 text-center text-xs italic text-stone-600 dark:text-stone-400 bg-stone-100/80 dark:bg-stone-800/80 border-t border-amber-950/10">
+        Circle magic bridges traditions: arcane, divine, and psionic casters pool their Power Points into a central leader to weave transcendent cooperative spells.
+    </figcaption>
+</figure>
+<?php endif; ?>
+
 <h3 id="ResearchingSpells">Researching Spells and Powers</h3>
 <p>
     The spells and psionic powers detailed in the rules catalog represent standardized, widely taught formulas. Arcane scholars, devout hierarchs, and enlightened psions can engage in scholarly research during extended downtime to invent entirely new spells, develop novel variations, or customize unique supernatural manifestations tailored to their known skills.
@@ -457,6 +466,15 @@
 <p>
     Extreme planar phenomena, master-tier rituals, and cataclysmic disruptions of magical ley lines can alter, stabilize, or induce dead or wild magic anomalies across a region.
 </p>
+
+<?php if (empty($isPrintableRuleset)): ?>
+<figure class="rules-illustration my-8 rounded-xl overflow-hidden shadow-lg border border-amber-950/20 bg-stone-50 dark:bg-stone-900/40">
+    <img src="/images/rules/magic_wild_antimagic.jpg" alt="Metaphysical rift separating an Anti-Magic Zone where a wizard's staff fails from a chaotic Wild Magic Zone" class="w-full h-auto max-h-[460px] object-cover rounded-t-xl" loading="lazy">
+    <figcaption class="px-4 py-2.5 text-center text-xs italic text-stone-600 dark:text-stone-400 bg-stone-100/80 dark:bg-stone-800/80 border-t border-amber-950/10">
+        Across metaphysical boundaries, an Anti-Magic Zone snuffs out arcane staves while clockwork endures, whereas a Wild Magic Zone warps spells into chaotic prismatic surges.
+    </figcaption>
+</figure>
+<?php endif; ?>
 
 <h4 id="Undeath">Souls and Undeath</h4>
 <p>
@@ -532,6 +550,15 @@
     <li><strong>Basic Analysis:</strong> Successful skill checks identify potions and reveal the general school, type, and power level of an enchantment. These skills also allow a character to attune to magical foci and power sources.</li>
     <li><strong>Comprehensive Analysis:</strong> Detailed insight into an item&rsquo;s command words, charges, and hidden curses requires spells such as <em>Detect Magic</em> and <em>Analyze Dweomer</em>.</li>
 </ul>
+
+<?php if (empty($isPrintableRuleset)): ?>
+<figure class="rules-illustration my-8 rounded-xl overflow-hidden shadow-lg border border-amber-950/20 bg-stone-50 dark:bg-stone-900/40">
+    <img src="/images/rules/magic_items_vault.jpg" alt="An archmage examining a glowing crystal focus amidst enchanted potions, scrolls, power stones, rune tablets, an intelligent sword, and a cursed amulet" class="w-full h-auto max-h-[460px] object-cover rounded-t-xl" loading="lazy">
+    <figcaption class="px-4 py-2.5 text-center text-xs italic text-stone-600 dark:text-stone-400 bg-stone-100/80 dark:bg-stone-800/80 border-t border-amber-950/10">
+        Potions, scrolls, psionic power stones, rune tablets, sentient blades, and sinister cursed relics demand keen Spellcraft and divination to unlock safely.
+    </figcaption>
+</figure>
+<?php endif; ?>
 
 <h4>Using Magic Items</h4>
 <p>

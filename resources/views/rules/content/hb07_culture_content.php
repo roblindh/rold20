@@ -335,6 +335,15 @@
     </li>
 </ul>
 
+<?php if (empty($isPrintableRuleset)): ?>
+<figure class="rules-illustration my-8 rounded-xl overflow-hidden shadow-lg border border-amber-950/20 bg-stone-50 dark:bg-stone-900/40">
+    <img src="/images/rules/culture_feudal_justice.jpg" alt="An accused rogue standing shackled before a feudal baron-magistrate, town watch, and cleric scribe with a truth-divination crystal" class="w-full h-auto max-h-[460px] object-cover rounded-t-xl" loading="lazy">
+    <figcaption class="px-4 py-2.5 text-center text-xs italic text-stone-600 dark:text-stone-400 bg-stone-100/80 dark:bg-stone-800/80 border-t border-amber-950/10">
+        Feudal jurisprudence combines local noble authority, sworn testimony, and arcane or divine divination when weighing accusations before the magistrate&rsquo;s bench.
+    </figcaption>
+</figure>
+<?php endif; ?>
+
 <h4 id="CrimesFramework">Classification of Crimes</h4>
 <p>
     Crimes are broadly categorized into three tiers of severity: <strong>Petty Infractions</strong> (handled summarily by the watch or local bailiff with minor fines or public shaming), <strong>Misdemeanors &amp; Property Crimes</strong> (heard in civic or manorial courts with fines, flogging, or labor), and <strong>Felonies &amp; High Crimes</strong> (serious atrocities and treason warranting harsh mutilation, slavery, or execution).
@@ -749,6 +758,15 @@
     </tbody>
 </table>
 
+<?php if (empty($isPrintableRuleset)): ?>
+<figure class="rules-illustration my-8 rounded-xl overflow-hidden shadow-lg border border-amber-950/20 bg-stone-50 dark:bg-stone-900/40">
+    <img src="/images/rules/culture_punishments.jpg" alt="A caught thief locked in wooden stocks in a medieval town square while a town crier reads the sentence" class="w-full h-auto max-h-[460px] object-cover rounded-t-xl" loading="lazy">
+    <figcaption class="px-4 py-2.5 text-center text-xs italic text-stone-600 dark:text-stone-400 bg-stone-100/80 dark:bg-stone-800/80 border-t border-amber-950/10">
+        Public shaming in the stocks, town criers proclaiming judicial sentences, and armed watch patrols reinforce civic order across medieval settlements.
+    </figcaption>
+</figure>
+<?php endif; ?>
+
 <h4 id="CulturalVariationsInLaw">Cultural and Regional Variations in Law</h4>
 <p>
     Different societies emphasize vastly different moral priorities, reflected directly in how their legal codes function:
@@ -883,6 +901,15 @@
     <li><strong>Spiritual Foci:</strong> Non-theistic clerics use sacred geometric amulets, carved runestones, clan totems, or philosophical mandalas as their divine holy symbols.</li>
 </ul>
 
+<?php if (empty($isPrintableRuleset)): ?>
+<figure class="rules-illustration my-8 rounded-xl overflow-hidden shadow-lg border border-amber-950/20 bg-stone-50 dark:bg-stone-900/40">
+    <img src="/images/rules/culture_religion_pantheon.jpg" alt="Pilgrims, priests, and knights gathered beneath sunlit monumental deity statues inside a grand pantheon temple" class="w-full h-auto max-h-[460px] object-cover rounded-t-xl" loading="lazy">
+    <figcaption class="px-4 py-2.5 text-center text-xs italic text-stone-600 dark:text-stone-400 bg-stone-100/80 dark:bg-stone-800/80 border-t border-amber-950/10">
+        Beneath sunlit colonnades and curling incense, pilgrims, priests, and devout champions seek blessing before the pantheon&rsquo;s sacred altars.
+    </figcaption>
+</figure>
+<?php endif; ?>
+
 <h3 id="Technology">Technology</h3>
 <p>
     Technological and magical development across civilizations dictates the availability of materials, armaments, transportation, medical treatments, and civil infrastructure. In RoL d20, societal progression is divided into two distinct dimensions: <strong>Physical Technology Levels (TL)</strong> and <strong>Metaphysical Technology Levels (MTL)</strong>.
@@ -989,6 +1016,15 @@
     Major tournament prizes can reach thousands of gold pieces, along with masterwork arms, warhorses, royal favors, or chivalric honors.
 </p>
 
+<?php if (empty($isPrintableRuleset)): ?>
+<figure class="rules-illustration my-8 rounded-xl overflow-hidden shadow-lg border border-amber-950/20 bg-stone-50 dark:bg-stone-900/40">
+    <img src="/images/rules/culture_tournament_joust.jpg" alt="Two armored knights splintering jousting lances at the tilt barrier before colorful pavilions and cheering crowds" class="w-full h-auto max-h-[460px] object-cover rounded-t-xl" loading="lazy">
+    <figcaption class="px-4 py-2.5 text-center text-xs italic text-stone-600 dark:text-stone-400 bg-stone-100/80 dark:bg-stone-800/80 border-t border-amber-950/10">
+        Splintered lances, heraldic pavilions, and roaring crowds turn the royal lists into the ultimate arena for martial renown and noble patronage.
+    </figcaption>
+</figure>
+<?php endif; ?>
+
 <h4>Formal Spell Duels</h4>
 <p>
     When arcane rivalries threaten widespread collateral damage, spellcasters frequently resolve their disputes through formalized spell duels governed by ancient traditions of magical combat. While no innate enchantment physically prevents cheating, duelists abide by established protocol to preserve honor and prevent lethal escalation:
@@ -1007,6 +1043,15 @@
     <li><strong>Round 3+ (Open Engagement):</strong> Full offensive spellcasting begins. Duelists may cast any spells, trigger readied actions, counterspell, and maneuver freely.</li>
     <li><strong>Resolution:</strong> The duel concludes immediately when one combatant yields, falls unconscious, is incapacitated, or is slain.</li>
 </ol>
+
+<?php if (empty($isPrintableRuleset)): ?>
+<figure class="rules-illustration my-8 rounded-xl overflow-hidden shadow-lg border border-amber-950/20 bg-stone-50 dark:bg-stone-900/40">
+    <img src="/images/rules/culture_spell_duel.jpg" alt="Two rival archmages exchanging fire bolts and abjuration wards inside a runestone dueling arena before robed spectators" class="w-full h-auto max-h-[460px] object-cover rounded-t-xl" loading="lazy">
+    <figcaption class="px-4 py-2.5 text-center text-xs italic text-stone-600 dark:text-stone-400 bg-stone-100/80 dark:bg-stone-800/80 border-t border-amber-950/10">
+        Within an octagonal ring of protective runestones, rival archmages settle arcane disputes through disciplined wards, counterspells, and elemental volleys.
+    </figcaption>
+</figure>
+<?php endif; ?>
 
 <h3 id="SocialCharacteristics">Using Social Characteristics</h3>
 
