@@ -5,6 +5,8 @@
 
 The project serves both as a digital handbook (15-chapter hyperlinked reference manual) and an interactive character/NPC/item generation tool.
 
+> **Naming Note:** "RoL" originally stands for *Robert Lind* (the author). A potential future marketable expansion under consideration is **Realms of Legend** (*Realms of Legend d20*)—noting that a similarly named indie title (*The Realm of Legends d20 RPG System*) exists on DriveThruRPG if commercial publication is pursued later.
+
 ---
 
 ## 2. Technology Stack
